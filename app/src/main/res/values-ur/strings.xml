@@ -57,6 +57,9 @@
     <string name="wrong_pin">غلط PIN</string>
     <string name="enter">داخل ہوں</string>
     <string name="pick_avatar">اوتار چنیں</string>
+    <string name="my_list">میری لسٹ</string>
+    <string name="my_list_empty">آپ کی لسٹ خالی ہے</string>
+    <string name="my_list_hint">کوئی ٹائٹل کھولیں اور اسے یہاں شامل کرنے کے لیے + دبائیں۔</string>
     <string name="watch_history">دیکھنے کی تاریخ</string>
     <string name="history_empty">اس پروفائل نے ابھی کچھ نہیں دیکھا۔ فون یا کمپیوٹر پر شروع کی گئی فلمیں یہاں نظر آتی ہیں۔</string>
     <string name="today">آج</string>

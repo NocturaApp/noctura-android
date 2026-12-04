@@ -25,14 +25,19 @@ import uniffi.noctura_mobile.Row
 
 @Composable
 fun PosterRow(row: Row, onOpen: (Card) -> Unit) {
+    CardRow(coreText(row.title), row.cards, onOpen)
+}
+
+@Composable
+fun CardRow(title: String, cards: List<Card>, onOpen: (Card) -> Unit) {
     Column(Modifier.padding(top = 18.dp)) {
-        RowTitle(coreText(row.title))
+        RowTitle(title)
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             // Fără chei: un catalog poate avea același titlu de două ori.
-            items(row.cards) { card -> Poster(card, onOpen) }
+            items(cards) { card -> Poster(card, onOpen) }
         }
     }
 }

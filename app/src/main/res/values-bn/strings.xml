@@ -57,6 +57,9 @@
     <string name="wrong_pin">ভুল PIN</string>
     <string name="enter">প্রবেশ করুন</string>
     <string name="pick_avatar">একটি অবতার বেছে নিন</string>
+    <string name="my_list">আমার তালিকা</string>
+    <string name="my_list_empty">আপনার তালিকা খালি</string>
+    <string name="my_list_hint">কোনো শিরোনাম খুলে + চাপুন, এখানে যোগ হবে।</string>
     <string name="watch_history">দেখার ইতিহাস</string>
     <string name="history_empty">এই প্রোফাইল এখনও কিছু দেখেনি। ফোনে বা কম্পিউটারে শুরু করা ছবি এখানে দেখা যায়।</string>
     <string name="today">আজ</string>

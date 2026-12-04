@@ -22,19 +22,23 @@ class Who {
     var current by mutableStateOf<Profile?>(null)
 }
 
-suspend fun startProfiles(who: Who) {
-    refreshProfiles(who)
+/// `keep` e profilul ales înainte ca ecranul să pornească din nou, dacă era unul.
+suspend fun startProfiles(who: Who, keep: String?) {
+    refreshProfiles(who, keep)
     withContext(Dispatchers.IO) { syncNow() }
     refreshProfiles(who)
 }
 
 /// Un singur profil fără PIN intră direct; altfel omul alege, ca pe Netflix.
-suspend fun refreshProfiles(who: Who) {
+suspend fun refreshProfiles(who: Who, keep: String? = null) {
     val list = withContext(Dispatchers.IO) { profiles() }
     who.profiles = list
     val now = who.current
+    val kept = list.find { it.uid == keep }
     if (now != null) {
         who.current = list.find { it.uid == now.uid }
+    } else if (kept != null) {
+        pick(who, kept)
     } else if (list.size == 1 && !list[0].locked) {
         pick(who, list[0])
     }

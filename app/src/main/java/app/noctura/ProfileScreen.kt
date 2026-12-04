@@ -1,6 +1,6 @@
 // Fila Profil, ca „Netflix-ul meu” de pe telefon: avatarul mare al celui care
 // se uită (atins, schimbă desenul), numele și „Schimbă profilul”, legăturile
-// spre istoric și setări, apoi profilurile casei și Noctura Server.
+// spre istoric, „Lista mea” și setări, apoi profilurile casei și Noctura Server.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,6 +46,7 @@ fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit) {
             // Ca în meniul „Netflix-ul meu”: istoricul și setările sunt pagini, nu file.
             SectionCard("Noctura") {
                 LinkRow(painterResource(R.drawable.ic_history), stringResource(R.string.watch_history)) { onPage(Page.History) }
+                LinkRow(rememberVectorPainter(Icons.AutoMirrored.Filled.List), stringResource(R.string.my_list)) { onPage(Page.MyList) }
                 LinkRow(rememberVectorPainter(Icons.Outlined.Settings), stringResource(R.string.settings)) { onPage(Page.Settings) }
             }
         }

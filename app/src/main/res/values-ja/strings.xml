@@ -57,6 +57,9 @@
     <string name="wrong_pin">PINが違います</string>
     <string name="enter">開く</string>
     <string name="pick_avatar">アバターを選択</string>
+    <string name="my_list">マイリスト</string>
+    <string name="my_list_empty">リストは空です</string>
+    <string name="my_list_hint">作品を開いて + を押すと、ここに追加されます。</string>
     <string name="watch_history">視聴履歴</string>
     <string name="history_empty">このプロフィールはまだ何も視聴していません。スマートフォンやパソコンで再生した作品がここに表示されます。</string>
     <string name="today">今日</string>

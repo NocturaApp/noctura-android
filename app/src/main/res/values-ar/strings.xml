@@ -57,6 +57,9 @@
     <string name="wrong_pin">رمز PIN خاطئ</string>
     <string name="enter">دخول</string>
     <string name="pick_avatar">اختر صورة رمزية</string>
+    <string name="my_list">قائمتي</string>
+    <string name="my_list_empty">قائمتك فارغة</string>
+    <string name="my_list_hint">افتح عنوانًا واضغط + لإضافته هنا.</string>
     <string name="watch_history">سجل المشاهدة</string>
     <string name="history_empty">لم يشاهد هذا الملف الشخصي أي شيء بعد. الأفلام التي تبدأ على الهاتف أو الكمبيوتر تظهر هنا.</string>
     <string name="today">اليوم</string>

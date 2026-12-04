@@ -57,6 +57,9 @@
     <string name="wrong_pin">Неверный PIN</string>
     <string name="enter">Войти</string>
     <string name="pick_avatar">Выберите аватар</string>
+    <string name="my_list">Мой список</string>
+    <string name="my_list_empty">Ваш список пуст</string>
+    <string name="my_list_hint">Откройте фильм или сериал и нажмите +, чтобы добавить его сюда.</string>
     <string name="watch_history">История просмотров</string>
     <string name="history_empty">Этот профиль пока ничего не смотрел. Фильмы, начатые на телефоне или компьютере, появятся здесь.</string>
     <string name="today">Сегодня</string>

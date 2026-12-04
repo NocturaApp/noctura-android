@@ -60,8 +60,11 @@ PIN, profil nou, progres salvat la ieșire și „Redă” de unde ai rămas. Î
 emulator cu un server de test după API-ul real, nu încă cu Noctura Server adevărat.
 Apoi: rândul „Continuă vizionarea” pe Acasă (progresul e scris în forma desktopului,
 deci un film început pe calculator continuă pe telefon), pozele de profil (aceleași 24
-de avataruri ca pe desktop) și pagina „Istoric de vizionare” din Profil. Rămâne: Lista
-mea.*
+de avataruri ca pe desktop) și pagina „Istoric de vizionare” din Profil. Apoi „Lista
+mea”: butonul + de pe pagina titlului, rândul de pe Acasă și pagina din Profil, scrise
+în forma desktopului (`core/src/my_list.rs`), deci lista e aceeași pe telefon și pe
+calculator. Titlurile din Internet Archive puse în listă pe calculator nu apar pe
+telefon, care nu le poate porni încă.*
 
 **Faza 5: finisare.** Traduceri (aceleași limbi ca pe desktop), pictograma, APK semnat
 publicat cu fiecare versiune, poate F-Droid. *Făcute: pictograma (și cea monocromă

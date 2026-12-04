@@ -57,6 +57,9 @@
     <string name="wrong_pin">Wrong PIN</string>
     <string name="enter">Enter</string>
     <string name="pick_avatar">Choose an avatar</string>
+    <string name="my_list">My List</string>
+    <string name="my_list_empty">Your list is empty</string>
+    <string name="my_list_hint">Open a title and tap + to add it here.</string>
     <string name="watch_history">Watch history</string>
     <string name="history_empty">This profile hasn\'t watched anything yet. Films started on the phone or the computer show up here.</string>
     <string name="today">Today</string>

@@ -57,6 +57,9 @@
     <string name="wrong_pin">PIN salah</string>
     <string name="enter">Masuk</string>
     <string name="pick_avatar">Pilih avatar</string>
+    <string name="my_list">Daftar Saya</string>
+    <string name="my_list_empty">Daftar Anda kosong</string>
+    <string name="my_list_hint">Buka sebuah judul dan tekan + untuk menambahkannya ke sini.</string>
     <string name="watch_history">Riwayat tontonan</string>
     <string name="history_empty">Profil ini belum menonton apa pun. Film yang dimulai di ponsel atau komputer muncul di sini.</string>
     <string name="today">Hari ini</string>

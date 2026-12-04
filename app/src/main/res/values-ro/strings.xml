@@ -57,6 +57,9 @@
     <string name="wrong_pin">PIN greșit</string>
     <string name="enter">Intră</string>
     <string name="pick_avatar">Alege un avatar</string>
+    <string name="my_list">Lista mea</string>
+    <string name="my_list_empty">Lista ta e goală</string>
+    <string name="my_list_hint">Deschide un titlu și apasă + ca să-l adaugi aici.</string>
     <string name="watch_history">Istoric de vizionare</string>
     <string name="history_empty">Profilul acesta nu s-a uitat încă la nimic. Filmele pornite pe telefon sau pe calculator apar aici.</string>
     <string name="today">Azi</string>

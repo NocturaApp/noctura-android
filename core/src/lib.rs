@@ -13,6 +13,7 @@ mod details;
 mod folders;
 mod history;
 mod home;
+mod my_list;
 mod net;
 mod playback;
 mod playback_stats;

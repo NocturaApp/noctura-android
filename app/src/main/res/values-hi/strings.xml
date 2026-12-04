@@ -57,6 +57,9 @@
     <string name="wrong_pin">गलत PIN</string>
     <string name="enter">खोलें</string>
     <string name="pick_avatar">अवतार चुनें</string>
+    <string name="my_list">मेरी लिस्ट</string>
+    <string name="my_list_empty">आपकी लिस्ट खाली है</string>
+    <string name="my_list_hint">कोई टाइटल खोलें और उसे यहाँ जोड़ने के लिए + दबाएँ।</string>
     <string name="watch_history">देखने का इतिहास</string>
     <string name="history_empty">इस प्रोफ़ाइल ने अभी तक कुछ नहीं देखा है। फ़ोन या कंप्यूटर पर शुरू की गई फ़िल्में यहाँ दिखती हैं।</string>
     <string name="today">आज</string>

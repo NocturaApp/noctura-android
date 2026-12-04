@@ -57,6 +57,9 @@
     <string name="wrong_pin">PIN incorrecto</string>
     <string name="enter">Entrar</string>
     <string name="pick_avatar">Elige un avatar</string>
+    <string name="my_list">Mi lista</string>
+    <string name="my_list_empty">Tu lista está vacía</string>
+    <string name="my_list_hint">Abre un título y pulsa + para agregarlo aquí.</string>
     <string name="watch_history">Historial de visualización</string>
     <string name="history_empty">Este perfil aún no ha visto nada. Las películas iniciadas en el teléfono o en el ordenador aparecen aquí.</string>
     <string name="today">Hoy</string>

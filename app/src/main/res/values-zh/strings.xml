@@ -57,6 +57,9 @@
     <string name="wrong_pin">PIN 错误</string>
     <string name="enter">进入</string>
     <string name="pick_avatar">选择头像</string>
+    <string name="my_list">我的片单</string>
+    <string name="my_list_empty">你的片单是空的</string>
+    <string name="my_list_hint">打开一部影片并按 + 即可添加到这里。</string>
     <string name="watch_history">观看记录</string>
     <string name="history_empty">此个人资料还没有观看任何内容。在手机或电脑上开始播放的影片会显示在这里。</string>
     <string name="today">今天</string>

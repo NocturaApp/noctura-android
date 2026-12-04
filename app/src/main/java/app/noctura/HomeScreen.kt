@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -38,7 +39,7 @@ class HomeState {
 }
 
 @Composable
-fun HomeScreen(state: HomeState, profile: Profile?, onOpen: (Card) -> Unit, onProfile: () -> Unit) {
+fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Card) -> Unit, onProfile: () -> Unit) {
     LaunchedEffect(state.attempt) {
         if (state.rows.isNullOrEmpty()) {
             state.rows = null
@@ -51,7 +52,7 @@ fun HomeScreen(state: HomeState, profile: Profile?, onOpen: (Card) -> Unit, onPr
         when {
             loaded == null -> HomeLoading()
             loaded.isEmpty() -> HomeOffline(onRetry = { state.attempt += 1 })
-            else -> HomeRows(loaded, state, onOpen)
+            else -> HomeRows(loaded, state, myList, onOpen)
         }
         val scrolled by remember { derivedStateOf { state.list.firstVisibleItemIndex > 0 || state.list.firstVisibleItemScrollOffset > 120 } }
         HomeTopBar(profile, scrolled, onProfile)
@@ -59,7 +60,7 @@ fun HomeScreen(state: HomeState, profile: Profile?, onOpen: (Card) -> Unit, onPr
 }
 
 @Composable
-private fun HomeRows(rows: List<Row>, state: HomeState, onOpen: (Card) -> Unit) {
+private fun HomeRows(rows: List<Row>, state: HomeState, myList: MyList, onOpen: (Card) -> Unit) {
     val context = LocalContext.current
     // Un film pornește direct; la un serial omul alege episodul pe pagina lui.
     val play = { card: Card ->
@@ -70,6 +71,10 @@ private fun HomeRows(rows: List<Row>, state: HomeState, onOpen: (Card) -> Unit) 
         item { Hero(rows.first().cards.first(), onOpen, play) }
         if (state.started.isNotEmpty()) {
             item { ContinueRow(state.started, onPlay = { context.startPlayer(it.playRequest()) }) }
+        }
+        // Ca pe Netflix: „Lista mea” vine imediat după ce ai început deja.
+        if (myList.cards.isNotEmpty()) {
+            item { CardRow(stringResource(R.string.my_list), myList.cards, onOpen) }
         }
         items(rows) { row -> PosterRow(row, onOpen) }
     }
