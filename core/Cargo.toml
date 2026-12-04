@@ -28,3 +28,7 @@ tokio = { version = "1", features = ["rt-multi-thread"] }
 # Fișierul .so ajunge în APK; fără simbolurile de depanare e de câteva ori mai mic.
 strip = true
 lto = true
+
+[dev-dependencies]
+# Testele scriu episoade ca JSON, cum vin de la Cinemeta.
+serde_json = "1"

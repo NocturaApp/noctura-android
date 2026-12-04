@@ -36,8 +36,9 @@ prin UniFFI.
 **Faza 1: Acasă.** Proiectul Gradle, miezul Rust pe arm64 și x86_64, tema de pe
 desktop și ecranul Acasă cu rândurile Cinemeta. *Făcut.*
 
-**Faza 2: titlul și căutarea.** Ecranul titlului (fundal, descriere, episoade),
-căutarea în add-on-uri, bara de jos (Acasă, Căutare, Descărcări, Profil).
+**Faza 2: titlul și căutarea.** Ecranul titlului (fundal, siglă, descriere, episoade
+pe sezoane), căutarea la Cinemeta și bara de jos cu Acasă și Căutare. Descărcările și
+Profilul intră în bară odată cu fazele lor, ca bara să nu aibă butoane goale. *Făcut.*
 
 **Faza 3: redarea.** Motorul de torrent din `noctura-torrent` pornit în aplicație,
 serverul HTTP local și libmpv pe tot ecranul. Filmul merge doar pe orizontală:

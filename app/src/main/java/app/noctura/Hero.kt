@@ -4,6 +4,7 @@
 package app.noctura
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -28,8 +29,9 @@ import coil3.compose.AsyncImage
 import uniffi.noctura_mobile.Card
 
 @Composable
-fun Hero(card: Card) {
-    val fade = Brush.verticalGradient(listOf(Noctura.Surface, Noctura.Bg))
+fun Hero(card: Card, onOpen: (Card) -> Unit) {
+    // Pornește din culoarea paginii, ca fâșia de sub bara de stare să nu se vadă.
+    val fade = Brush.verticalGradient(listOf(Noctura.Bg, Noctura.Surface, Noctura.Bg))
     Column(
         Modifier.fillMaxWidth().background(fade).statusBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -48,7 +50,8 @@ fun Hero(card: Card) {
                 .aspectRatio(2f / 3f)
                 .shadow(24.dp, RoundedCornerShape(12.dp))
                 .clip(RoundedCornerShape(12.dp))
-                .background(Noctura.Surface),
+                .background(Noctura.Surface)
+                .clickable { onOpen(card) },
         ) {
             AsyncImage(
                 model = bigPoster(card.poster),

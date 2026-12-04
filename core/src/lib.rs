@@ -4,11 +4,19 @@
 //!
 //! UniFFI face din funcțiile marcate `#[uniffi::export]` funcții Kotlin obișnuite.
 
+mod cards;
 mod certs;
+mod cinemeta;
+mod details;
 mod home;
 mod net;
+mod rows;
+mod search;
 
-pub use home::{Card, Row, home_rows};
+pub use cards::{Card, Row};
+pub use details::{Details, Episode, title_details};
+pub use home::home_rows;
+pub use search::search;
 
 // Codul de legătură cerut de UniFFI; singurul macro din crate.
 uniffi::setup_scaffolding!();

@@ -4,6 +4,7 @@
 package app.noctura
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,7 +27,7 @@ import uniffi.noctura_mobile.Card
 import uniffi.noctura_mobile.Row
 
 @Composable
-fun PosterRow(row: Row) {
+fun PosterRow(row: Row, onOpen: (Card) -> Unit) {
     Column(Modifier.padding(top = 18.dp)) {
         RowTitle(row.title)
         LazyRow(
@@ -34,7 +35,7 @@ fun PosterRow(row: Row) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             // Fără chei: un catalog poate avea același titlu de două ori.
-            items(row.cards) { card -> Poster(card) }
+            items(row.cards) { card -> Poster(card, onOpen) }
         }
     }
 }
@@ -51,12 +52,13 @@ fun RowTitle(title: String) {
 }
 
 @Composable
-private fun Poster(card: Card) {
+fun Poster(card: Card, onOpen: (Card) -> Unit) {
     Box(
         Modifier
             .size(width = 110.dp, height = 165.dp)
             .clip(RoundedCornerShape(6.dp))
-            .background(Noctura.Surface),
+            .background(Noctura.Surface)
+            .clickable { onOpen(card) },
     ) {
         AsyncImage(
             model = card.poster,
