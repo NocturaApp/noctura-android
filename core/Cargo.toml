@@ -1,0 +1,30 @@
+# Miezul Rust al aplicației Android: aceleași crate-uri ca aplicația de desktop,
+# luate prin git din NocturaApp/noctura (ca la noctura-server), plus legătura
+# UniFFI care le face apelabile din Kotlin.
+[package]
+name = "noctura-mobile"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "noctura_mobile"
+# `cdylib` devine libnoctura_mobile.so în aplicație; `lib` îl folosește
+# generatorul de legături (`uniffi-bindgen`) de pe Mac.
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+
+[dependencies]
+noctura-addons = { git = "https://github.com/NocturaApp/noctura" }
+uniffi = { version = "0.33", features = ["cli"] }
+# Aceleași opțiuni ca în noctura-addons, ca reqwest să se compileze o singură dată.
+reqwest = { version = "0.13", default-features = false, features = ["default-tls"] }
+tokio = { version = "1", features = ["rt-multi-thread"] }
+
+[profile.release]
+# Fișierul .so ajunge în APK; fără simbolurile de depanare e de câteva ori mai mic.
+strip = true
+lto = true

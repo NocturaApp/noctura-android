@@ -1,0 +1,10 @@
+# Ce se construiește sau se generează; nimic de aici nu intră în repo.
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+core/target/
+# Biblioteca Rust și legăturile Kotlin, refăcute de scripts/build-core.sh.
+app/src/main/jniLibs/
+app/src/main/java/uniffi/

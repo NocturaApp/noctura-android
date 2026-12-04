@@ -1,0 +1,62 @@
+// Aplicația Android: Kotlin și Jetpack Compose pentru ecrane, miezul Rust
+// (`core/`) pentru add-on-uri, bibliotecă și torrent.
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "app.noctura"
+    compileSdk = 35
+    // NDK-ul cu care `cargo ndk` compilează miezul; același pe orice calculator.
+    ndkVersion = "27.2.12479018"
+
+    defaultConfig {
+        applicationId = "app.noctura"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+// Miezul Rust se recompilează înaintea fiecărui build; cargo sare peste el
+// când nu s-a schimbat nimic, deci costă doar câteva secunde.
+val buildCore by tasks.registering(Exec::class) {
+    workingDir = rootDir
+    commandLine("sh", "scripts/build-core.sh")
+    environment("ANDROID_NDK_HOME", android.ndkDirectory.absolutePath)
+}
+
+tasks.named("preBuild") {
+    dependsOn(buildCore)
+}
+
+dependencies {
+    val composeBom = platform("androidx.compose:compose-bom:2024.12.01")
+    implementation(composeBom)
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Posterele, încărcate și ținute în cache.
+    implementation("io.coil-kt.coil3:coil-compose:3.0.4")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
+    // Legăturile UniFFI cheamă biblioteca Rust prin JNA.
+    implementation("net.java.dev.jna:jna:5.15.0@aar")
+}

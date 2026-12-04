@@ -1,0 +1,59 @@
+# Noctura pentru Android
+
+Aplicația de telefon a lui Noctura. Designul și motivele din spatele lui sunt în
+[PLAN.md din NocturaApp/noctura](https://github.com/NocturaApp/noctura/blob/main/PLAN.md);
+aici e doar ce ține de Android.
+
+## Ce vrem
+
+- **Aceeași aplicație, pe telefon.** Aceleași culori (cerneală și coral), poster mare
+  sus și rânduri dedesubt. Unde un telefon cere altceva decât un ecran mare (bara de
+  jos, ecranul titlului, playerul pe orizontală), urmăm Netflix pe telefon.
+- **Același comportament.** Add-on-urile Stremio, biblioteca și motorul de torrent sunt
+  crate-urile Rust ale aplicației de desktop, nu rescrise în Kotlin.
+- **Profiluri ca la Netflix.** Telefonul se leagă de Noctura Server cu un cod de o
+  singură dată; după aceea vede toate profilurile, cu PIN unde există. Fără conturi
+  pe profil.
+- Android întâi; iOS vine după, cu același miez.
+
+## Cum e făcută
+
+| Parte | Alegere | De ce |
+| --- | --- | --- |
+| Ecrane | Kotlin + Jetpack Compose | Nativ, rapid, liste lungi de postere fără efort. |
+| Miez | Rust (`core/`), prin UniFFI | Aceleași crate-uri ca desktopul și serverul. |
+| Crate-uri comune | git, din NocturaApp/noctura | Ca la noctura-server: o schimbare acolo ajunge aici. |
+| Postere | Coil | Cache pe disc și în memorie, făcut pentru Compose. |
+| Player | libmpv pentru Android | Redă DTS, ASS și MKV ca pe desktop; ExoPlayer nu. |
+| Certificate | cele ale telefonului (`core/src/certs.rs`) | Verificatorul de sistem al lui reqwest cere JNI pe Android. |
+
+Funcțiile Rust sunt sincrone și Kotlin le cheamă pe `Dispatchers.IO`: miezul are
+runtime-ul lui tokio (`core/src/net.rs`), deci nu avem nevoie de funcții `async`
+prin UniFFI.
+
+## Etape
+
+**Faza 1: Acasă.** Proiectul Gradle, miezul Rust pe arm64 și x86_64, tema de pe
+desktop și ecranul Acasă cu rândurile Cinemeta. *Făcut.*
+
+**Faza 2: titlul și căutarea.** Ecranul titlului (fundal, descriere, episoade),
+căutarea în add-on-uri, bara de jos (Acasă, Căutare, Descărcări, Profil).
+
+**Faza 3: redarea.** Motorul de torrent din `noctura-torrent` pornit în aplicație,
+serverul HTTP local și libmpv pe tot ecranul. Filmul merge doar pe orizontală:
+playerul se întoarce în landscape când pornește, oricum ar ține omul telefonul,
+și lasă ecranul liber să se rotească iar când iese. Aici verificăm librqbit pe Android:
+socket-uri, memoria, consumul de baterie, oprirea când aplicația trece în fundal.
+
+**Faza 4: Noctura Server.** Legarea cu cod, profilurile și PIN-ul, progresul și „Continuă
+vizionarea” sincronizate cu desktopul.
+
+**Faza 5: finisare.** Traduceri (aceleași limbi ca pe desktop), pictograma, APK semnat
+publicat cu fiecare versiune, poate F-Droid.
+
+## Întrebări deschise
+
+- Rândurile de pe Acasă amestecă pe desktop mai multe surse și gusturile omului
+  (`home_mix.rs`, `home_order.rs`). Logica stă în `crates/app`, legată de GPUI; o mutăm
+  într-un crate comun când telefonul are nevoie de ea, în loc s-o copiem.
+- Unde stau filmele descărcate: în memoria aplicației sau pe cardul SD.
