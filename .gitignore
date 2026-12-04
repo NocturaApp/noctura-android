@@ -8,3 +8,6 @@ core/target/
 # Biblioteca Rust și legăturile Kotlin, refăcute de scripts/build-core.sh.
 app/src/main/jniLibs/
 app/src/main/java/uniffi/
+# Cheia de semnare a release-urilor nu intră niciodată în repo.
+*.jks
+*.keystore

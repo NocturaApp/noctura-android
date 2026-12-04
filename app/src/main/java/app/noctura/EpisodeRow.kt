@@ -3,7 +3,6 @@
 // lista să rămână ușor de parcurs.
 package app.noctura
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,12 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -31,16 +28,7 @@ import uniffi.noctura_mobile.Episode
 fun EpisodeRow(episode: Episode, onPick: (Episode) -> Unit) {
     Column(Modifier.clickable { onPick(episode) }.padding(horizontal = 16.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AsyncImage(
-                model = episode.thumbnail,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .width(130.dp)
-                    .aspectRatio(16f / 9f)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(Noctura.Surface),
-            )
+            Artwork(episode.thumbnail, null, Modifier.width(130.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(4.dp)))
             Column(Modifier.padding(start = 12.dp)) {
                 Text(
                     "${episode.number}. ${episode.title}",

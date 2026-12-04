@@ -39,12 +39,7 @@ fun TitleHeader(card: Card, details: Details?, onBack: () -> Unit) {
     val fade = Brush.verticalGradient(listOf(Color.Transparent, Noctura.Bg))
     Column {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 10f).background(Noctura.Surface)) {
-            AsyncImage(
-                model = image,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
-            )
+            Artwork(image, null, Modifier.matchParentSize())
             Box(Modifier.matchParentSize().background(fade))
             BackButton(onBack)
         }

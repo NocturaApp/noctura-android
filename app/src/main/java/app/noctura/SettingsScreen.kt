@@ -5,20 +5,20 @@ package app.noctura
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.AddonInfo
 import uniffi.noctura_mobile.installedAddons
 import uniffi.noctura_mobile.popularAddons
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 /// Listele rămân încărcate cât omul trece pe alte file.
 class SettingsState {
@@ -32,7 +32,7 @@ class SettingsState {
 }
 
 @Composable
-fun SettingsScreen(state: SettingsState) {
+fun SettingsScreen(state: SettingsState, onBack: () -> Unit) {
     LaunchedEffect(Unit) {
         state.installed = withContext(Dispatchers.IO) { installedAddons() }
         if (state.popular == null) {
@@ -40,8 +40,9 @@ fun SettingsScreen(state: SettingsState) {
         }
     }
     val mine = state.installed.map { it.link }.toSet()
-    LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).statusBarsPadding()) {
-        item { SettingsTitle("Surse și add-on-uri") }
+    LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
+        item { PageBar("Setări", onBack) }
+        item { SectionTitle("Surse și add-on-uri") }
         item { AddonLinkField(state) }
         item { SectionTitle("Instalate") }
         if (state.installed.isEmpty()) item { SettingsNote("Niciun add-on încă. Fără ele, „Redă” nu are de unde porni filmul.") }

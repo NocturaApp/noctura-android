@@ -58,10 +58,17 @@ vizionarea” sincronizate cu desktopul. Serverul are un singur jurnal de sincro
 `sync.json` în aceeași formă (`core/src/store.rs`). *Făcut: legare, „Cine se uită?”,
 PIN, profil nou, progres salvat la ieșire și „Redă” de unde ai rămas. Încercat pe
 emulator cu un server de test după API-ul real, nu încă cu Noctura Server adevărat.
-Rămân: rândul „Continuă vizionarea” pe Acasă, Lista mea, pozele de profil.*
+Apoi: rândul „Continuă vizionarea” pe Acasă (progresul e scris în forma desktopului,
+deci un film început pe calculator continuă pe telefon), pozele de profil (aceleași 24
+de avataruri ca pe desktop) și pagina „Istoric de vizionare” din Profil. Rămâne: Lista
+mea.*
 
 **Faza 5: finisare.** Traduceri (aceleași limbi ca pe desktop), pictograma, APK semnat
-publicat cu fiecare versiune, poate F-Droid.
+publicat cu fiecare versiune, poate F-Droid. *Făcute: pictograma (și cea monocromă
+pentru Android 13), designul apropiat de desktop și de Netflix pe telefon (poster mare
+ca un card, bara de sus care se umple la derulare, imagini care pulsează până se
+încarcă) și workflow-ul care publică APK-ul semnat la fiecare tag (`docs/RELEASE.md`:
+cheia o face omul, o singură dată). Rămân: traducerile.*
 
 ## Întrebări deschise
 

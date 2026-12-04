@@ -3,15 +3,17 @@
 // din nou, ca un profil nou făcut pe calculator să apară fără repornire.
 package app.noctura
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Profile
+import uniffi.noctura_mobile.addProfile
 import uniffi.noctura_mobile.chooseProfile
+import uniffi.noctura_mobile.setPicture
 import uniffi.noctura_mobile.profiles
 import uniffi.noctura_mobile.syncNow
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class Who {
     // `null` până le citim prima dată.
@@ -41,4 +43,15 @@ suspend fun refreshProfiles(who: Who) {
 suspend fun pick(who: Who, profile: Profile) {
     withContext(Dispatchers.IO) { chooseProfile(profile.uid) }
     who.current = profile
+}
+
+/// Profilul nou ajunge și pe server, ca să apară imediat și pe calculator.
+suspend fun addNewProfile(who: Who, name: String) {
+    withContext(Dispatchers.IO) { addProfile(name); syncNow() }
+    refreshProfiles(who)
+}
+
+suspend fun changePicture(who: Who, profile: Profile, picture: String) {
+    withContext(Dispatchers.IO) { setPicture(profile.uid, picture); syncNow() }
+    refreshProfiles(who)
 }

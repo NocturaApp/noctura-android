@@ -11,9 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -21,6 +19,8 @@ import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Card
 import uniffi.noctura_mobile.Row
 import uniffi.noctura_mobile.search
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 /// Ce ține minte Căutarea cât omul e pe altă filă sau într-un titlu.
 class SearchState {

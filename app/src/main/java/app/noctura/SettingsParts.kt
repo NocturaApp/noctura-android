@@ -49,8 +49,9 @@ fun Row2(first: @Composable () -> Unit, second: @Composable () -> Unit) {
     }
 }
 
-/// Plin (coral) pentru „Adaugă”, cu contur pentru „Scoate”, ca ștergerea să nu
-/// fie butonul care sare în ochi.
+/// Plin pentru „Adaugă”, cu contur pentru „Scoate”, ca ștergerea să nu fie
+/// butonul care sare în ochi. Plinul e gri cu text coral, nu coral întreg: pe o
+/// listă lungă de add-on-uri, zece butoane coral țipă mai tare decât posterele.
 @Composable
 fun SmallButton(label: String, busy: Boolean, filled: Boolean = true, onClick: () -> Unit) {
     val shape = RoundedCornerShape(6.dp)
@@ -62,9 +63,9 @@ fun SmallButton(label: String, busy: Boolean, filled: Boolean = true, onClick: (
         onClick = onClick,
         enabled = !busy,
         shape = shape,
-        colors = ButtonDefaults.buttonColors(containerColor = Noctura.Accent, contentColor = Noctura.Text),
+        colors = ButtonDefaults.buttonColors(containerColor = Noctura.Skeleton, contentColor = Noctura.Accent),
     ) {
-        if (busy) CircularProgressIndicator(Modifier.size(16.dp), color = Noctura.Text, strokeWidth = 2.dp)
-        else Text(label)
+        if (busy) CircularProgressIndicator(Modifier.size(16.dp), color = Noctura.Accent, strokeWidth = 2.dp)
+        else Text(label, fontWeight = FontWeight.SemiBold)
     }
 }

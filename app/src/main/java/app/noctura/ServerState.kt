@@ -3,15 +3,15 @@
 package app.noctura
 
 import android.os.Build
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.linkServer
 import uniffi.noctura_mobile.linkedServer
 import uniffi.noctura_mobile.syncNow
 import uniffi.noctura_mobile.unlinkServer
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class ServerState {
     var linked by mutableStateOf<String?>(null)

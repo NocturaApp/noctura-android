@@ -3,7 +3,6 @@
 // jumătate pe lățimea ecranului, ca să se vadă că rândul continuă.
 package app.noctura
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,11 +17,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import uniffi.noctura_mobile.Card
 import uniffi.noctura_mobile.Row
 
@@ -57,14 +54,8 @@ fun Poster(card: Card, onOpen: (Card) -> Unit) {
         Modifier
             .size(width = 110.dp, height = 165.dp)
             .clip(RoundedCornerShape(6.dp))
-            .background(Noctura.Surface)
             .clickable { onOpen(card) },
     ) {
-        AsyncImage(
-            model = card.poster,
-            contentDescription = card.name,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.matchParentSize(),
-        )
+        Artwork(card.poster, card.name, Modifier.matchParentSize())
     }
 }

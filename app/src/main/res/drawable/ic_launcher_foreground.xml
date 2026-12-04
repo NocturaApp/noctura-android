@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desenul pictogramei, tot din noctura.svg: coroana coral a unei eclipse,
+     discul negru și triunghiul de redare. Stă în zona sigură din mijloc, ca
+     orice formă de mască (cerc, pătrat) să-l lase întreg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:pathData="M152,512a360,360 0 1,0 720,0a360,360 0 1,0 -720,0">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="512" android:centerY="512" android:gradientRadius="360">
+                <item android:offset="0.62" android:color="#00FF7A59" />
+                <item android:offset="0.70" android:color="#FFFFB38F" />
+                <item android:offset="0.78" android:color="#8CFF7A59" />
+                <item android:offset="1" android:color="#00FF7A59" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF07080E" android:pathData="M262,512a250,250 0 1,0 500,0a250,250 0 1,0 -500,0" />
+    <path android:fillColor="#FFFF8A66" android:strokeColor="#FFFF8A66" android:strokeWidth="44"
+        android:strokeLineJoin="round" android:pathData="M445.5,418.5L445.5,605.5L624,512Z" />
+</vector>

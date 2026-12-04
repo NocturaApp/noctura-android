@@ -1,16 +1,17 @@
 // Posterul mare din capul ecranului Acasă, ca pe Netflix pe telefon: un poster
-// înalt, centrat, peste un fundal care se stinge în culoarea paginii. Deasupra,
-// numele aplicației, pe sub bara de stare.
+// înalt, centrat, cu genurile și butoanele „Redă” și „Detalii” în partea lui de
+// jos. În spate, același poster mărit și estompat umple ecranul cu culorile lui
+// și se stinge în culoarea paginii.
 package app.noctura
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,55 +19,55 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import uniffi.noctura_mobile.Card
 
 @Composable
-fun Hero(card: Card, onOpen: (Card) -> Unit) {
-    // Pornește din culoarea paginii, ca fâșia de sub bara de stare să nu se vadă.
-    val fade = Brush.verticalGradient(listOf(Noctura.Bg, Noctura.Surface, Noctura.Bg))
-    Column(
-        Modifier.fillMaxWidth().background(fade).statusBarsPadding(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            "NOCTURA",
-            color = Noctura.Accent,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Black,
-            letterSpacing = 3.sp,
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+fun Hero(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
+    Box(Modifier.fillMaxWidth()) {
+        // Estomparea merge de la Android 12; mai vechi, gradientul ajunge singur.
+        AsyncImage(
+            model = bigPoster(card.poster),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.matchParentSize().blur(48.dp).alpha(0.6f),
         )
-        Box(
-            Modifier
-                .fillMaxWidth(0.72f)
-                .aspectRatio(2f / 3f)
-                .shadow(24.dp, RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp))
-                .background(Noctura.Surface)
-                .clickable { onOpen(card) },
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Noctura.Bg.copy(alpha = 0.2f), Noctura.Bg))))
+        Column(
+            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 60.dp, bottom = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AsyncImage(
-                model = bigPoster(card.poster),
-                contentDescription = card.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.matchParentSize(),
-            )
+            HeroCard(card, onOpen, onPlay)
         }
-        Text(
-            card.genres.take(3).joinToString("  •  "),
-            color = Noctura.TextMuted,
-            fontSize = 14.sp,
-            modifier = Modifier.padding(top = 14.dp),
-        )
-        Spacer(Modifier.height(8.dp))
+    }
+}
+
+@Composable
+private fun HeroCard(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        Modifier.fillMaxWidth(0.84f).aspectRatio(2f / 3f).shadow(28.dp, shape).clip(shape)
+            .background(Noctura.Surface).clickable { onOpen(card) },
+    ) {
+        Artwork(bigPoster(card.poster), card.name, Modifier.matchParentSize())
+        val shade = Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.85f))
+        Box(Modifier.matchParentSize().background(shade))
+        Column(Modifier.align(Alignment.BottomCenter).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(card.genres.take(3).joinToString("  •  "), color = Noctura.TextOnArt, fontSize = 13.sp)
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                WideButton("Redă", light = true, Modifier.weight(1f)) { onPlay(card) }
+                WideButton("Detalii", light = false, Modifier.weight(1f)) { onOpen(card) }
+            }
+        }
     }
 }
 

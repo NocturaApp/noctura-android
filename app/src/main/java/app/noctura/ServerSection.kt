@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,13 +20,13 @@ import kotlinx.coroutines.launch
 fun ServerSection(server: ServerState, onSynced: () -> Unit) {
     val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) { loadServer(server) }
-    Column(Modifier.padding(horizontal = 16.dp)) {
+    Column {
         val linked = server.linked
         if (linked != null) {
             SettingsNoteText("Legat de $linked. Profilurile și progresul sunt aceleași ca pe calculator.")
             Row2(
-                first = { OutlinedButton(onClick = { scope.launch { syncServer(server); onSynced() } }) { Text("Sincronizează acum", color = Noctura.Text) } },
-                second = { OutlinedButton(onClick = { scope.launch { unlink(server) } }) { Text("Deconectează", color = Noctura.Text) } },
+                first = { WideButton("Sincronizează acum", light = false, icon = null) { scope.launch { syncServer(server); onSynced() } } },
+                second = { WideButton("Deconectează", light = false, icon = null) { scope.launch { unlink(server) } } },
             )
         } else {
             SettingsNoteText("Leagă telefonul de serverul de acasă ca să ai aceleași profiluri și să continui filmele începute pe calculator.")

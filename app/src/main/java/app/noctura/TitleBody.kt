@@ -16,9 +16,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Details
+import uniffi.noctura_mobile.Resume
 
-fun LazyListScope.titleBody(details: Details, onPlay: (PlayRequest) -> Unit) {
-    item { PlayButton(details, onPlay) }
+fun LazyListScope.titleBody(details: Details, resume: Resume?, onPlay: (PlayRequest) -> Unit) {
+    item { PlayButton(details, resume, onPlay) }
     item { About(details) }
     if (details.episodes.isNotEmpty()) {
         item {

@@ -8,6 +8,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import coil3.ImageLoader
+import coil3.compose.setSingletonImageLoaderFactory
+import coil3.svg.SvgDecoder
 import uniffi.noctura_mobile.setFolders
 
 class MainActivity : ComponentActivity() {
@@ -21,6 +24,10 @@ class MainActivity : ComponentActivity() {
         // Rust nu știe singur unde are voie aplicația să scrie pe Android.
         setFolders(filesDir.path, cacheDir.path)
         setContent {
+            // Avatarele profilurilor sunt SVG; posterele trec mai departe ca până acum.
+            setSingletonImageLoaderFactory { context ->
+                ImageLoader.Builder(context).components { add(SvgDecoder.Factory()) }.build()
+            }
             NocturaTheme {
                 NocturaApp()
             }

@@ -16,6 +16,8 @@ object Noctura {
     val Skeleton = Color(0xFF232B3F)
     val Text = Color(0xFFFFFFFF)
     val TextMuted = Color(0xFFB8C0D4)
+    // Text peste imagini: puțin mai cald decât albul pur.
+    val TextOnArt = Color(0xFFE2E7F2)
     // Accentul coral: logo, progres, butonul principal.
     val Accent = Color(0xFFFF7A59)
 }

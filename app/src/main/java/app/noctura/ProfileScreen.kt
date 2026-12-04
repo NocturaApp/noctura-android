@@ -1,44 +1,78 @@
-// Fila Profil: cine se uită acum, celelalte profiluri (și unul nou), apoi
-// legarea cu Noctura Server, care ține profilurile și progresul la fel pe
-// telefon și pe calculator.
+// Fila Profil, ca „Netflix-ul meu” de pe telefon: avatarul mare al celui care
+// se uită (atins, schimbă desenul), numele și „Schimbă profilul”, legăturile
+// spre istoric și setări, apoi profilurile casei și Noctura Server.
 package app.noctura
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import uniffi.noctura_mobile.Profile
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 @Composable
-fun ProfileScreen(who: Who, server: ServerState) {
+fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit) {
     val scope = rememberCoroutineScope()
+    var adding by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).statusBarsPadding()) {
-        item { SettingsTitle("Profil") }
         who.current?.let { current ->
-            item { ProfileTile(current, size = 96.dp) {} }
+            item { Me(current, onPicture = { scope.launch { changePicture(who, current, it) } }, onSwitch = { who.current = null }) }
         }
         item {
-            OutlinedButton(onClick = { who.current = null }, modifier = Modifier.padding(horizontal = 16.dp)) {
-                Text("Schimbă profilul", color = Noctura.Text)
+            // Ca în meniul „Netflix-ul meu”: istoricul și setările sunt pagini, nu file.
+            SectionCard("Noctura") {
+                LinkRow(painterResource(R.drawable.ic_history), "Istoric de vizionare") { onPage(Page.History) }
+                LinkRow(rememberVectorPainter(Icons.Outlined.Settings), "Setări") { onPage(Page.Settings) }
             }
         }
-        item { SectionTitle("Toate profilurile") }
         item {
-            LazyRow {
-                items(who.profiles ?: emptyList()) { profile -> ProfileTile(profile, size = 64.dp) {} }
+            SectionCard("Profiluri") {
+                LazyRow {
+                    // Alt profil se alege din „Cine se uită?”, unde se cere și PIN-ul.
+                    items(who.profiles ?: emptyList()) { profile -> ProfileTile(profile, size = 60.dp) { who.current = null } }
+                    item { AddTile(60.dp) { adding = true } }
+                }
             }
         }
-        item { AddProfileField(onAdded = { scope.launch { refreshProfiles(who) } }) }
-        item { SectionTitle("Noctura Server") }
-        item { ServerSection(server, onSynced = { scope.launch { refreshProfiles(who) } }) }
+        item {
+            SectionCard("Noctura Server") {
+                ServerSection(server, onSynced = { scope.launch { refreshProfiles(who) } })
+            }
+        }
     }
+    if (adding) AddProfileDialog(onClose = { adding = false }, onAdd = { scope.launch { addNewProfile(who, it) } })
+}
+
+@Composable
+private fun Me(profile: Profile, onPicture: (String) -> Unit, onSwitch: () -> Unit) {
+    var picking by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Avatar(profile, 96.dp, Modifier.clickable { picking = true })
+        Text(profile.name, color = Noctura.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
+        Text("Atinge avatarul ca să-l schimbi", color = Noctura.TextMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+        WideButton("Schimbă profilul", light = false, Modifier.padding(top = 16.dp), icon = null, onClick = onSwitch)
+    }
+    if (picking) AvatarPicker(onClose = { picking = false }, onPick = onPicture)
 }

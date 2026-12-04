@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pentru pictogramele colorate după tema telefonului (Android 13+): doar
+     inelul și triunghiul, într-o singură culoare. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:strokeColor="#FF000000" android:strokeWidth="36"
+        android:pathData="M242,512a270,270 0 1,0 540,0a270,270 0 1,0 -540,0" />
+    <path android:fillColor="#FF000000" android:strokeColor="#FF000000" android:strokeWidth="44"
+        android:strokeLineJoin="round" android:pathData="M445.5,418.5L445.5,605.5L624,512Z" />
+</vector>

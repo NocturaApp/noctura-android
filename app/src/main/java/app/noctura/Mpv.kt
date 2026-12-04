@@ -8,11 +8,11 @@ package app.noctura
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import dev.jdtech.mpv.MPVLib
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class Mpv(context: Context) : MPVLib.EventObserver {
     private val main = Handler(Looper.getMainLooper())

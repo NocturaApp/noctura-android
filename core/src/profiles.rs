@@ -24,6 +24,8 @@ pub struct Profile {
     pub color: u32,
     pub kids: bool,
     pub locked: bool,
+    /// Avatarul ales pe desktop (`emoji-03`); gol când profilul n-are unul.
+    pub picture: String,
 }
 
 /// Toate profilurile, după nume. Un telefon fără niciunul primește „Eu”.
@@ -50,6 +52,17 @@ pub fn check_pin(uid: String, pin: String) -> bool {
     with_store(|store| match store.items.get(&format!("profile/{uid}")) {
         Some(item) => pin_of(&item.body) == pin.trim(),
         None => false,
+    })
+}
+
+/// Avatarul nou al unui profil; restul profilului rămâne cum era.
+#[uniffi::export]
+pub fn set_picture(uid: String, picture: String) {
+    with_store(|store| {
+        let Some(item) = store.items.get(&format!("profile/{uid}")) else { return };
+        let mut body = item.body.clone();
+        body["picture"] = Value::String(picture);
+        store.put("profile", &uid, body);
     })
 }
 
@@ -83,6 +96,7 @@ fn profile(item: &Item) -> Profile {
         color: 0xFF00_0000 | COLORS[color],
         kids: body["kids"].as_bool().unwrap_or(false),
         locked: !pin_of(body).is_empty(),
+        picture: body["picture"].as_str().unwrap_or("").to_string(),
     }
 }
 

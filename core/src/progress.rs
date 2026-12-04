@@ -1,6 +1,9 @@
 //! Cât a văzut omul din fiecare film, ca „Redă” să continue de unde a rămas,
-//! pe telefon sau pe calculator. Forma e a desktopului: cheia e profilul plus
-//! fișierul din torrent, iar filmul e „văzut” de la 90% încolo.
+//! pe telefon sau pe calculator. Forma e a desktopului (`history.rs` acolo):
+//! sursa „stremio”, id-ul titlului de la Cinemeta (la seriale al serialului,
+//! nu al episodului) și linkul magnet, ca desktopul să poată porni filmul
+//! început pe telefon. Cheia e profilul plus fișierul din torrent, iar filmul
+//! e „văzut” de la 90% încolo.
 
 use serde_json::json;
 
@@ -31,11 +34,12 @@ pub fn save_progress(watched: Watched) {
     with_store(|store| {
         let Some(uid) = store.profile.clone() else { return };
         let finished = watched.duration > 0.0 && watched.position >= watched.duration * FINISHED_AT;
-        let kind = if watched.season.is_some() { "episode" } else { "movie" };
+        let kind = if watched.season.is_some() { "series" } else { "movie" };
+        let magnet = format!("magnet:?xt=urn:btih:{}", watched.info_hash);
         let body = json!({
             "kind": kind, "name": watched.name, "poster": watched.poster.unwrap_or_default(),
-            "source": "cinemeta", "source_id": watched.id,
-            "infohash": watched.info_hash, "file_index": watched.file_index, "file_name": "", "magnet": "",
+            "source": SOURCE, "source_id": title_id(&watched.id),
+            "infohash": watched.info_hash, "file_index": watched.file_index, "file_name": "", "magnet": magnet,
             "season": watched.season, "episode": watched.episode,
             "position": watched.position, "duration": watched.duration, "finished": finished,
         });
@@ -44,25 +48,36 @@ pub fn save_progress(watched: Watched) {
     })
 }
 
+/// Sursa titlurilor din add-on-uri, scrisă la fel ca pe desktop.
+pub const SOURCE: &str = "stremio";
+
+/// `tt0903747:1:3` (episod) devine `tt0903747` (serialul); un film rămâne la fel.
+pub fn title_id(id: &str) -> &str {
+    id.split(':').next().unwrap_or(id)
+}
+
 /// Secunda de la care continuăm; 0 pentru un film nou sau deja văzut. Căutăm
-/// întâi exact fișierul pornit, apoi orice fișier al aceluiași titlu.
+/// întâi exact fișierul pornit, apoi același film (sau episod) din alt torrent.
 #[uniffi::export]
-pub fn resume_at(info_hash: String, file_index: u32, id: String) -> f64 {
+pub fn resume_at(info_hash: String, file_index: u32, id: String, season: Option<u32>, episode: Option<u32>) -> f64 {
     with_store(|store| {
         let Some(uid) = store.profile.clone() else { return 0.0 };
         let exact = format!("progress/{uid}/{info_hash}:{file_index}");
         if let Some(item) = store.items.get(&exact) {
             return position(&item.body);
         }
-        newest_for_title(store, &uid, &id)
+        newest_for_title(store, &uid, title_id(&id), season, episode)
     })
 }
 
-fn newest_for_title(store: &Store, uid: &str, id: &str) -> f64 {
+fn newest_for_title(store: &Store, uid: &str, id: &str, season: Option<u32>, episode: Option<u32>) -> f64 {
     let prefix = format!("{uid}/");
     let mut found = None;
     for item in store.of_kind("progress") {
-        if item.key.starts_with(&prefix) && item.body["source_id"].as_str() == Some(id) {
+        let body = &item.body;
+        let same_episode = body["season"].as_u64() == season.map(u64::from)
+            && body["episode"].as_u64() == episode.map(u64::from);
+        if item.key.starts_with(&prefix) && body["source_id"].as_str() == Some(id) && same_episode {
             if found.is_none_or(|(at, _)| item.changed_at > at) {
                 found = Some((item.changed_at, position(&item.body)));
             }

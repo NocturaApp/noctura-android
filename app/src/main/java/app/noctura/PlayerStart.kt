@@ -35,7 +35,9 @@ suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
         return
     }
     val hash = started.infoHash
-    val resume = if (hash == null) 0.0 else withContext(Dispatchers.IO) { resumeAt(hash, started.fileIndex, request.id) }
+    val resume = if (hash == null) 0.0 else withContext(Dispatchers.IO) {
+        resumeAt(hash, started.fileIndex, request.id, request.season?.toUInt(), request.episode?.toUInt())
+    }
     mpv.load(url, resume)
     state.playing = true
 }

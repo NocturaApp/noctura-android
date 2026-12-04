@@ -16,12 +16,33 @@ android {
         applicationId = "app.noctura"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // Release-ul din GitHub dă versiunea din tag (`v0.2.0` → „0.2.0”);
+        // un build de pe calculator rămâne 0.1.0.
+        versionName = System.getenv("NOCTURA_VERSION") ?: "0.1.0"
+        versionCode = versionCodeOf(versionName ?: "0.1.0")
         // Telefoanele (arm64) și emulatorul de pe calculator (x86_64); libmpv
         // vine și pentru procesoare vechi pe 32 de biți, pe care le lăsăm afară.
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")
+        }
+    }
+
+    // Cheia de semnare stă doar în secretele GitHub (docs/RELEASE.md); fără ea,
+    // un build de release de pe calculator iese nesemnat.
+    val keystore = System.getenv("NOCTURA_KEYSTORE")
+    signingConfigs {
+        create("release") {
+            if (keystore != null) {
+                storeFile = file(keystore)
+                storePassword = System.getenv("NOCTURA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("NOCTURA_KEY_ALIAS")
+                keyPassword = System.getenv("NOCTURA_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 
@@ -37,6 +58,12 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+/// 0.2.13 → 213: fiecare versiune nouă are un număr mai mare, cum cere Android.
+fun versionCodeOf(name: String): Int {
+    val parts = name.split(".").map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0)
+    return parts[0] * 10000 + parts[1] * 100 + parts[2]
 }
 
 // Miezul Rust se recompilează înaintea fiecărui build; cargo sare peste el
@@ -64,6 +91,10 @@ dependencies {
     // Posterele, încărcate și ținute în cache.
     implementation("io.coil-kt.coil3:coil-compose:3.0.4")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
+    // Avatarele profilurilor sunt SVG-urile de pe desktop.
+    implementation("io.coil-kt.coil3:coil-svg:3.0.4")
+    // „Continuă vizionarea” se citește din nou când omul revine din player.
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     // Legăturile UniFFI cheamă biblioteca Rust prin JNA.
     implementation("net.java.dev.jna:jna:5.15.0@aar")
     // Playerul: libmpv construit pentru Android, același mpv ca pe desktop.

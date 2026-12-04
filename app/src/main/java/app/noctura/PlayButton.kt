@@ -1,39 +1,49 @@
 // Butonul „Redă” de pe pagina titlului: alb, pe toată lățimea, ca pe Netflix
-// pe telefon. La seriale pornește primul episod și spune care e.
+// pe telefon. Un titlu început devine „Continuă”, cu bara de progres și
+// minutele rămase dedesubt; la seriale pornește episodul la care ai rămas.
 package app.noctura
 
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Details
+import uniffi.noctura_mobile.Resume
 
 @Composable
-fun PlayButton(details: Details, onPlay: (PlayRequest) -> Unit) {
-    val first = details.episodes.firstOrNull()
-    val label = if (first == null) "Redă" else "Redă S${first.season} E${first.number}"
-    Button(
-        onClick = { onPlay(firstRequest(details)) },
-        shape = RoundedCornerShape(4.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-    ) {
-        Icon(Icons.Filled.PlayArrow, contentDescription = null)
-        Spacer(Modifier.width(6.dp))
-        Text(label, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+fun PlayButton(details: Details, resume: Resume?, onPlay: (PlayRequest) -> Unit) {
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
+        if (resume != null) {
+            val episode = if (resume.season != null) " S${resume.season} E${resume.episode}" else ""
+            WideButton("Continuă$episode", light = true, Modifier.fillMaxWidth()) { onPlay(resume.playRequest()) }
+            Left(resume)
+        } else {
+            val first = details.episodes.firstOrNull()
+            val label = if (first == null) "Redă" else "Redă S${first.season} E${first.number}"
+            WideButton(label, light = true, Modifier.fillMaxWidth()) { onPlay(firstRequest(details)) }
+        }
+    }
+}
+
+/// Bara subțire cu cât s-a văzut și minutele rămase, ca sub „Resume” pe Netflix.
+@Composable
+private fun Left(resume: Resume) {
+    Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f).height(3.dp).background(Color.White.copy(alpha = 0.25f))) {
+            Box(Modifier.fillMaxWidth(resume.done).fillMaxHeight().background(Noctura.Accent))
+        }
+        Text("${resume.minutesLeft} min rămase", color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 10.dp))
     }
 }
 
