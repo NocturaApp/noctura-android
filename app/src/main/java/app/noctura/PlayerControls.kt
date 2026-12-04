@@ -1,0 +1,54 @@
+// Butoanele de peste film: o atingere le arată, alta le ascunde, și dispar
+// singure după trei secunde cât filmul merge. Sus numele și „înapoi”, la
+// mijloc ±10 secunde și pauza, jos bara de timp.
+package app.noctura
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+
+private const val HIDE_AFTER_MS = 3000L
+
+@Composable
+fun PlayerControls(title: String, mpv: Mpv, onExit: () -> Unit) {
+    var shown by remember { mutableStateOf(true) }
+    // Orice atingere a unui buton numără din nou cele trei secunde.
+    var touched by remember { mutableStateOf(0) }
+    LaunchedEffect(shown, mpv.paused, touched) {
+        if (shown && !mpv.paused) {
+            delay(HIDE_AFTER_MS)
+            shown = false
+        }
+    }
+    val tap = remember { MutableInteractionSource() }
+    Box(Modifier.fillMaxSize().clickable(tap, indication = null) { shown = !shown }) {
+        if (!shown) return@Box
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
+        TopBar(title, onExit)
+        Row(
+            Modifier.align(Alignment.Center),
+            horizontalArrangement = Arrangement.spacedBy(48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SeekButton("−10") { mpv.seekBy(-10); touched += 1 }
+            PlayPause(mpv.paused) { mpv.togglePause(); touched += 1 }
+            SeekButton("+10") { mpv.seekBy(10); touched += 1 }
+        }
+        TimeBar(mpv, Modifier.align(Alignment.BottomCenter), onTouch = { touched += 1 })
+    }
+}

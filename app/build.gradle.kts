@@ -18,6 +18,11 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        // Telefoanele (arm64) și emulatorul de pe calculator (x86_64); libmpv
+        // vine și pentru procesoare vechi pe 32 de biți, pe care le lăsăm afară.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "x86_64")
+        }
     }
 
     buildFeatures {
@@ -61,4 +66,7 @@ dependencies {
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
     // Legăturile UniFFI cheamă biblioteca Rust prin JNA.
     implementation("net.java.dev.jna:jna:5.15.0@aar")
+    // Playerul: libmpv construit pentru Android, același mpv ca pe desktop.
+    // 1.x cere Android SDK 36+ la compilare; trecem la ea odată cu AGP-ul nou.
+    implementation("dev.jdtech.mpv:libmpv:0.5.1")
 }

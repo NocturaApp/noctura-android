@@ -4,6 +4,7 @@
 package app.noctura
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -27,8 +28,8 @@ import java.util.Locale
 import uniffi.noctura_mobile.Episode
 
 @Composable
-fun EpisodeRow(episode: Episode) {
-    Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+fun EpisodeRow(episode: Episode, onPick: (Episode) -> Unit) {
+    Column(Modifier.clickable { onPick(episode) }.padding(horizontal = 16.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AsyncImage(
                 model = episode.thumbnail,

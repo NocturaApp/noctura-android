@@ -1,6 +1,7 @@
 // Episoadele unui serial: sezoanele ca butoane pe un rând (ușor de atins cu
 // degetul, fără meniu derulant), apoi episoadele sezonului ales, fiecare cu
-// imaginea lui, numele și descrierea, ca pe Netflix pe telefon.
+// imaginea lui, numele și descrierea, ca pe Netflix pe telefon. Atingerea
+// unui episod îl pornește.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -28,7 +29,7 @@ import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Episode
 
 @Composable
-fun Episodes(episodes: List<Episode>) {
+fun Episodes(episodes: List<Episode>, onPick: (Episode) -> Unit) {
     val seasons = episodes.map { it.season }.distinct()
     var season by remember(episodes) { mutableStateOf(seasons.first()) }
 
@@ -39,7 +40,7 @@ fun Episodes(episodes: List<Episode>) {
         }
         for (episode in episodes) {
             if (episode.season == season) {
-                EpisodeRow(episode)
+                EpisodeRow(episode, onPick)
             }
         }
     }

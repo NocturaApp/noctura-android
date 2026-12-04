@@ -1,4 +1,4 @@
-// Scheletul aplicației: filele de jos (Acasă, Căutare) și pagina titlului
+// Scheletul aplicației: filele de jos (Acasă, Căutare, Setări) și pagina titlului
 // deschisă peste ele. Filele rămân dedesubt cât e deschis un titlu, ca la
 // întoarcere rândurile și locul din listă să fie cum le-a lăsat omul.
 package app.noctura
@@ -16,7 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import uniffi.noctura_mobile.Card
 
-enum class Tab { Home, Search }
+enum class Tab { Home, Search, Settings }
 
 @Composable
 fun NocturaApp() {
@@ -25,6 +25,7 @@ fun NocturaApp() {
     var open by remember { mutableStateOf<Card?>(null) }
     val home = remember { HomeState() }
     val search = remember { SearchState() }
+    val settings = remember { SettingsState() }
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(
@@ -35,6 +36,7 @@ fun NocturaApp() {
                 when (tab) {
                     Tab.Home -> HomeScreen(home, onOpen = { open = it })
                     Tab.Search -> SearchScreen(search, onOpen = { open = it })
+                    Tab.Settings -> SettingsScreen(settings)
                 }
             }
         }

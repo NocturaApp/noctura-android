@@ -1,5 +1,5 @@
 // Corpul paginii unui titlu: descrierea, distribuția și regia, apoi, la
-// seriale, episoadele. Mesajul de eroare stă tot aici, în locul corpului.
+// seriale, episoadele. Butonul „Redă” stă deasupra tuturor. Mesajul de eroare stă tot aici, în locul corpului.
 package app.noctura
 
 import androidx.compose.foundation.layout.Column
@@ -17,10 +17,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Details
 
-fun LazyListScope.titleBody(details: Details) {
+fun LazyListScope.titleBody(details: Details, onPlay: (PlayRequest) -> Unit) {
+    item { PlayButton(details, onPlay) }
     item { About(details) }
     if (details.episodes.isNotEmpty()) {
-        item { Episodes(details.episodes) }
+        item {
+            Episodes(details.episodes, onPick = { episode ->
+                onPlay(PlayRequest(details.kind, episode.id, details.name, episode.season.toInt(), episode.number.toInt()))
+            })
+        }
     }
 }
 

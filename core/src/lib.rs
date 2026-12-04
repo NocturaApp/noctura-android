@@ -4,19 +4,28 @@
 //!
 //! UniFFI face din funcțiile marcate `#[uniffi::export]` funcții Kotlin obișnuite.
 
+mod addons_popular;
+mod addons_store;
 mod cards;
 mod certs;
 mod cinemeta;
 mod details;
+mod folders;
 mod home;
 mod net;
+mod playback;
+mod playback_stats;
 mod rows;
 mod search;
+mod source_rank;
+mod source_text;
+mod sources;
 
 pub use cards::{Card, Row};
 pub use details::{Details, Episode, title_details};
 pub use home::home_rows;
 pub use search::search;
+pub use sources::Source;
 
 // Codul de legătură cerut de UniFFI; singurul macro din crate.
 uniffi::setup_scaffolding!();

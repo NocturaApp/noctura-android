@@ -45,6 +45,12 @@ serverul HTTP local și libmpv pe tot ecranul. Filmul merge doar pe orizontală:
 playerul se întoarce în landscape când pornește, oricum ar ține omul telefonul,
 și lasă ecranul liber să se rotească iar când iese. Aici verificăm librqbit pe Android:
 socket-uri, memoria, consumul de baterie, oprirea când aplicația trece în fundal.
+Sursele vin de la add-on-urile alese de om în fila Setări (Noctura nu vine cu
+surse, ca pe desktop); primele trei torrente fac o cursă și câștigă cel care
+aduce primul începutul filmului. Alegerea manuală a sursei și subtitrările vin
+după ce pornirea merge bine pe telefoane reale. *Merge pe emulator (Torrentio, film
+pornit în ~5 secunde); bateria și oprirea în fundal rămân de verificat pe un
+telefon real. libmpv e la 0.5.1: 1.x cere Android SDK 36+ și un AGP mai nou.*
 
 **Faza 4: Noctura Server.** Legarea cu cod, profilurile și PIN-ul, progresul și „Continuă
 vizionarea” sincronizate cu desktopul.

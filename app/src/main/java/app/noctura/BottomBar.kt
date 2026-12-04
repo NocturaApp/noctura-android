@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -21,6 +22,7 @@ fun BottomBar(current: Tab, onPick: (Tab) -> Unit) {
     NavigationBar(containerColor = Noctura.Bg) {
         BarItem(Tab.Home, current, Icons.Filled.Home, "Acasă", onPick)
         BarItem(Tab.Search, current, Icons.Filled.Search, "Căutare", onPick)
+        BarItem(Tab.Settings, current, Icons.Filled.Settings, "Setări", onPick)
     }
 }
 
