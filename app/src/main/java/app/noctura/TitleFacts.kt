@@ -42,9 +42,9 @@ private fun facts(details: Details): List<String> {
 }
 
 fun duration(minutes: Int): String = when {
-    minutes < 60 -> "$minutes min"
-    minutes % 60 == 0 -> "${minutes / 60} h"
-    else -> "${minutes / 60} h ${minutes % 60} min"
+    minutes < 60 -> text(R.string.minutes, minutes)
+    minutes % 60 == 0 -> text(R.string.hours, minutes / 60)
+    else -> text(R.string.hours_minutes, minutes / 60, minutes % 60)
 }
 
-fun seasons(count: Int): String = if (count == 1) "1 sezon" else "$count sezoane"
+fun seasons(count: Int): String = plural(R.plurals.seasons, count)

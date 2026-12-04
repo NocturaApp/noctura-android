@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- O singură activitate; ecranele sunt Compose. Internetul e pentru add-on-uri
-     și postere, mai târziu și pentru torrent și Noctura Server. -->
+     și postere, mai târziu și pentru torrent și Noctura Server. `supportsRtl`
+     întoarce ecranele de la dreapta la stânga în arabă și urdu. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:label="Noctura"
+        android:supportsRtl="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@android:style/Theme.Material.NoActionBar">

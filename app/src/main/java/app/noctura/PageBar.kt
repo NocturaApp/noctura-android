@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,7 +23,7 @@ import androidx.compose.ui.unit.sp
 fun PageBar(title: String, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Înapoi", tint = Noctura.Text)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Noctura.Text)
         }
         Text(title, color = Noctura.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
     }

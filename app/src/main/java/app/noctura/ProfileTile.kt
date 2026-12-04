@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,7 +27,7 @@ fun ProfileTile(profile: Profile, size: Dp = 96.dp, onClick: () -> Unit) {
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(profile.name, color = Noctura.Text, fontSize = if (size > 80.dp) 16.sp else 13.sp, maxLines = 1)
             if (profile.locked) {
-                Icon(Icons.Filled.Lock, contentDescription = "Are PIN", tint = Noctura.TextMuted, modifier = Modifier.padding(start = 4.dp).size(14.dp))
+                Icon(Icons.Filled.Lock, contentDescription = stringResource(R.string.has_pin), tint = Noctura.TextMuted, modifier = Modifier.padding(start = 4.dp).size(14.dp))
             }
         }
     }

@@ -26,7 +26,7 @@ import uniffi.noctura_mobile.Row
 @Composable
 fun PosterRow(row: Row, onOpen: (Card) -> Unit) {
     Column(Modifier.padding(top = 18.dp)) {
-        RowTitle(row.title)
+        RowTitle(coreText(row.title))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

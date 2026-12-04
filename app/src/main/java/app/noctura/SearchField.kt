@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,7 +32,7 @@ fun SearchField(text: String, onChange: (String) -> Unit) {
         value = text,
         onValueChange = onChange,
         singleLine = true,
-        placeholder = { Text("Caută filme și seriale", color = Noctura.TextMuted) },
+        placeholder = { Text(stringResource(R.string.search_hint), color = Noctura.TextMuted) },
         leadingIcon = { Icon(Icons.Filled.Search, null, tint = Noctura.TextMuted) },
         // „Caută” de pe tastatură doar o ascunde: căutarea pornește oricum singură.
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -59,12 +60,12 @@ fun SearchWaiting() {
 
 @Composable
 fun SearchHint() {
-    Message("Scrie numele unui film sau al unui serial.")
+    Message(stringResource(R.string.search_prompt))
 }
 
 @Composable
 fun SearchNothing(query: String) {
-    Message("Nu am găsit nimic pentru „$query”.")
+    Message(stringResource(R.string.search_nothing, query))
 }
 
 @Composable

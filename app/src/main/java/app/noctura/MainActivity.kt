@@ -21,6 +21,7 @@ class MainActivity : ComponentActivity() {
         val bars = SystemBarStyle.dark(Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         super.onCreate(savedInstanceState)
+        Texts.context = applicationContext
         // Rust nu știe singur unde are voie aplicația să scrie pe Android.
         setFolders(filesDir.path, cacheDir.path)
         setContent {

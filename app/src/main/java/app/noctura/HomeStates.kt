@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -54,7 +55,7 @@ fun HomeOffline(onRetry: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            "Nu am putut încărca filmele. Verifică dacă ai internet.",
+            stringResource(R.string.home_failed),
             color = Noctura.TextMuted,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -64,7 +65,7 @@ fun HomeOffline(onRetry: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Noctura.Accent),
             modifier = Modifier.padding(top = 20.dp),
         ) {
-            Text("Încearcă din nou", color = Noctura.Text)
+            Text(stringResource(R.string.try_again), color = Noctura.Text)
         }
     }
 }

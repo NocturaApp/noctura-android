@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,13 +39,13 @@ private fun About(details: Details) {
         }
         // Ca pe Netflix: primii trei actori ajung ca să recunoști filmul.
         if (details.cast.isNotEmpty()) {
-            People("Cu", details.cast.take(3))
+            People(stringResource(R.string.cast), details.cast.take(3))
         }
         if (details.directors.isNotEmpty()) {
-            People("Regia", details.directors)
+            People(stringResource(R.string.directors), details.directors)
         }
         if (details.genres.isNotEmpty()) {
-            People("Genuri", details.genres)
+            People(stringResource(R.string.genres), details.genres)
         }
     }
 }
@@ -66,7 +67,7 @@ fun TitleFailed(onRetry: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            "Nu am putut încărca detaliile. Verifică dacă ai internet.",
+            stringResource(R.string.title_failed),
             color = Noctura.TextMuted,
             textAlign = TextAlign.Center,
         )
@@ -75,7 +76,7 @@ fun TitleFailed(onRetry: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Noctura.Accent),
             modifier = Modifier.padding(top = 16.dp),
         ) {
-            Text("Încearcă din nou", color = Noctura.Text)
+            Text(stringResource(R.string.try_again), color = Noctura.Text)
         }
     }
 }

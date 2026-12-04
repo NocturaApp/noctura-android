@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,12 +44,12 @@ fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit) {
         item {
             // Ca în meniul „Netflix-ul meu”: istoricul și setările sunt pagini, nu file.
             SectionCard("Noctura") {
-                LinkRow(painterResource(R.drawable.ic_history), "Istoric de vizionare") { onPage(Page.History) }
-                LinkRow(rememberVectorPainter(Icons.Outlined.Settings), "Setări") { onPage(Page.Settings) }
+                LinkRow(painterResource(R.drawable.ic_history), stringResource(R.string.watch_history)) { onPage(Page.History) }
+                LinkRow(rememberVectorPainter(Icons.Outlined.Settings), stringResource(R.string.settings)) { onPage(Page.Settings) }
             }
         }
         item {
-            SectionCard("Profiluri") {
+            SectionCard(stringResource(R.string.profiles)) {
                 LazyRow {
                     // Alt profil se alege din „Cine se uită?”, unde se cere și PIN-ul.
                     items(who.profiles ?: emptyList()) { profile -> ProfileTile(profile, size = 60.dp) { who.current = null } }
@@ -71,8 +72,8 @@ private fun Me(profile: Profile, onPicture: (String) -> Unit, onSwitch: () -> Un
     Column(Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Avatar(profile, 96.dp, Modifier.clickable { picking = true })
         Text(profile.name, color = Noctura.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
-        Text("Atinge avatarul ca să-l schimbi", color = Noctura.TextMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
-        WideButton("Schimbă profilul", light = false, Modifier.padding(top = 16.dp), icon = null, onClick = onSwitch)
+        Text(stringResource(R.string.tap_avatar), color = Noctura.TextMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp))
+        WideButton(stringResource(R.string.switch_profile), light = false, Modifier.padding(top = 16.dp), icon = null, onClick = onSwitch)
     }
     if (picking) AvatarPicker(onClose = { picking = false }, onPick = onPicture)
 }

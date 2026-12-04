@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,7 +33,7 @@ import androidx.compose.ui.unit.sp
 fun TopBar(title: String, onExit: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onExit) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Înapoi", tint = Noctura.Text)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = Noctura.Text)
         }
         Text(title, color = Noctura.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
@@ -52,7 +53,7 @@ fun SeekButton(label: String, onClick: () -> Unit) {
 fun PlayPause(paused: Boolean, onClick: () -> Unit) {
     Box(Modifier.size(72.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         if (paused) {
-            Icon(Icons.Filled.PlayArrow, contentDescription = "Redă", tint = Noctura.Text, modifier = Modifier.size(72.dp))
+            Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.play), tint = Noctura.Text, modifier = Modifier.size(72.dp))
         } else {
             // Două bare albe, semnul obișnuit pentru pauză.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

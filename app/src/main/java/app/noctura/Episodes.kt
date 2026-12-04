@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,7 +34,7 @@ fun Episodes(episodes: List<Episode>, onPick: (Episode) -> Unit) {
     var season by remember(episodes) { mutableStateOf(seasons.first()) }
 
     Column(Modifier.padding(top = 20.dp)) {
-        RowTitle("Episoade")
+        RowTitle(stringResource(R.string.episodes))
         if (seasons.size > 1) {
             SeasonPicker(seasons, season, onPick = { season = it })
         }
@@ -62,7 +63,7 @@ private fun SeasonPicker(seasons: List<UInt>, current: UInt, onPick: (UInt) -> U
                     .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 Text(
-                    "Sezonul $season",
+                    stringResource(R.string.season_n, season.toInt()),
                     color = Noctura.Text,
                     fontSize = 14.sp,
                     fontWeight = if (picked) FontWeight.Bold else FontWeight.Normal,

@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,6 +27,6 @@ fun AddTile(size: Dp, onClick: () -> Unit) {
         Box(Modifier.size(size).border(2.dp, Noctura.Skeleton, CircleShape), contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.Add, contentDescription = null, tint = Noctura.TextMuted, modifier = Modifier.size(size * 0.4f))
         }
-        Text("Profil nou", color = Noctura.TextMuted, fontSize = if (size > 80.dp) 16.sp else 13.sp, modifier = Modifier.padding(top = 8.dp))
+        Text(stringResource(R.string.new_profile), color = Noctura.TextMuted, fontSize = if (size > 80.dp) 16.sp else 13.sp, modifier = Modifier.padding(top = 8.dp))
     }
 }

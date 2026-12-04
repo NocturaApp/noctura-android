@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,7 +39,7 @@ fun WhoScreen(profiles: List<Profile>, onChosen: (Profile) -> Unit, onAdd: (Stri
     ) {
         Image(painterResource(R.drawable.noctura_logo), contentDescription = "Noctura", modifier = Modifier.size(44.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("Cine se uită?", color = Noctura.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.who_watching), color = Noctura.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
             LazyVerticalGrid(GridCells.Fixed(2), Modifier.padding(top = 28.dp), horizontalArrangement = Arrangement.Center) {
                 items(profiles) { profile ->
                     ProfileTile(profile, size = 112.dp) {

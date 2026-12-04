@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -61,7 +62,7 @@ private fun BackButton(onBack: () -> Unit) {
             .clip(CircleShape)
             .background(Noctura.Bg.copy(alpha = 0.6f)),
     ) {
-        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Înapoi", tint = Noctura.Text)
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Noctura.Text)
     }
 }
 

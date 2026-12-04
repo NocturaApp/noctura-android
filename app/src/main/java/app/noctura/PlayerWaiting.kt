@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,7 +45,7 @@ fun Buffering(progress: Progress?) {
         CircularProgressIndicator(color = Noctura.Accent)
         if (progress != null) {
             Text(
-                "${progress.peers} surse · ${"%.1f".format(progress.mibPerS)} MB/s",
+                stringResource(R.string.buffering, progress.peers.toInt(), progress.mibPerS),
                 color = Noctura.Text,
                 fontWeight = FontWeight.SemiBold,
             )

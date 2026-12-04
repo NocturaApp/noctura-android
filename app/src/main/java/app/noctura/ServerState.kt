@@ -31,14 +31,14 @@ suspend fun link(server: ServerState) {
     server.message = null
     // Numele telefonului apare în lista de dispozitive de pe calculator.
     val device = "${Build.MANUFACTURER} ${Build.MODEL}"
-    server.message = withContext(Dispatchers.IO) { linkServer(server.address, server.code, device) }
+    server.message = withContext(Dispatchers.IO) { linkServer(server.address, server.code, device) }?.let { coreText(it) }
     if (server.message == null) server.code = ""
     loadServer(server)
     server.busy = false
 }
 
 suspend fun syncServer(server: ServerState) {
-    server.message = withContext(Dispatchers.IO) { syncNow() } ?: "Sincronizat."
+    server.message = withContext(Dispatchers.IO) { syncNow() }?.let { coreText(it) } ?: text(R.string.synced)
     loadServer(server)
 }
 

@@ -67,8 +67,12 @@ mea.*
 publicat cu fiecare versiune, poate F-Droid. *Făcute: pictograma (și cea monocromă
 pentru Android 13), designul apropiat de desktop și de Netflix pe telefon (poster mare
 ca un card, bara de sus care se umple la derulare, imagini care pulsează până se
-încarcă) și workflow-ul care publică APK-ul semnat la fiecare tag (`docs/RELEASE.md`:
-cheia o face omul, o singură dată). Rămân: traducerile.*
+încarcă), workflow-ul care publică APK-ul semnat la fiecare tag (`docs/RELEASE.md`:
+cheia o face omul, o singură dată) și traducerile: aceleași 14 limbi ca pe desktop, în
+`res/values*/strings.xml` (engleza e cea implicită). Unde desktopul are deja textul,
+traducerea e luată de acolo, ca termenii să fie aceiași. Miezul Rust trimite coduri
+scurte în loc de mesaje (`CoreText.kt` le traduce), iar limba se poate alege doar
+pentru Noctura din setările telefonului (Android 13+).*
 
 ## Întrebări deschise
 

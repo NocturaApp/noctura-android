@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,10 +37,10 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Card) -> Unit) {
     val back = backFromPlayer()
     LaunchedEffect(back) { history.value = withContext(Dispatchers.IO) { watchHistory() } }
     Column(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
-        PageBar("Istoric de vizionare", onBack)
+        PageBar(stringResource(R.string.watch_history), onBack)
         val list = history.value ?: return@Column
         if (list.isEmpty()) {
-            SettingsNote("Profilul acesta nu s-a uitat încă la nimic. Filmele pornite pe telefon sau pe calculator apar aici.")
+            SettingsNote(stringResource(R.string.history_empty))
             return@Column
         }
         LazyColumn {
@@ -56,8 +57,8 @@ fun HistoryScreen(onBack: () -> Unit, onOpen: (Card) -> Unit) {
 private fun DayTitle(day: LocalDate) {
     val today = LocalDate.now()
     val label = when (day) {
-        today -> "Azi"
-        today.minusDays(1) -> "Ieri"
+        today -> stringResource(R.string.today)
+        today.minusDays(1) -> stringResource(R.string.yesterday)
         else -> day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
     }
     Text(label, color = Noctura.Text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold,

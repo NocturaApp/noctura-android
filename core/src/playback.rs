@@ -15,7 +15,8 @@ const RACERS: usize = 3;
 
 static ENGINE: OnceLock<Engine> = OnceLock::new();
 
-/// Ce primește playerul: adresa filmului sau mesajul pentru om.
+/// Ce primește playerul: adresa filmului sau codul mesajului pentru om, pe
+/// care Kotlin îl traduce în limba telefonului (`CoreText.kt`).
 #[derive(uniffi::Record)]
 pub struct Started {
     pub url: Option<String>,
@@ -28,13 +29,13 @@ pub struct Started {
 #[uniffi::export]
 pub fn start_playing(sources: Vec<Source>, season: Option<u32>, episode: Option<u32>) -> Started {
     let Some(first) = sources.first() else {
-        return failed("Nu am găsit nicio sursă pentru acest titlu.");
+        return failed("no_sources_found");
     };
     if !first.torrent {
         return Started { url: Some(first.link.clone()), info_hash: None, file_index: 0, error: None };
     }
     let Some(engine) = engine() else {
-        return failed("Motorul de torrent nu a pornit.");
+        return failed("engine_failed");
     };
     let mut racers = Vec::new();
     for source in sources.iter().filter(|source| source.torrent).take(RACERS) {
@@ -48,13 +49,13 @@ pub fn start_playing(sources: Vec<Source>, season: Option<u32>, episode: Option<
             error: None,
         },
         Ok(Err(error)) if error.downcast_ref::<NoSpace>().is_some() => {
-            failed("Nu mai e loc pe telefon pentru acest film.")
+            failed("no_space")
         }
         Ok(Err(error)) => {
             eprintln!("noctura: cursa n-a avut câștigător: {error:#}");
-            failed("Nicio sursă nu a pornit. Încearcă din nou sau alege altă sursă.")
+            failed("nothing_started")
         }
-        Err(_) => failed("Pornirea filmului a fost oprită."),
+        Err(_) => failed("start_stopped"),
     }
 }
 

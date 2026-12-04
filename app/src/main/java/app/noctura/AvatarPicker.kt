@@ -15,6 +15,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 
@@ -23,7 +24,7 @@ fun AvatarPicker(onClose: () -> Unit, onPick: (String) -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
         containerColor = Noctura.Surface,
-        title = { Text("Alege un avatar", color = Noctura.Text) },
+        title = { Text(stringResource(R.string.pick_avatar), color = Noctura.Text) },
         text = {
             LazyVerticalGrid(GridCells.Fixed(4)) {
                 items(AVATARS) { name ->
@@ -37,6 +38,6 @@ fun AvatarPicker(onClose: () -> Unit, onPick: (String) -> Unit) {
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onClose) { Text("Renunță", color = Noctura.TextMuted) } },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel), color = Noctura.TextMuted) } },
     )
 }

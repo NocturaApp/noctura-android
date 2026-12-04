@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun AddProfileDialog(onClose: () -> Unit, onAdd: (String) -> Unit) {
@@ -17,14 +18,14 @@ fun AddProfileDialog(onClose: () -> Unit, onAdd: (String) -> Unit) {
     AlertDialog(
         onDismissRequest = onClose,
         containerColor = Noctura.Surface,
-        title = { Text("Profil nou", color = Noctura.Text) },
-        text = { NocturaField(name, { name = it.take(30) }, "Numele profilului") },
+        title = { Text(stringResource(R.string.new_profile), color = Noctura.Text) },
+        text = { NocturaField(name, { name = it.take(30) }, stringResource(R.string.profile_name)) },
         confirmButton = {
             TextButton(enabled = name.isNotBlank(), onClick = {
                 onClose()
                 onAdd(name)
-            }) { Text("Adaugă", color = Noctura.Accent) }
+            }) { Text(stringResource(R.string.add), color = Noctura.Accent) }
         },
-        dismissButton = { TextButton(onClick = onClose) { Text("Renunță", color = Noctura.TextMuted) } },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel), color = Noctura.TextMuted) } },
     )
 }

@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Resume
@@ -36,7 +37,7 @@ import uniffi.noctura_mobile.Resume
 @Composable
 fun ContinueRow(started: List<Resume>, onPlay: (Resume) -> Unit) {
     Column(Modifier.padding(top = 18.dp)) {
-        RowTitle("Continuă vizionarea")
+        RowTitle(stringResource(R.string.continue_watching))
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(started) { resume -> ResumeCard(resume, onPlay) }
         }
@@ -53,7 +54,7 @@ private fun ResumeCard(resume: Resume, onPlay: (Resume) -> Unit) {
                     .border(1.5.dp, Color.White, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = "Redă", tint = Color.White)
+                Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.play), tint = Color.White)
             }
         }
         Box(Modifier.fillMaxWidth().height(3.dp).background(Color.White.copy(alpha = 0.25f))) {
@@ -68,8 +69,8 @@ private fun ResumeCard(resume: Resume, onPlay: (Resume) -> Unit) {
 fun resumeLabel(resume: Resume): String {
     val season = resume.season
     val episode = resume.episode
-    if (season != null && episode != null) return "S$season:E$episode · ${resume.minutesLeft} min"
-    return "${resume.minutesLeft} min rămase"
+    if (season != null && episode != null) return "S$season:E$episode · " + text(R.string.minutes, resume.minutesLeft.toInt())
+    return text(R.string.minutes_left, resume.minutesLeft.toInt())
 }
 
 /// Ce primește playerul ca să continue titlul început.

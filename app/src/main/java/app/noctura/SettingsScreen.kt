@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.AddonInfo
@@ -41,13 +42,13 @@ fun SettingsScreen(state: SettingsState, onBack: () -> Unit) {
     }
     val mine = state.installed.map { it.link }.toSet()
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
-        item { PageBar("Setări", onBack) }
-        item { SectionTitle("Surse și add-on-uri") }
+        item { PageBar(stringResource(R.string.settings), onBack) }
+        item { SectionTitle(stringResource(R.string.sources_addons)) }
         item { AddonLinkField(state) }
-        item { SectionTitle("Instalate") }
-        if (state.installed.isEmpty()) item { SettingsNote("Niciun add-on încă. Fără ele, „Redă” nu are de unde porni filmul.") }
+        item { SectionTitle(stringResource(R.string.installed)) }
+        if (state.installed.isEmpty()) item { SettingsNote(stringResource(R.string.no_addons, stringResource(R.string.play))) }
         items(state.installed) { addon -> AddonRow(addon, AddonAction.Remove, state) }
-        item { SectionTitle("Populare") }
+        item { SectionTitle(stringResource(R.string.popular)) }
         val popular = state.popular
         if (popular == null) item { SearchWaiting() }
         else items(popular.filter { it.link !in mine }) { addon -> AddonRow(addon, AddonAction.Install, state) }

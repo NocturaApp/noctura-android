@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Details
@@ -25,12 +26,18 @@ import uniffi.noctura_mobile.Resume
 fun PlayButton(details: Details, resume: Resume?, onPlay: (PlayRequest) -> Unit) {
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
         if (resume != null) {
-            val episode = if (resume.season != null) " S${resume.season} E${resume.episode}" else ""
-            WideButton("Continuă$episode", light = true, Modifier.fillMaxWidth()) { onPlay(resume.playRequest()) }
+            val season = resume.season
+            val episode = resume.episode
+            val label = if (season != null && episode != null) {
+                stringResource(R.string.continue_episode, season.toInt(), episode.toInt())
+            } else {
+                stringResource(R.string.resume)
+            }
+            WideButton(label, light = true, Modifier.fillMaxWidth()) { onPlay(resume.playRequest()) }
             Left(resume)
         } else {
             val first = details.episodes.firstOrNull()
-            val label = if (first == null) "Redă" else "Redă S${first.season} E${first.number}"
+            val label = if (first == null) stringResource(R.string.play) else stringResource(R.string.play_episode, first.season.toInt(), first.number.toInt())
             WideButton(label, light = true, Modifier.fillMaxWidth()) { onPlay(firstRequest(details)) }
         }
     }
@@ -43,7 +50,7 @@ private fun Left(resume: Resume) {
         Box(Modifier.weight(1f).height(3.dp).background(Color.White.copy(alpha = 0.25f))) {
             Box(Modifier.fillMaxWidth(resume.done).fillMaxHeight().background(Noctura.Accent))
         }
-        Text("${resume.minutesLeft} min rămase", color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 10.dp))
+        Text(stringResource(R.string.minutes_left, resume.minutesLeft.toInt()), color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 10.dp))
     }
 }
 

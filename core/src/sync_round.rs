@@ -25,7 +25,8 @@ enum Failure {
     Removed,
 }
 
-/// `None` când a mers (sau telefonul nu e legat); altfel mesajul pentru om.
+/// `None` când a mers (sau telefonul nu e legat); altfel codul mesajului pentru
+/// om, pe care Kotlin îl traduce.
 #[uniffi::export]
 pub fn sync_now() -> Option<String> {
     let (address, token, since) = with_store(|store| (store.address.clone(), store.token.clone(), store.since));
@@ -87,11 +88,11 @@ fn check(sent: reqwest::Result<reqwest::Response>) -> Result<reqwest::Response, 
 
 fn explain(failure: Failure) -> String {
     match failure {
-        Failure::Offline => "Serverul Noctura nu răspunde.".to_string(),
+        Failure::Offline => "server_offline".to_string(),
         Failure::Removed => {
             // Telefonul a fost scos din lista serverului: trebuie legat din nou.
             with_store(|store| store.token = None);
-            "Telefonul nu mai e legat de server. Leagă-l din nou cu un cod.".to_string()
+            "unlinked".to_string()
         }
     }
 }

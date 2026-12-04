@@ -16,7 +16,7 @@ struct Paired {
     token: String,
 }
 
-/// `None` când a mers; altfel mesajul pentru om.
+/// `None` când a mers; altfel codul mesajului pentru om (Kotlin îl traduce).
 #[uniffi::export]
 pub fn link_server(address: String, code: String, device: String) -> Option<String> {
     let address = full_address(&address);
@@ -25,13 +25,13 @@ pub fn link_server(address: String, code: String, device: String) -> Option<Stri
     let sent = runtime().block_on(async { http().post(format!("{address}/api/pair")).json(&body).send().await });
     let response = match sent {
         Ok(response) => response,
-        Err(_) => return Some("Serverul nu răspunde. Verifică adresa și că telefonul e în rețeaua de acasă.".to_string()),
+        Err(_) => return Some("server_unreachable".to_string()),
     };
     if response.status().as_u16() == 403 {
-        return Some("Codul nu e bun sau a expirat. Cere unul nou din Noctura de pe calculator.".to_string());
+        return Some("bad_code".to_string());
     }
     let Ok(paired) = runtime().block_on(response.json::<Paired>()) else {
-        return Some("Adresa nu pare să fie un server Noctura.".to_string());
+        return Some("not_noctura".to_string());
     };
     with_store(|store| {
         store.address = Some(address);

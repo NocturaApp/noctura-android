@@ -18,6 +18,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Texts.context = applicationContext
         fullScreen()
         mpv = Mpv(this)
         val request = intent.playRequest()

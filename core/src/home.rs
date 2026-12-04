@@ -5,15 +5,16 @@
 
 use crate::cards::Row;
 
-/// Titlul rândului, tipul (`movie` sau `series`) și genul, dacă e cazul.
-/// Genurile sunt scrise cum le cere Cinemeta, în engleză.
+/// Codul titlului rândului, tipul (`movie` sau `series`) și genul, dacă e cazul.
+/// Titlul e un cod pe care Kotlin îl traduce (`CoreText.kt`), ca rândurile să
+/// apară în limba telefonului. Genurile sunt scrise cum le cere Cinemeta, în engleză.
 const ROWS: [(&str, &str, &str); 6] = [
-    ("Filme populare", "movie", ""),
-    ("Seriale populare", "series", ""),
-    ("Acțiune", "movie", "Action"),
-    ("Comedie", "movie", "Comedy"),
-    ("SF", "movie", "Sci-Fi"),
-    ("Animație", "movie", "Animation"),
+    ("popular_movies", "movie", ""),
+    ("popular_series", "series", ""),
+    ("genre_action", "movie", "Action"),
+    ("genre_comedy", "movie", "Comedy"),
+    ("genre_scifi", "movie", "Sci-Fi"),
+    ("genre_animation", "movie", "Animation"),
 ];
 
 /// Toate rândurile, cerute deodată. Un rând care nu vine (rețea, add-on căzut)

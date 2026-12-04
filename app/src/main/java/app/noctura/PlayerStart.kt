@@ -20,7 +20,7 @@ suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
         fail(state, noSources())
         return
     }
-    state.message = "Am găsit ${sources.size} surse. Pornesc filmul…"
+    state.message = text(R.string.found_sources, sources.size)
     val started = withContext(Dispatchers.IO) {
         val started = startPlaying(sources, request.season?.toUInt(), request.episode?.toUInt())
         // Omul a ieșit cât așteptam: torrentul pornit nu mai are cine să-l oprească.
@@ -31,7 +31,7 @@ suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
     state.fileIndex = started.fileIndex
     val url = started.url
     if (url == null) {
-        fail(state, started.error ?: "Filmul nu a pornit.")
+        fail(state, started.error?.let { coreText(it) } ?: text(R.string.film_failed))
         return
     }
     val hash = started.infoHash
@@ -54,9 +54,9 @@ suspend fun watchProgress(state: PlayerState) {
 private suspend fun noSources(): String {
     val addons = withContext(Dispatchers.IO) { installedAddons() }
     if (addons.none { it.streams }) {
-        return "Nu ai încă niciun add-on de surse. Adaugă unul din Setări."
+        return text(R.string.no_source_addons)
     }
-    return "Add-on-urile tale nu au surse pentru acest titlu."
+    return text(R.string.addons_no_sources)
 }
 
 private fun fail(state: PlayerState, message: String) {

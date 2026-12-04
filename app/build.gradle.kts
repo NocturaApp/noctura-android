@@ -50,6 +50,12 @@ android {
         compose = true
     }
 
+    // Lista de limbi din strings.xml ajunge în setările telefonului (Android 13+),
+    // ca omul să poată alege altă limbă doar pentru Noctura.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

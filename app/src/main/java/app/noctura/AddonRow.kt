@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,10 +41,10 @@ fun AddonRow(addon: AddonInfo, action: AddonAction, state: SettingsState) {
         }
         Spacer(Modifier.width(12.dp))
         when (action) {
-            AddonAction.Install -> SmallButton("Adaugă", busy = state.busy == addon.link) {
+            AddonAction.Install -> SmallButton(stringResource(R.string.add), busy = state.busy == addon.link) {
                 scope.launch { install(state, addon.link) }
             }
-            AddonAction.Remove -> SmallButton("Scoate", busy = false, filled = false) {
+            AddonAction.Remove -> SmallButton(stringResource(R.string.remove), busy = false, filled = false) {
                 scope.launch { remove(state, addon.link) }
             }
         }

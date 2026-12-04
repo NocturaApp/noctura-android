@@ -18,7 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 class PlayerState {
-    var message by mutableStateOf("Caut surse…")
+    var message by mutableStateOf(text(R.string.finding_sources))
     var failed by mutableStateOf(false)
     var playing by mutableStateOf(false)
     // Cifrele torrentului, arătate cât filmul se încarcă.

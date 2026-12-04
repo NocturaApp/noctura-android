@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -64,8 +65,8 @@ private fun HeroCard(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit)
         Column(Modifier.align(Alignment.BottomCenter).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(card.genres.take(3).joinToString("  •  "), color = Noctura.TextOnArt, fontSize = 13.sp)
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                WideButton("Redă", light = true, Modifier.weight(1f)) { onPlay(card) }
-                WideButton("Detalii", light = false, Modifier.weight(1f)) { onOpen(card) }
+                WideButton(stringResource(R.string.play), light = true, Modifier.weight(1f)) { onPlay(card) }
+                WideButton(stringResource(R.string.details), light = false, Modifier.weight(1f)) { onOpen(card) }
             }
         }
     }

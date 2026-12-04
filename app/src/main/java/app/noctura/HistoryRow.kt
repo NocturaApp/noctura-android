@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,7 +51,7 @@ fun HistoryRow(entry: Resume, onOpen: (Card) -> Unit) {
 private fun Seen() {
     Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = Noctura.Accent, modifier = Modifier.size(16.dp))
-        Text("Văzut", color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 6.dp))
+        Text(stringResource(R.string.seen), color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 6.dp))
     }
 }
 
@@ -60,7 +61,7 @@ private fun Bar(entry: Resume) {
         Box(Modifier.weight(1f).height(3.dp).background(Color.White.copy(alpha = 0.25f))) {
             Box(Modifier.fillMaxWidth(entry.done).fillMaxHeight().background(Noctura.Accent))
         }
-        Text("${entry.minutesLeft} min rămase", color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 10.dp))
+        Text(stringResource(R.string.minutes_left, entry.minutesLeft.toInt()), color = Noctura.TextMuted, fontSize = 12.sp, modifier = Modifier.padding(start = 10.dp))
     }
 }
 

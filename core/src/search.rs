@@ -1,5 +1,6 @@
 //! Căutarea: textul omului trimis la Cinemeta, separat pentru filme și seriale,
-//! ca pe desktop. Rezultatele vin ca două rânduri de postere.
+//! ca pe desktop. Rezultatele vin ca două rânduri de postere, cu titlul ca cod
+//! pe care Kotlin îl traduce.
 
 use crate::cards::Row;
 
@@ -14,7 +15,7 @@ pub fn search(query: String) -> Vec<Row> {
     }
     let extra = vec![("search".to_string(), query)];
     crate::rows::fetch_rows(vec![
-        ("Filme", "movie", extra.clone()),
-        ("Seriale", "series", extra),
+        ("movies", "movie", extra.clone()),
+        ("series", "series", extra),
     ])
 }

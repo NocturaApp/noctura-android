@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
+import java.time.format.FormatStyle
 import uniffi.noctura_mobile.Episode
 
 @Composable
@@ -56,9 +56,10 @@ fun EpisodeRow(episode: Episode, onPick: (Episode) -> Unit) {
     }
 }
 
-/// „2008-01-20” devine „20 ian. 2008”; o dată pe care n-o înțelegem rămâne cum e.
+/// „2008-01-20” devine „20 ian. 2008”, în limba telefonului; o dată pe care
+/// n-o înțelegem rămâne cum e.
 fun niceDate(date: String): String = try {
-    LocalDate.parse(date).format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.forLanguageTag("ro")))
+    LocalDate.parse(date).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
 } catch (error: Exception) {
     date
 }

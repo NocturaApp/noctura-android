@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -23,15 +24,15 @@ fun AddonLinkField(state: SettingsState) {
         NocturaField(
             value = state.link,
             onChange = { state.link = it; state.failed = false },
-            hint = "Lipește linkul unui add-on",
+            hint = stringResource(R.string.addon_link_hint),
             keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
             modifier = Modifier.fillMaxWidth(),
             trailing = {
-                if (state.link.isNotBlank()) SmallButton("Adaugă", busy = state.busy == state.link) {
+                if (state.link.isNotBlank()) SmallButton(stringResource(R.string.add), busy = state.busy == state.link) {
                     scope.launch { install(state, state.link) }
                 }
             },
         )
-        if (state.failed) Text("Linkul nu e un add-on sau nu răspunde.", color = Noctura.Accent, modifier = Modifier.padding(top = 6.dp))
+        if (state.failed) Text(stringResource(R.string.addon_link_bad), color = Noctura.Accent, modifier = Modifier.padding(top = 6.dp))
     }
 }
