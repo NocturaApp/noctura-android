@@ -2,6 +2,8 @@
 // și butonul mic folosit în rânduri.
 package app.noctura
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,8 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SettingsTitle() {
-    Text("Surse și add-on-uri", color = Noctura.Text, fontSize = 24.sp, fontWeight = FontWeight.Bold,
+fun SettingsTitle(text: String) {
+    Text(text, color = Noctura.Text, fontSize = 24.sp, fontWeight = FontWeight.Bold,
         modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp))
 }
 
@@ -31,6 +33,20 @@ fun SectionTitle(text: String) {
 @Composable
 fun SettingsNote(text: String) {
     Text(text, color = Noctura.TextMuted, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+}
+
+@Composable
+fun SettingsNoteText(text: String) {
+    Text(text, color = Noctura.TextMuted, fontSize = 14.sp, modifier = Modifier.padding(vertical = 6.dp))
+}
+
+/// Două butoane unul lângă altul.
+@Composable
+fun Row2(first: @Composable () -> Unit, second: @Composable () -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        first()
+        second()
+    }
 }
 
 /// Plin (coral) pentru „Adaugă”, cu contur pentru „Scoate”, ca ștergerea să nu

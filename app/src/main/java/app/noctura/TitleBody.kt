@@ -23,7 +23,7 @@ fun LazyListScope.titleBody(details: Details, onPlay: (PlayRequest) -> Unit) {
     if (details.episodes.isNotEmpty()) {
         item {
             Episodes(details.episodes, onPick = { episode ->
-                onPlay(PlayRequest(details.kind, episode.id, details.name, episode.season.toInt(), episode.number.toInt()))
+                onPlay(PlayRequest(details.kind, episode.id, details.name, episode.season.toInt(), episode.number.toInt(), details.poster))
             })
         }
     }

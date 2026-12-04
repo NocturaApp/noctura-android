@@ -24,9 +24,11 @@ noctura-torrent = { git = "https://github.com/NocturaApp/noctura" }
 anyhow = "1"
 # Add-on-urile instalate, ținute ca JSON pe telefon.
 serde_json = "1"
+# Profilurile și progresul, ținute pe telefon în aceeași formă ca pe server.
+serde = { version = "1", features = ["derive"] }
 uniffi = { version = "0.33", features = ["cli"] }
 # Aceleași opțiuni ca în noctura-addons, ca reqwest să se compileze o singură dată.
-reqwest = { version = "0.13", default-features = false, features = ["default-tls"] }
+reqwest = { version = "0.13", default-features = false, features = ["default-tls", "json"] }
 tokio = { version = "1", features = ["rt-multi-thread"] }
 
 # librqbit calculează SHA-1 cu OpenSSL pe Linux și Android. Telefonul nu are

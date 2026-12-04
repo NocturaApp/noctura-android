@@ -1,11 +1,12 @@
 // Bara de jos, ca pe Netflix pe telefon: pictogramă și nume, fila activă în
-// alb, celelalte estompate. Descărcările și Profilul se adaugă odată cu fazele
-// lor din PLAN.md, ca bara să nu aibă butoane care nu fac nimic.
+// alb, celelalte estompate. Descărcările se adaugă odată cu faza lor din
+// PLAN.md, ca bara să nu aibă butoane care nu fac nimic.
 package app.noctura
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
@@ -23,6 +24,7 @@ fun BottomBar(current: Tab, onPick: (Tab) -> Unit) {
         BarItem(Tab.Home, current, Icons.Filled.Home, "Acasă", onPick)
         BarItem(Tab.Search, current, Icons.Filled.Search, "Căutare", onPick)
         BarItem(Tab.Settings, current, Icons.Filled.Settings, "Setări", onPick)
+        BarItem(Tab.Profile, current, Icons.Filled.Person, "Profil", onPick)
     }
 }
 

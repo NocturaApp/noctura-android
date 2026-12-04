@@ -15,11 +15,17 @@ mod home;
 mod net;
 mod playback;
 mod playback_stats;
+mod profiles;
+mod profiles_merge;
+mod progress;
 mod rows;
 mod search;
+mod server_link;
 mod source_rank;
 mod source_text;
 mod sources;
+mod store;
+mod sync_round;
 
 pub use cards::{Card, Row};
 pub use details::{Details, Episode, title_details};

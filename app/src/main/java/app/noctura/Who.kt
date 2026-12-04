@@ -1,0 +1,44 @@
+// Cine se uită acum, ținut pentru toată aplicația. La pornire citim profilurile
+// de pe telefon (imediat), apoi sincronizăm cu serverul în fundal și le citim
+// din nou, ca un profil nou făcut pe calculator să apară fără repornire.
+package app.noctura
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import uniffi.noctura_mobile.Profile
+import uniffi.noctura_mobile.chooseProfile
+import uniffi.noctura_mobile.profiles
+import uniffi.noctura_mobile.syncNow
+
+class Who {
+    // `null` până le citim prima dată.
+    var profiles by mutableStateOf<List<Profile>?>(null)
+    // `null` cât timp ecranul „Cine se uită?” e deschis.
+    var current by mutableStateOf<Profile?>(null)
+}
+
+suspend fun startProfiles(who: Who) {
+    refreshProfiles(who)
+    withContext(Dispatchers.IO) { syncNow() }
+    refreshProfiles(who)
+}
+
+/// Un singur profil fără PIN intră direct; altfel omul alege, ca pe Netflix.
+suspend fun refreshProfiles(who: Who) {
+    val list = withContext(Dispatchers.IO) { profiles() }
+    who.profiles = list
+    val now = who.current
+    if (now != null) {
+        who.current = list.find { it.uid == now.uid }
+    } else if (list.size == 1 && !list[0].locked) {
+        pick(who, list[0])
+    }
+}
+
+suspend fun pick(who: Who, profile: Profile) {
+    withContext(Dispatchers.IO) { chooseProfile(profile.uid) }
+    who.current = profile
+}

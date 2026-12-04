@@ -10,6 +10,7 @@ import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.findSources
 import uniffi.noctura_mobile.installedAddons
 import uniffi.noctura_mobile.playingStats
+import uniffi.noctura_mobile.resumeAt
 import uniffi.noctura_mobile.startPlaying
 import uniffi.noctura_mobile.stopPlaying
 
@@ -33,7 +34,9 @@ suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
         fail(state, started.error ?: "Filmul nu a pornit.")
         return
     }
-    mpv.load(url)
+    val hash = started.infoHash
+    val resume = if (hash == null) 0.0 else withContext(Dispatchers.IO) { resumeAt(hash, started.fileIndex, request.id) }
+    mpv.load(url, resume)
     state.playing = true
 }
 

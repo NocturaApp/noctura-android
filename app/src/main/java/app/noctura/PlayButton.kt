@@ -39,6 +39,6 @@ fun PlayButton(details: Details, onPlay: (PlayRequest) -> Unit) {
 
 private fun firstRequest(details: Details): PlayRequest {
     val first = details.episodes.firstOrNull()
-        ?: return PlayRequest(details.kind, details.id, details.name)
-    return PlayRequest(details.kind, first.id, details.name, first.season.toInt(), first.number.toInt())
+        ?: return PlayRequest(details.kind, details.id, details.name, poster = details.poster)
+    return PlayRequest(details.kind, first.id, details.name, first.season.toInt(), first.number.toInt(), details.poster)
 }

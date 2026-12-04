@@ -45,7 +45,11 @@ class Mpv(context: Context) : MPVLib.EventObserver {
         MPVLib.observeProperty("eof-reached", MPVLib.MPV_FORMAT_FLAG)
     }
 
-    fun load(url: String) = MPVLib.command(arrayOf("loadfile", url))
+    /// `start` în secunde, ca filmul să continue de unde a rămas omul.
+    fun load(url: String, start: Double) {
+        if (start > 0) MPVLib.setPropertyString("start", start.toLong().toString())
+        MPVLib.command(arrayOf("loadfile", url))
+    }
     fun togglePause() = MPVLib.setPropertyBoolean("pause", !paused)
     fun pause() = MPVLib.setPropertyBoolean("pause", true)
     fun seekBy(seconds: Int) = MPVLib.command(arrayOf("seek", seconds.toString(), "relative"))

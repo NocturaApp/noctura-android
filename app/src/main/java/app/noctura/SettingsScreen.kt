@@ -41,7 +41,7 @@ fun SettingsScreen(state: SettingsState) {
     }
     val mine = state.installed.map { it.link }.toSet()
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).statusBarsPadding()) {
-        item { SettingsTitle() }
+        item { SettingsTitle("Surse și add-on-uri") }
         item { AddonLinkField(state) }
         item { SectionTitle("Instalate") }
         if (state.installed.isEmpty()) item { SettingsNote("Niciun add-on încă. Fără ele, „Redă” nu are de unde porni filmul.") }

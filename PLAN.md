@@ -53,7 +53,12 @@ pornit în ~5 secunde); bateria și oprirea în fundal rămân de verificat pe u
 telefon real. libmpv e la 0.5.1: 1.x cere Android SDK 36+ și un AGP mai nou.*
 
 **Faza 4: Noctura Server.** Legarea cu cod, profilurile și PIN-ul, progresul și „Continuă
-vizionarea” sincronizate cu desktopul.
+vizionarea” sincronizate cu desktopul. Serverul are un singur jurnal de sincronizare
+(`/api/sync`, tip/cheie/conținut, câștigă cel mai nou); telefonul îl ține în
+`sync.json` în aceeași formă (`core/src/store.rs`). *Făcut: legare, „Cine se uită?”,
+PIN, profil nou, progres salvat la ieșire și „Redă” de unde ai rămas. Încercat pe
+emulator cu un server de test după API-ul real, nu încă cu Noctura Server adevărat.
+Rămân: rândul „Continuă vizionarea” pe Acasă, Lista mea, pozele de profil.*
 
 **Faza 5: finisare.** Traduceri (aceleași limbi ca pe desktop), pictograma, APK semnat
 publicat cu fiecare versiune, poate F-Droid.
