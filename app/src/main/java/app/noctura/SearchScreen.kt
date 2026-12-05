@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -44,6 +45,11 @@ fun SearchScreen(state: SearchState, onOpen: (Card) -> Unit) {
         state.answered = query
     }
 
+    // Tastatura se închide când omul alege un titlu; altfel ar acoperi jumătate
+    // din pagina lui, cu butonul „Redă” cu tot.
+    val keyboard = LocalSoftwareKeyboardController.current
+    val open = { card: Card -> keyboard?.hide(); onOpen(card) }
+
     Column(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding()) {
         SearchField(state.query, onChange = { state.query = it })
         val results = state.results
@@ -52,7 +58,7 @@ fun SearchScreen(state: SearchState, onOpen: (Card) -> Unit) {
             state.answered.length < 2 -> SearchHint()
             results.isEmpty() -> SearchNothing(state.answered)
             else -> LazyColumn {
-                items(results) { row -> PosterRow(row, onOpen) }
+                items(results) { row -> PosterRow(row, open) }
             }
         }
     }
