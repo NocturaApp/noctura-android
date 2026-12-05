@@ -279,4 +279,21 @@
     <string name="delete_profile">پروفائل حذف کریں</string>
     <string name="delete_profile_ask">%1$s حذف کریں؟ اس فون پر ان کی فہرست، تاریخ اور پسند بھی ہٹ جائے گی۔</string>
     <string name="genre_series">%1$s سیریز</string>
+    <string name="films_on_phone_free">فون پر فلمیں: %1$s · %2$s خالی</string>
+    <string name="cache_after_film">فلم کے بعد فون پر کیا رہے</string>
+    <string name="cache_after_watch">دیکھنے کے بعد حذف کریں</string>
+    <string name="cache_after_watch_note">بالکل جگہ نہیں لیتا۔</string>
+    <string name="cache_limit">ایک حد تک رکھیں</string>
+    <string name="cache_limit_note">سب سے پرانی پہلے جاتی ہیں۔</string>
+    <string name="cache_keep_all">سب رکھیں</string>
+    <string name="cache_keep_all_note">کچھ بھی خود بخود حذف نہیں ہوتا۔</string>
+    <string name="cache_limit_size">حد</string>
+    <string name="seed_after">مکمل ہونے کے بعد شیئر کریں</string>
+    <string name="seed_after_note">مکمل فلم ایک گھنٹے تک دوسروں کو حصے بھیجتی رہتی ہے۔ اس میں بیٹری اور موبائل ڈیٹا لگتا ہے۔</string>
+    <string name="downloads_now">ابھی ڈاؤن لوڈز · %d</string>
+    <string name="stop">روکیں</string>
+    <string name="doing_playing">پلیئر میں</string>
+    <string name="doing_seeding">شیئر ہو رہا ہے</string>
+    <string name="doing_paused">رکا ہوا</string>
+    <string name="doing_busy">تیار ہو رہا ہے</string>
 </resources>

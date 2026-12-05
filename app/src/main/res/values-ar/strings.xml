@@ -283,4 +283,21 @@
     <string name="delete_profile">حذف الملف الشخصي</string>
     <string name="delete_profile_ask">حذف %1$s؟ ستُحذف قائمته وسجله وأذواقه على هذا الهاتف أيضًا.</string>
     <string name="genre_series">مسلسلات: %1$s</string>
+    <string name="films_on_phone_free">الأفلام على الهاتف: %1$s · %2$s متاح</string>
+    <string name="cache_after_film">ما يبقى على الهاتف بعد الفيلم</string>
+    <string name="cache_after_watch">احذف بعد المشاهدة</string>
+    <string name="cache_after_watch_note">لا يشغل أي مساحة.</string>
+    <string name="cache_limit">احتفظ حتى حد معيّن</string>
+    <string name="cache_limit_note">الأقدم يُحذف أولاً.</string>
+    <string name="cache_keep_all">احتفظ بكل شيء</string>
+    <string name="cache_keep_all_note">لا يُحذف شيء تلقائياً.</string>
+    <string name="cache_limit_size">الحد</string>
+    <string name="seed_after">المشاركة بعد الانتهاء</string>
+    <string name="seed_after_note">يستمر الفيلم المكتمل في إرسال أجزاء للآخرين حتى ساعة. يستهلك البطارية وبيانات الجوال.</string>
+    <string name="downloads_now">التنزيلات الآن · %d</string>
+    <string name="stop">إيقاف</string>
+    <string name="doing_playing">في المشغّل</string>
+    <string name="doing_seeding">قيد المشاركة</string>
+    <string name="doing_paused">متوقف مؤقتاً</string>
+    <string name="doing_busy">قيد التحضير</string>
 </resources>

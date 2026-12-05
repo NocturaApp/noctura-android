@@ -280,4 +280,21 @@
     <string name="delete_profile">Șterge profilul</string>
     <string name="delete_profile_ask">Ștergi profilul %1$s? Pleacă și lista, istoricul și gusturile lui de pe acest telefon.</string>
     <string name="genre_series">Seriale: %1$s</string>
+    <string name="films_on_phone_free">Filme pe telefon: %1$s · %2$s liber</string>
+    <string name="cache_after_film">Ce rămâne pe telefon după un film</string>
+    <string name="cache_after_watch">Șterge după ce văd</string>
+    <string name="cache_after_watch_note">Nu ocupă spațiu deloc.</string>
+    <string name="cache_limit">Păstrează până la o limită</string>
+    <string name="cache_limit_note">Cele mai vechi pleacă primele.</string>
+    <string name="cache_keep_all">Păstrează tot</string>
+    <string name="cache_keep_all_note">Nimic nu se șterge automat.</string>
+    <string name="cache_limit_size">Limita</string>
+    <string name="seed_after">Trimite altora după terminare</string>
+    <string name="seed_after_note">Un film terminat mai trimite bucăți altora cel mult o oră. Consumă baterie și date mobile.</string>
+    <string name="downloads_now">Descărcări acum · %d</string>
+    <string name="stop">Oprește</string>
+    <string name="doing_playing">În player</string>
+    <string name="doing_seeding">Trimite altora</string>
+    <string name="doing_paused">Pe pauză</string>
+    <string name="doing_busy">Se pregătește</string>
 </resources>

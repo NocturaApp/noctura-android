@@ -114,7 +114,13 @@ fn make_ready(running: &mut Option<Running>, network: &Network) {
     }
     let folder = crate::folders::cache().join("films");
     match Engine::start(folder, network) {
-        Ok(engine) => *running = Some(Running { route: network.route.clone(), engine }),
+        Ok(engine) => {
+            // Regula din Setări, nu valorile de calculator ale motorului, și
+            // curățenia rămasă de data trecută.
+            engine.set_policy(crate::cache_policy::policy(&crate::prefs::get_prefs()));
+            engine.clean();
+            *running = Some(Running { route: network.route.clone(), engine });
+        }
         Err(error) => eprintln!("noctura: motorul n-a pornit: {error:#}"),
     }
 }

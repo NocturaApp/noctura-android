@@ -1,5 +1,6 @@
 //! Alegerile din Setări care țin de telefon, nu de profil: calitatea căutată de
-//! „Redă”, cum arată subtitrările și proxy-ul torentelor. Stau în `prefs.json`
+//! „Redă”, cum arată subtitrările, proxy-ul torentelor și cât
+//! rămâne pe telefon după film. Stau în `prefs.json`
 //! în folderul aplicației, ca restul datelor din miez.
 
 use std::fs;
@@ -30,6 +31,12 @@ pub struct Prefs {
     pub subsro_key: String,
     /// Proxy-ul SOCKS5 al torentelor (`socks5://nume:parolă@gazdă:port`); gol = direct.
     pub proxy: String,
+    /// Ce rămâne pe telefon după film: 0 nimic, 1 până la `cache_limit`, 2 tot.
+    pub cache: u32,
+    /// Limita, în GB, pentru `cache` = 1.
+    pub cache_limit: u32,
+    /// Un film terminat mai trimite altora cel mult o oră (`cache_policy.rs`).
+    pub seed: bool,
 }
 
 impl Default for Prefs {
@@ -44,6 +51,11 @@ impl Default for Prefs {
             sub_pro: SubPro::default(),
             subsro_key: String::new(),
             proxy: String::new(),
+            // Un telefon are mai puțin loc decât un calculator (acolo 20 GB), iar
+            // seed-ul ar consuma baterie și date mobile; omul îl poate porni.
+            cache: 1,
+            cache_limit: 10,
+            seed: false,
         }
     }
 }
@@ -61,6 +73,8 @@ pub fn set_prefs(prefs: Prefs) {
             eprintln!("noctura: setările nu s-au salvat: {error}");
         }
     }
+    // Motorul pornit află imediat noul mod al cache-ului.
+    crate::cache_policy::apply(&prefs);
 }
 
 fn file() -> PathBuf {

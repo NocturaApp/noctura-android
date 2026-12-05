@@ -279,4 +279,21 @@
     <string name="delete_profile">প্রোফাইল মুছুন</string>
     <string name="delete_profile_ask">%1$s মুছবেন? এই ফোনে তাদের তালিকা, ইতিহাস ও পছন্দও মুছে যাবে।</string>
     <string name="genre_series">%1$s সিরিজ</string>
+    <string name="films_on_phone_free">ফোনে সিনেমা: %1$s · %2$s খালি</string>
+    <string name="cache_after_film">সিনেমার পর ফোনে কী থাকবে</string>
+    <string name="cache_after_watch">দেখার পর মুছুন</string>
+    <string name="cache_after_watch_note">একদম জায়গা নেয় না।</string>
+    <string name="cache_limit">একটি সীমা পর্যন্ত রাখুন</string>
+    <string name="cache_limit_note">সবচেয়ে পুরনোগুলো আগে যায়।</string>
+    <string name="cache_keep_all">সব রাখুন</string>
+    <string name="cache_keep_all_note">কিছুই নিজে থেকে মোছে না।</string>
+    <string name="cache_limit_size">সীমা</string>
+    <string name="seed_after">শেষ হলে শেয়ার করুন</string>
+    <string name="seed_after_note">শেষ হওয়া সিনেমা এক ঘণ্টা পর্যন্ত অন্যদের অংশ পাঠায়। এতে ব্যাটারি ও মোবাইল ডেটা খরচ হয়।</string>
+    <string name="downloads_now">এখন ডাউনলোড · %d</string>
+    <string name="stop">থামান</string>
+    <string name="doing_playing">প্লেয়ারে</string>
+    <string name="doing_seeding">শেয়ার হচ্ছে</string>
+    <string name="doing_paused">বিরতিতে</string>
+    <string name="doing_busy">প্রস্তুত হচ্ছে</string>
 </resources>

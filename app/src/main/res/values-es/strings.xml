@@ -280,4 +280,21 @@
     <string name="delete_profile">Eliminar perfil</string>
     <string name="delete_profile_ask">¿Eliminar a %1$s? Su lista, historial y gustos en este teléfono se van con él.</string>
     <string name="genre_series">Series: %1$s</string>
+    <string name="films_on_phone_free">Películas en el teléfono: %1$s · %2$s libres</string>
+    <string name="cache_after_film">Qué queda en el teléfono después de una película</string>
+    <string name="cache_after_watch">Borrar después de verla</string>
+    <string name="cache_after_watch_note">No ocupa nada de espacio.</string>
+    <string name="cache_limit">Guardar hasta un límite</string>
+    <string name="cache_limit_note">Las más antiguas se van primero.</string>
+    <string name="cache_keep_all">Guardar todo</string>
+    <string name="cache_keep_all_note">Nada se borra automáticamente.</string>
+    <string name="cache_limit_size">Límite</string>
+    <string name="seed_after">Compartir al terminar</string>
+    <string name="seed_after_note">Una película terminada sigue enviando partes a otros hasta una hora. Gasta batería y datos móviles.</string>
+    <string name="downloads_now">Descargas ahora · %d</string>
+    <string name="stop">Detener</string>
+    <string name="doing_playing">En el reproductor</string>
+    <string name="doing_seeding">Compartiendo</string>
+    <string name="doing_paused">En pausa</string>
+    <string name="doing_busy">Preparando</string>
 </resources>

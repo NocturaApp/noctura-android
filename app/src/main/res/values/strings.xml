@@ -279,4 +279,21 @@
     <string name="delete_profile">Delete profile</string>
     <string name="delete_profile_ask">Delete %1$s? Their list, history and tastes on this phone go with it.</string>
     <string name="genre_series">%1$s series</string>
+    <string name="films_on_phone_free">Films on the phone: %1$s · %2$s free</string>
+    <string name="cache_after_film">What stays on the phone after a film</string>
+    <string name="cache_after_watch">Delete after I watch</string>
+    <string name="cache_after_watch_note">Takes no space at all.</string>
+    <string name="cache_limit">Keep up to a limit</string>
+    <string name="cache_limit_note">The oldest go first.</string>
+    <string name="cache_keep_all">Keep everything</string>
+    <string name="cache_keep_all_note">Nothing is deleted automatically.</string>
+    <string name="cache_limit_size">Limit</string>
+    <string name="seed_after">Share after finishing</string>
+    <string name="seed_after_note">A finished film keeps sending pieces to others for up to an hour. It uses battery and mobile data.</string>
+    <string name="downloads_now">Downloads now · %d</string>
+    <string name="stop">Stop</string>
+    <string name="doing_playing">In the player</string>
+    <string name="doing_seeding">Sharing</string>
+    <string name="doing_paused">Paused</string>
+    <string name="doing_busy">Preparing</string>
 </resources>

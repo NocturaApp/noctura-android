@@ -279,4 +279,21 @@
     <string name="delete_profile">Profil löschen</string>
     <string name="delete_profile_ask">%1$s löschen? Liste, Verlauf und Vorlieben auf diesem Telefon verschwinden mit.</string>
     <string name="genre_series">Serien: %1$s</string>
+    <string name="films_on_phone_free">Filme auf dem Handy: %1$s · %2$s frei</string>
+    <string name="cache_after_film">Was nach einem Film auf dem Handy bleibt</string>
+    <string name="cache_after_watch">Nach dem Ansehen löschen</string>
+    <string name="cache_after_watch_note">Belegt überhaupt keinen Platz.</string>
+    <string name="cache_limit">Bis zu einem Limit behalten</string>
+    <string name="cache_limit_note">Die ältesten gehen zuerst.</string>
+    <string name="cache_keep_all">Alles behalten</string>
+    <string name="cache_keep_all_note">Nichts wird automatisch gelöscht.</string>
+    <string name="cache_limit_size">Limit</string>
+    <string name="seed_after">Nach dem Ende teilen</string>
+    <string name="seed_after_note">Ein fertiger Film sendet bis zu einer Stunde Teile an andere. Das kostet Akku und mobile Daten.</string>
+    <string name="downloads_now">Downloads jetzt · %d</string>
+    <string name="stop">Stoppen</string>
+    <string name="doing_playing">Im Player</string>
+    <string name="doing_seeding">Teilt</string>
+    <string name="doing_paused">Pausiert</string>
+    <string name="doing_busy">Wird vorbereitet</string>
 </resources>

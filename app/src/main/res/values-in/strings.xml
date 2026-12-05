@@ -278,4 +278,21 @@
     <string name="delete_profile">Hapus profil</string>
     <string name="delete_profile_ask">Hapus %1$s? Daftar, riwayat, dan seleranya di ponsel ini ikut terhapus.</string>
     <string name="genre_series">Serial %1$s</string>
+    <string name="films_on_phone_free">Film di ponsel: %1$s · %2$s kosong</string>
+    <string name="cache_after_film">Yang tersisa di ponsel setelah film</string>
+    <string name="cache_after_watch">Hapus setelah ditonton</string>
+    <string name="cache_after_watch_note">Tidak memakan ruang sama sekali.</string>
+    <string name="cache_limit">Simpan hingga batas</string>
+    <string name="cache_limit_note">Yang terlama dihapus lebih dulu.</string>
+    <string name="cache_keep_all">Simpan semua</string>
+    <string name="cache_keep_all_note">Tidak ada yang dihapus otomatis.</string>
+    <string name="cache_limit_size">Batas</string>
+    <string name="seed_after">Bagikan setelah selesai</string>
+    <string name="seed_after_note">Film yang selesai tetap mengirim bagian ke orang lain hingga satu jam. Ini memakai baterai dan data seluler.</string>
+    <string name="downloads_now">Unduhan sekarang · %d</string>
+    <string name="stop">Hentikan</string>
+    <string name="doing_playing">Di pemutar</string>
+    <string name="doing_seeding">Membagikan</string>
+    <string name="doing_paused">Dijeda</string>
+    <string name="doing_busy">Menyiapkan</string>
 </resources>

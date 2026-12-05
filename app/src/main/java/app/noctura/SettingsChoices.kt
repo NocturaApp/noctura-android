@@ -3,6 +3,7 @@
 // ca fișierele cu secțiuni să conțină doar ce se alege, nu cum se desenează.
 package app.noctura
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,7 +33,8 @@ fun <T> ChoiceChips(values: List<T>, name: (T) -> String, chosen: T, onPick: (T)
 
 @Composable
 fun SwitchRow(text: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Tot rândul se apasă, nu doar comutatorul, ca pe Android în Setări.
+    Row(Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(text, color = Noctura.Text, modifier = Modifier.weight(1f))
         Switch(
             checked = checked,

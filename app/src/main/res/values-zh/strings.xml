@@ -278,4 +278,21 @@
     <string name="delete_profile">删除个人资料</string>
     <string name="delete_profile_ask">删除 %1$s？此手机上的列表、历史和喜好也会一并删除。</string>
     <string name="genre_series">%1$s剧集</string>
+    <string name="films_on_phone_free">手机上的影片：%1$s · 可用 %2$s</string>
+    <string name="cache_after_film">看完后手机上保留什么</string>
+    <string name="cache_after_watch">看完即删除</string>
+    <string name="cache_after_watch_note">完全不占空间。</string>
+    <string name="cache_limit">保留至上限</string>
+    <string name="cache_limit_note">最旧的先删除。</string>
+    <string name="cache_keep_all">全部保留</string>
+    <string name="cache_keep_all_note">不会自动删除任何内容。</string>
+    <string name="cache_limit_size">上限</string>
+    <string name="seed_after">下载完成后做种</string>
+    <string name="seed_after_note">下载完成的影片最多再向他人发送一小时。会消耗电量和移动数据。</string>
+    <string name="downloads_now">当前下载 · %d</string>
+    <string name="stop">停止</string>
+    <string name="doing_playing">播放中</string>
+    <string name="doing_seeding">做种中</string>
+    <string name="doing_paused">已暂停</string>
+    <string name="doing_busy">准备中</string>
 </resources>

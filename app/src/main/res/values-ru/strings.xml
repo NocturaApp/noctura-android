@@ -281,4 +281,21 @@
     <string name="delete_profile">Удалить профиль</string>
     <string name="delete_profile_ask">Удалить %1$s? Список, история и предпочтения на этом телефоне тоже исчезнут.</string>
     <string name="genre_series">Сериалы: %1$s</string>
+    <string name="films_on_phone_free">Фильмы на телефоне: %1$s · свободно %2$s</string>
+    <string name="cache_after_film">Что остаётся на телефоне после фильма</string>
+    <string name="cache_after_watch">Удалять после просмотра</string>
+    <string name="cache_after_watch_note">Совсем не занимает места.</string>
+    <string name="cache_limit">Хранить до предела</string>
+    <string name="cache_limit_note">Самые старые удаляются первыми.</string>
+    <string name="cache_keep_all">Хранить всё</string>
+    <string name="cache_keep_all_note">Ничего не удаляется автоматически.</string>
+    <string name="cache_limit_size">Предел</string>
+    <string name="seed_after">Раздавать после загрузки</string>
+    <string name="seed_after_note">Готовый фильм ещё до часа раздаёт части другим. Тратит батарею и мобильный трафик.</string>
+    <string name="downloads_now">Загрузки сейчас · %d</string>
+    <string name="stop">Остановить</string>
+    <string name="doing_playing">В плеере</string>
+    <string name="doing_seeding">Раздаётся</string>
+    <string name="doing_paused">На паузе</string>
+    <string name="doing_busy">Подготовка</string>
 </resources>

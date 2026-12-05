@@ -278,4 +278,21 @@
     <string name="delete_profile">プロフィールを削除</string>
     <string name="delete_profile_ask">%1$s を削除しますか？この端末のリスト、履歴、好みも消えます。</string>
     <string name="genre_series">%1$sシリーズ</string>
+    <string name="films_on_phone_free">スマホ内の映画：%1$s · 空き %2$s</string>
+    <string name="cache_after_film">映画のあとスマホに残すもの</string>
+    <string name="cache_after_watch">見たら削除</string>
+    <string name="cache_after_watch_note">容量をまったく使いません。</string>
+    <string name="cache_limit">上限まで保存</string>
+    <string name="cache_limit_note">古いものから消えます。</string>
+    <string name="cache_keep_all">すべて保存</string>
+    <string name="cache_keep_all_note">自動では何も削除されません。</string>
+    <string name="cache_limit_size">上限</string>
+    <string name="seed_after">完了後に共有</string>
+    <string name="seed_after_note">完了した映画は最大1時間、他の人に配信し続けます。バッテリーとモバイルデータを使います。</string>
+    <string name="downloads_now">現在のダウンロード · %d</string>
+    <string name="stop">停止</string>
+    <string name="doing_playing">再生中</string>
+    <string name="doing_seeding">共有中</string>
+    <string name="doing_paused">一時停止</string>
+    <string name="doing_busy">準備中</string>
 </resources>

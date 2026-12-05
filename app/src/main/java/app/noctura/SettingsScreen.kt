@@ -70,7 +70,7 @@ fun SettingsScreen(state: SettingsState, updater: Updater, onBack: () -> Unit) {
             SectionCard(stringResource(R.string.setup_language)) { LanguagePicker(titled = false) }
         }
         if (prefs != null) item { PlaybackSection(prefs, save) }
-        item { StorageSection(state) { scope.launch { clear(state) } } }
+        item { StorageSection(state, save) { scope.launch { clear(state) } } }
         item { PrivacySection(state, save) }
         item { UpdatesSection(updater) }
         item { SectionTitle(stringResource(R.string.sources_addons)) }
