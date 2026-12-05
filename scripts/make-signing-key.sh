@@ -6,6 +6,15 @@
 # o versiune nouă nu se mai poate instala peste cea veche.
 set -eu
 
+# Pe Mac, `keytool` din PATH e doar un înlocuitor care cere Java; cel adevărat
+# vine cu Java 17 din Homebrew, același cu care se construiește aplicația.
+for java in "${JAVA_HOME:-}" /opt/homebrew/opt/openjdk@17 /usr/local/opt/openjdk@17; do
+    if [ -n "$java" ] && [ -x "$java/bin/keytool" ]; then
+        PATH="$java/bin:$PATH"
+        break
+    fi
+done
+
 repo=NocturaApp/noctura-android
 dir="$HOME/Documents/noctura-signing"
 key="$dir/noctura.jks"
