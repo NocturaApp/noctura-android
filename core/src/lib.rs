@@ -4,6 +4,8 @@
 //!
 //! UniFFI face din funcțiile marcate `#[uniffi::export]` funcții Kotlin obișnuite.
 
+mod addons_adult;
+mod addons_order;
 mod addons_popular;
 mod addons_store;
 mod browse;

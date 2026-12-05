@@ -7,7 +7,7 @@ use noctura_addons::{Addon, Catalog, Manifest, Meta};
 use crate::cards::{Card, card};
 use crate::net::http;
 
-const LINK: &str = "https://v3-cinemeta.strem.io/manifest.json";
+pub const LINK: &str = "https://v3-cinemeta.strem.io/manifest.json";
 
 fn addon() -> Addon {
     Addon {
