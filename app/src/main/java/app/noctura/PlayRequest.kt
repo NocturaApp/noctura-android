@@ -14,6 +14,8 @@ data class PlayRequest(
     val episode: Int? = null,
     // Pentru „Continuă vizionarea” de pe calculator.
     val poster: String? = null,
+    // Sursa aleasă de om în „Altă sursă”; fără ea, Noctura alege singură.
+    val link: String? = null,
 )
 
 fun Context.startPlayer(request: PlayRequest) {
@@ -24,6 +26,7 @@ fun Context.startPlayer(request: PlayRequest) {
         .putExtra("season", request.season ?: 0)
         .putExtra("episode", request.episode ?: 0)
         .putExtra("poster", request.poster)
+        .putExtra("link", request.link)
     startActivity(intent)
 }
 
@@ -39,5 +42,6 @@ fun Intent.playRequest(): PlayRequest {
         season = if (season > 0) season else null,
         episode = if (episode > 0) episode else null,
         poster = getStringExtra("poster"),
+        link = getStringExtra("link"),
     )
 }

@@ -6,22 +6,29 @@ use std::cmp::Reverse;
 
 use crate::sources::Source;
 
-/// Cât de bine se potrivește calitatea pe telefon; mai mult e mai bine.
-fn quality_points(height: u32) -> u32 {
+/// Cât de bine se potrivește calitatea cu cea aleasă în Setări (`wanted`, 0 =
+/// „Automată”, adică 1080p); mai mult e mai bine. Peste cea aleasă vine mai
+/// greu și nu se vede mai bine, deci stă după treptele de sub ea.
+fn quality_points(height: u32, wanted: u32) -> u32 {
+    let wanted = if wanted == 0 { 1080 } else { wanted };
+    if height == wanted {
+        return 5;
+    }
     match height {
-        1080 => 4,
-        720 => 3,
-        2160.. => 2,
-        // Necunoscută sau mai mică de 720p.
-        _ => 1,
+        0 => 1,
+        h if h < wanted && h >= 720 => 4,
+        h if h > wanted => 3,
+        // Sub 720p.
+        _ => 2,
     }
 }
 
 pub fn rank(sources: &mut [Source]) {
+    let wanted = crate::prefs::get_prefs().quality;
     sources.sort_by_key(|source| {
         (
             source.cam,
-            Reverse(quality_points(source.quality)),
+            Reverse(quality_points(source.quality, wanted)),
             Reverse(source.seeders.unwrap_or(0)),
         )
     });

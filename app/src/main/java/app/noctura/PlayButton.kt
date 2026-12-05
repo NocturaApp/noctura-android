@@ -1,6 +1,7 @@
 // Butonul „Redă” de pe pagina titlului: alb, pe toată lățimea, ca pe Netflix
 // pe telefon. Un titlu început devine „Continuă”, cu bara de progres și
 // minutele rămase dedesubt; la seriale pornește episodul la care ai rămas.
+// Dedesubt, „Altă sursă” deschide lista variantelor pentru ce ar porni „Redă”.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -23,8 +24,17 @@ import uniffi.noctura_mobile.Details
 import uniffi.noctura_mobile.Resume
 
 @Composable
-fun PlayButton(details: Details, resume: Resume?, onPlay: (PlayRequest) -> Unit) {
+fun PlayButton(details: Details, resume: Resume?, onPlay: (PlayRequest) -> Unit, onChoose: (PlayRequest) -> Unit) {
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
+        Play(details, resume, onPlay)
+        val next = resume?.playRequest() ?: firstRequest(details)
+        WideButton(stringResource(R.string.other_source), light = false, Modifier.fillMaxWidth().padding(top = 8.dp), icon = null) { onChoose(next) }
+    }
+}
+
+@Composable
+private fun Play(details: Details, resume: Resume?, onPlay: (PlayRequest) -> Unit) {
+    Column {
         if (resume != null) {
             val season = resume.season
             val episode = resume.episode

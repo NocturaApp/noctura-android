@@ -1,19 +1,21 @@
-// Ce se vede în player: întâi ecranul de pornire (caut surse, pornesc
-// filmul), apoi filmul cu butoanele peste el. Suprafața video există de la
-// început, ca mpv s-o aibă gata când vine adresa filmului.
+// Ce se vede în player: suprafața video, apoi filmul pornit (vezi
+// PlayerFilm). „Altă sursă” și „Episodul următor” pornesc alt film în același
+// ecran: mpv e unul singur pe toată aplicația, deci nu putem deschide încă un
+// player peste acesta. Suprafața rămâne aceeași de la un film la altul.
 package app.noctura
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import uniffi.noctura_mobile.Progress
+import uniffi.noctura_mobile.SubtitleFile
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -25,31 +27,21 @@ class PlayerState {
     var progress by mutableStateOf<Progress?>(null)
     var infoHash: String? = null
     var fileIndex: UInt = 0u
+    // Subtitrările de la add-on-uri: `null` cât încă le căutăm.
+    var subtitles by mutableStateOf<List<SubtitleFile>?>(null)
+    // Adresele celor deja date lui mpv, care apar acum ca piste ale filmului.
+    val added = mutableStateListOf<String>()
 }
 
 @Composable
-fun PlayerScreen(request: PlayRequest, mpv: Mpv, onExit: () -> Unit) {
-    val state = remember { PlayerState() }
-    LaunchedEffect(Unit) { startFilm(request, mpv, state) }
-    LaunchedEffect(state.playing) { if (state.playing) watchProgress(state) }
-    LaunchedEffect(mpv.ended) { if (mpv.ended) onExit() }
-    // La ieșire: progresul se salvează și pleacă la server, torrentul trece pe
-    // pauză. Pe un fir separat, ca ecranul să se închidă imediat.
-    DisposableEffect(Unit) {
-        onDispose {
-            val hash = state.infoHash ?: return@onDispose
-            val watched = watched(request, hash, state.fileIndex, mpv.position, mpv.duration)
-            Thread { leave(hash, watched) }.start()
-        }
+fun PlayerScreen(first: PlayRequest, mpv: Mpv, onExit: () -> Unit) {
+    var request by remember { mutableStateOf(first) }
+    val switch = { next: PlayRequest ->
+        mpv.stop()
+        request = next
     }
-
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         MpvSurface(mpv, Modifier.fillMaxSize())
-        if (state.playing) {
-            PlayerControls(request.title, mpv, onExit)
-            if (mpv.buffering) Buffering(state.progress)
-        } else {
-            PlayerWaiting(request.title, state, onExit)
-        }
+        key(request) { PlayerFilm(request, mpv, onExit, switch) }
     }
 }

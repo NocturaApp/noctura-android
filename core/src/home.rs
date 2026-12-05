@@ -1,33 +1,79 @@
-//! Rândurile de pe Acasă: filmele și serialele populare de la Cinemeta, apoi
-//! câteva genuri. Pe desktop Acasă amestecă mai multe surse și ce ți-a plăcut;
-//! aici pornim cu partea care nu cere nimic de la om, ca să avem ce arăta din
-//! prima secundă.
+//! Rândurile de pe Acasă: ce e popular și ce e bine notat la Cinemeta, apoi
+//! genurile, ca pe desktop. Un titlu apare o singură dată pe ecran: rândurile de
+//! mai jos îl pierd, altfel aceleași postere s-ar repeta din rând în rând.
+//! Rândurile genurilor vin într-o ordine nouă la fiecare pornire, ca Acasă să
+//! nu arate mereu la fel (desktopul face la fel cu `jitter.rs`).
+
+use std::collections::HashSet;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::cards::Row;
+use crate::rows::{Wanted, fetch_rows};
 
-/// Codul titlului rândului, tipul (`movie` sau `series`) și genul, dacă e cazul.
-/// Titlul e un cod pe care Kotlin îl traduce (`CoreText.kt`), ca rândurile să
-/// apară în limba telefonului. Genurile sunt scrise cum le cere Cinemeta, în engleză.
-const ROWS: [(&str, &str, &str); 6] = [
-    ("popular_movies", "movie", ""),
-    ("popular_series", "series", ""),
-    ("genre_action", "movie", "Action"),
-    ("genre_comedy", "movie", "Comedy"),
-    ("genre_scifi", "movie", "Sci-Fi"),
-    ("genre_animation", "movie", "Animation"),
-];
+/// Sub atâtea titluri, după ce pleacă cele deja arătate, rândul nu mai merită.
+const ROW_LEAST: usize = 6;
 
-/// Toate rândurile, cerute deodată. Un rând care nu vine (rețea, add-on căzut)
-/// lipsește, în loc să strice tot ecranul; lista goală înseamnă „fără rețea”.
+/// Genurile de filme de pe Acasă, cum le scrie Cinemeta.
+const GENRES: [&str; 10] =
+    ["Action", "Comedy", "Thriller", "Sci-Fi", "Horror", "Animation", "Romance", "Crime", "Drama", "Family"];
+
+/// Toate rândurile, cerute deodată. Lista goală înseamnă „fără rețea”.
 #[uniffi::export]
 pub fn home_rows() -> Vec<Row> {
-    let mut wanted = Vec::new();
-    for (title, kind, genre) in ROWS {
-        let mut extra = Vec::new();
-        if !genre.is_empty() {
-            extra.push(("genre".to_string(), genre.to_string()));
-        }
-        wanted.push((title, kind, extra));
+    let mut wanted = vec![
+        Wanted::top("popular_movies", "movie", ""),
+        Wanted::top("popular_series", "series", ""),
+        Wanted::rated("movie"),
+        Wanted::rated("series"),
+    ];
+    for genre in shuffled(&GENRES) {
+        wanted.push(Wanted::top(&format!("genre:{genre}"), "movie", genre));
     }
-    crate::rows::fetch_rows(wanted)
+    once_each(fetch_rows(wanted))
+}
+
+/// Scoate din fiecare rând titlurile arătate deja mai sus.
+pub fn once_each(rows: Vec<Row>) -> Vec<Row> {
+    let mut seen = HashSet::new();
+    let mut kept = Vec::new();
+    for mut row in rows {
+        row.cards.retain(|card| seen.insert(card.id.clone()));
+        if row.cards.len() >= ROW_LEAST {
+            kept.push(row);
+        }
+    }
+    kept
+}
+
+/// Altă ordine la fiecare pornire, fără o bibliotecă de numere aleatoare.
+fn shuffled(genres: &[&'static str]) -> Vec<&'static str> {
+    let mut seed = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos() as u64;
+    let mut list = genres.to_vec();
+    for i in (1..list.len()).rev() {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        let j = (seed >> 33) as usize % (i + 1);
+        list.swap(i, j);
+    }
+    list
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cards::Card;
+
+    fn row(ids: &[&str]) -> Row {
+        let mut cards = Vec::new();
+        for id in ids {
+            cards.push(Card { id: id.to_string(), kind: "movie".into(), name: String::new(), poster: None, year: None, rating: None, genres: Vec::new() });
+        }
+        Row { title: "t".into(), cards }
+    }
+
+    #[test]
+    fn a_title_shows_once_and_thin_rows_go() {
+        let rows = once_each(vec![row(&["a", "b", "c", "d", "e", "f"]), row(&["a", "g", "h", "i", "j", "k", "l"]), row(&["a", "b", "z"])]);
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[1].cards.len(), 6);
+    }
 }

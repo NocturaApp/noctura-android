@@ -4,14 +4,14 @@
 package app.noctura
 
 fun coreText(code: String): String {
+    // Rândurile de gen vin ca „genre:Action”.
+    if (code.startsWith("genre:")) return genreName(code.removePrefix("genre:"))
     val id = when (code) {
         // Titlurile rândurilor de pe Acasă și din Căutare.
         "popular_movies" -> R.string.popular_movies
         "popular_series" -> R.string.popular_series
-        "genre_action" -> R.string.genre_action
-        "genre_comedy" -> R.string.genre_comedy
-        "genre_scifi" -> R.string.genre_scifi
-        "genre_animation" -> R.string.genre_animation
+        "rated_movie" -> return text(R.string.top_rated, text(R.string.movies))
+        "rated_series" -> return text(R.string.top_rated, text(R.string.series))
         "movies" -> R.string.movies
         "series" -> R.string.series
         // Pornirea filmului.

@@ -1,6 +1,7 @@
 // Pagina unui titlu, deschisă peste file când omul apasă un poster. Până vin
 // detaliile de la Cinemeta arătăm ce știm deja din poster (nume, imagine), ca
-// pagina să apară imediat, nu după o pauză goală.
+// pagina să apară imediat, nu după o pauză goală. Aprecierea și titlurile
+// asemănătoare vin separat, ca pagina să nu le aștepte.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -32,36 +33,57 @@ import uniffi.noctura_mobile.titleDetails
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
+/// Ce știe pagina în afară de detalii: unde ai rămas, aprecierea, titlurile asemănătoare.
+class TitleExtras {
+    var resume by mutableStateOf<Resume?>(null)
+    var thumb by mutableStateOf("none")
+    var similar by mutableStateOf<List<Card>>(emptyList())
+    // Cererea pentru care e deschisă foaia „Altă sursă”; `null` când e închisă.
+    var choosing by mutableStateOf<PlayRequest?>(null)
+}
+
 @Composable
-fun TitleScreen(card: Card, myList: MyList, onBack: () -> Unit) {
-    var details by remember(card.id) { mutableStateOf<Details?>(null) }
-    var failed by remember(card.id) { mutableStateOf(false) }
-    var attempt by remember(card.id) { mutableIntStateOf(0) }
-    var resume by remember(card.id) { mutableStateOf<Resume?>(null) }
+fun TitleScreen(card: Card, myList: MyList, onBack: () -> Unit, onOpen: (Card) -> Unit) {
+    var details by remember { mutableStateOf<Details?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    val extras = remember { TitleExtras() }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     // Citit din nou la întoarcerea din player, ca „Continuă” să fie la zi.
     val back = backFromPlayer()
-    LaunchedEffect(card.id, back) {
-        resume = withContext(Dispatchers.IO) { resumeTitle(card.id) }
+    LaunchedEffect(back) {
+        extras.resume = withContext(Dispatchers.IO) { resumeTitle(card.id) }
         delay(PLAYER_SAVES_MS)
-        resume = withContext(Dispatchers.IO) { resumeTitle(card.id) }
+        extras.resume = withContext(Dispatchers.IO) { resumeTitle(card.id) }
     }
-
-    LaunchedEffect(card.id, attempt) {
+    LaunchedEffect(attempt) {
         failed = false
         details = withContext(Dispatchers.IO) { titleDetails(card.kind, card.id) }
         failed = details == null
     }
+    LaunchedEffect(details) { details?.let { loadExtras(it, extras) } }
 
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
         item { TitleHeader(card, details, onBack) }
         val loaded = details
         when {
-            loaded != null -> titleBody(loaded, resume, myList.has(card), onList = { scope.launch { flipMyList(myList, card) } }, onPlay = { context.startPlayer(it) })
+            loaded != null -> {
+                val actions = TitleActs(
+                    play = { context.startPlayer(it) },
+                    choose = { extras.choosing = it },
+                    list = { scope.launch { flipMyList(myList, card) } },
+                    thumb = { scope.launch { rate(loaded, it, extras) } },
+                )
+                titleBody(loaded, extras, myList.has(card), actions)
+                similarGrid(extras.similar, onOpen)
+            }
             failed -> item { TitleFailed(onRetry = { attempt += 1 }) }
             else -> item { Loading() }
         }
+    }
+    extras.choosing?.let { request ->
+        SourceSheet(request, onDismiss = { extras.choosing = null }, onPlay = { extras.choosing = null; context.startPlayer(it) })
     }
 }
 

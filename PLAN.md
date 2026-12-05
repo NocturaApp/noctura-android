@@ -50,7 +50,11 @@ surse, ca pe desktop); primele trei torrente fac o cursă și câștigă cel car
 aduce primul începutul filmului. Alegerea manuală a sursei și subtitrările vin
 după ce pornirea merge bine pe telefoane reale. *Merge pe emulator (Torrentio, film
 pornit în ~5 secunde); bateria și oprirea în fundal rămân de verificat pe un
-telefon real. libmpv e la 0.5.1: 1.x cere Android SDK 36+ și un AGP mai nou.*
+telefon real. libmpv e la 0.5.1: 1.x cere Android SDK 36+ și un AGP mai nou. Apoi, ca
+pe desktop: „Altă sursă” (pe pagina titlului și în player, cu pastile de calitate),
+panoul „Sunet și subtitrări” (pistele din film și subtitrările de la add-on-uri,
+descărcate abia când sunt alese), „Episodul următor” (și singur, la final) și Setările
+de redare: calitatea căutată întâi, limba, mărimea și fundalul subtitrărilor.*
 
 **Faza 4: Noctura Server.** Legarea cu cod, profilurile și PIN-ul, progresul și „Continuă
 vizionarea” sincronizate cu desktopul. Serverul are un singur jurnal de sincronizare
@@ -75,7 +79,11 @@ cheia o face omul, o singură dată) și traducerile: aceleași 14 limbi ca pe d
 `res/values*/strings.xml` (engleza e cea implicită). Unde desktopul are deja textul,
 traducerea e luată de acolo, ca termenii să fie aceiași. Miezul Rust trimite coduri
 scurte în loc de mesaje (`CoreText.kt` le traduce), iar limba se poate alege doar
-pentru Noctura din setările telefonului (Android 13+).*
+pentru Noctura din setările telefonului (Android 13+). Apoi, ce lipsea față de
+desktop: pe Acasă rândurile „Cele mai apreciate” și cele pe genuri (fiecare titlu o
+singură dată), paginile Filme și Seriale cu genuri, 👍/👎 pe titlu (scrise în gusturile
+profilului, deci schimbă și recomandările de pe calculator), „Mai multe ca acesta”, iar
+în Setări Stocarea (cât ocupă filmele, golirea lor) și Confidențialitatea (adresa IP).*
 
 ## Întrebări deschise
 

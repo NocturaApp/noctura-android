@@ -23,9 +23,13 @@ class Mpv(context: Context) : MPVLib.EventObserver {
     // Adevărat până la primul cadru și cât timp mpv așteaptă bucăți din torrent.
     var buffering by mutableStateOf(true)
     var ended by mutableStateOf(false)
+    // Adevărat după ce mpv a deschis fișierul; abia atunci primește subtitrări.
+    var loaded by mutableStateOf(false)
 
     init {
         MPVLib.create(context)
+        // Folderul cu fontul subtitrărilor (vezi MpvFont.kt).
+        MPVLib.setOptionString("config-dir", mpvConfigDir(context))
         MPVLib.setOptionString("vo", "gpu")
         MPVLib.setOptionString("gpu-context", "android")
         MPVLib.setOptionString("opengl-es", "yes")
@@ -47,8 +51,19 @@ class Mpv(context: Context) : MPVLib.EventObserver {
 
     /// `start` în secunde, ca filmul să continue de unde a rămas omul.
     fun load(url: String, start: Double) {
-        if (start > 0) MPVLib.setPropertyString("start", start.toLong().toString())
+        // „start” rămâne pus și pentru filmul următor, deci îl punem mereu.
+        MPVLib.setPropertyString("start", if (start > 0) start.toLong().toString() else "none")
+        buffering = true
+        loaded = false
         MPVLib.command(arrayOf("loadfile", url))
+    }
+
+    /// Înainte de altă sursă sau alt episod: filmul vechi tace, starea lui pleacă.
+    fun stop() {
+        MPVLib.command(arrayOf("stop"))
+        ended = false
+        buffering = true
+        loaded = false
     }
     fun togglePause() = MPVLib.setPropertyBoolean("pause", !paused)
     fun pause() = MPVLib.setPropertyBoolean("pause", true)
@@ -86,5 +101,6 @@ class Mpv(context: Context) : MPVLib.EventObserver {
 
     override fun event(eventId: Int) {
         if (eventId == MPVLib.MPV_EVENT_PLAYBACK_RESTART) main.post { buffering = false }
+        if (eventId == MPVLib.MPV_EVENT_FILE_LOADED) main.post { loaded = true }
     }
 }

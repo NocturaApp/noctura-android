@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
@@ -39,7 +37,7 @@ class HomeState {
 }
 
 @Composable
-fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Card) -> Unit, onProfile: () -> Unit) {
+fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Card) -> Unit, onProfile: () -> Unit, onPage: (Page) -> Unit) {
     LaunchedEffect(state.attempt) {
         if (state.rows.isNullOrEmpty()) {
             state.rows = null
@@ -54,8 +52,7 @@ fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Car
             loaded.isEmpty() -> HomeOffline(onRetry = { state.attempt += 1 })
             else -> HomeRows(loaded, state, myList, onOpen)
         }
-        val scrolled by remember { derivedStateOf { state.list.firstVisibleItemIndex > 0 || state.list.firstVisibleItemScrollOffset > 120 } }
-        HomeTopBar(profile, scrolled, onProfile)
+        HomeTopBar(profile, { barShade(state.list) }, onProfile, onPage)
     }
 }
 
@@ -67,15 +64,18 @@ private fun HomeRows(rows: List<Row>, state: HomeState, myList: MyList, onOpen: 
         if (card.kind == "movie") context.startPlayer(PlayRequest(card.kind, card.id, card.name, poster = card.poster))
         else onOpen(card)
     }
+    // Fiecare rând are cheia lui: când „Continuă vizionarea” sau „Lista mea” sosesc
+    // după ce omul a început să deruleze, lista rămâne pe rândul la care se uita,
+    // în loc să sară cu un rând mai jos.
     LazyColumn(Modifier.fillMaxSize(), state = state.list) {
-        item { Hero(rows.first().cards.first(), onOpen, play) }
+        item(key = "hero") { Hero(rows.first().cards.first(), onOpen, play) }
         if (state.started.isNotEmpty()) {
-            item { ContinueRow(state.started, onPlay = { context.startPlayer(it.playRequest()) }) }
+            item(key = "continue") { ContinueRow(state.started, onPlay = { context.startPlayer(it.playRequest()) }) }
         }
         // Ca pe Netflix: „Lista mea” vine imediat după ce ai început deja.
         if (myList.cards.isNotEmpty()) {
-            item { CardRow(stringResource(R.string.my_list), myList.cards, onOpen) }
+            item(key = "my_list") { CardRow(stringResource(R.string.my_list), myList.cards, onOpen) }
         }
-        items(rows) { row -> PosterRow(row, onOpen) }
+        itemsIndexed(rows, key = { index, row -> "row/$index/${row.title}" }) { _, row -> PosterRow(row, onOpen) }
     }
 }

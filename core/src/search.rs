@@ -3,6 +3,7 @@
 //! pe care Kotlin îl traduce.
 
 use crate::cards::Row;
+use crate::rows::{Wanted, fetch_rows};
 
 /// Sub două litere Cinemeta răspunde cu orice; nu-l deranjăm degeaba.
 const SHORTEST: usize = 2;
@@ -13,9 +14,10 @@ pub fn search(query: String) -> Vec<Row> {
     if query.chars().count() < SHORTEST {
         return Vec::new();
     }
-    let extra = vec![("search".to_string(), query)];
-    crate::rows::fetch_rows(vec![
-        ("movies", "movie", extra.clone()),
-        ("series", "series", extra),
-    ])
+    let mut wanted = Vec::new();
+    for (title, kind) in [("movies", "movie"), ("series", "series")] {
+        let extra = vec![("search".to_string(), query.clone())];
+        wanted.push(Wanted { title: title.to_string(), kind: kind.to_string(), catalog: "top", extra });
+    }
+    fetch_rows(wanted)
 }

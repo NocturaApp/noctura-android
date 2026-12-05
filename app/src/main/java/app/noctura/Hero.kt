@@ -20,31 +20,35 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
 import uniffi.noctura_mobile.Card
 
 @Composable
 fun Hero(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
     Box(Modifier.fillMaxWidth()) {
-        // Estomparea merge de la Android 12; mai vechi, gradientul ajunge singur.
+        // Fundalul estompat e posterul cerut la 24 de pixeli și întins: arată la fel
+        // ca o estompare, dar nu se mai calculează la fiecare cadru de derulare.
         AsyncImage(
-            model = bigPoster(card.poster),
+            model = ImageRequest.Builder(LocalPlatformContext.current).data(card.poster).size(16, 24).build(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.matchParentSize().blur(48.dp).alpha(0.6f),
+            filterQuality = FilterQuality.Low,
+            modifier = Modifier.matchParentSize().alpha(0.6f),
         )
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Noctura.Bg.copy(alpha = 0.2f), Noctura.Bg))))
         Column(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 60.dp, bottom = 8.dp),
+            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 104.dp, bottom = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             HeroCard(card, onOpen, onPlay)
@@ -63,7 +67,7 @@ private fun HeroCard(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit)
         val shade = Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.85f))
         Box(Modifier.matchParentSize().background(shade))
         Column(Modifier.align(Alignment.BottomCenter).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(card.genres.take(3).joinToString("  •  "), color = Noctura.TextOnArt, fontSize = 13.sp)
+            Text(card.genres.take(3).joinToString("  •  ") { genreName(it) }, color = Noctura.TextOnArt, fontSize = 13.sp)
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 WideButton(stringResource(R.string.play), light = true, Modifier.weight(1f)) { onPlay(card) }
                 WideButton(stringResource(R.string.details), light = false, Modifier.weight(1f)) { onOpen(card) }

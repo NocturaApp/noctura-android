@@ -1,8 +1,9 @@
 // Scheletul aplicației: întâi „Cine se uită?”, apoi filele de jos (Acasă,
-// Căutare, Profil). Peste ele se deschid paginile din Profil (Istoric, Lista mea,
-// Setări)
-// și pagina unui titlu. Filele rămân dedesubt cât e deschis ceva peste ele, ca
-// la întoarcere rândurile și locul din listă să fie cum le-a lăsat omul.
+// Căutare, Profil). Peste ele se deschid paginile (Filme și Seriale de pe Acasă;
+// Istoric, Lista mea și Setări din Profil) și paginile titlurilor, una peste
+// alta: „Înapoi” de pe un titlu asemănător duce la titlul de dinainte. Filele
+// rămân dedesubt, ca la întoarcere rândurile și locul din listă să fie cum le-a
+// lăsat omul.
 package app.noctura
 
 import androidx.activity.compose.BackHandler
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -25,8 +27,8 @@ import androidx.compose.runtime.setValue
 
 enum class Tab { Home, Search, Profile }
 
-/// Paginile deschise din fila Profil.
-enum class Page { History, MyList, Settings }
+/// Paginile deschise peste file: Filme și Seriale de pe Acasă, restul din Profil.
+enum class Page { Movies, Series, History, MyList, Settings }
 
 @Composable
 fun NocturaApp() {
@@ -35,8 +37,9 @@ fun NocturaApp() {
     var tab by rememberSaveable { mutableStateOf(Tab.Home) }
     var page by rememberSaveable { mutableStateOf<Page?>(null) }
     var kept by rememberSaveable { mutableStateOf<String?>(null) }
-    // Titlul deschis peste file și pagini; `null` când nu e niciunul.
-    var open by remember { mutableStateOf<Card?>(null) }
+    // Titlurile deschise peste file și pagini, ultimul deasupra.
+    var opened by remember { mutableStateOf<List<Card>>(emptyList()) }
+    val open = { card: Card -> opened = opened + card }
     val home = remember { HomeState() }
     val search = remember { SearchState() }
     val settings = remember { SettingsState() }
@@ -61,25 +64,29 @@ fun NocturaApp() {
         Scaffold(containerColor = Noctura.Bg, bottomBar = { BottomBar(tab, who.current, onPick = { tab = it }) }) { bars ->
             Box(Modifier.padding(bottom = bars.calculateBottomPadding())) {
                 when (tab) {
-                    Tab.Home -> HomeScreen(home, who.current, myList, onOpen = { open = it }, onProfile = { tab = Tab.Profile })
-                    Tab.Search -> SearchScreen(search, onOpen = { open = it })
+                    Tab.Home -> HomeScreen(home, who.current, myList, onOpen = open, onProfile = { tab = Tab.Profile }, onPage = { page = it })
+                    Tab.Search -> SearchScreen(search, onOpen = open)
                     Tab.Profile -> ProfileScreen(who, server, onPage = { page = it })
                 }
             }
         }
         when (page) {
-            Page.History -> HistoryScreen(onBack = { page = null }, onOpen = { open = it })
-            Page.MyList -> MyListScreen(myList, onBack = { page = null }, onOpen = { open = it })
+            Page.Movies -> BrowseScreen("movie", onBack = { page = null }, onOpen = open)
+            Page.Series -> BrowseScreen("series", onBack = { page = null }, onOpen = open)
+            Page.History -> HistoryScreen(onBack = { page = null }, onOpen = open)
+            Page.MyList -> MyListScreen(myList, onBack = { page = null }, onOpen = open)
             Page.Settings -> SettingsScreen(settings, onBack = { page = null })
             null -> {}
         }
         // „Înapoi” închide întâi titlul, apoi pagina: ultimul `BackHandler` câștigă.
         if (page != null) BackHandler { page = null }
-        open?.let { title ->
-            BackHandler { open = null }
-            TitleScreen(title, myList, onBack = { open = null })
+        opened.lastOrNull()?.let { title ->
+            val close = { opened = opened.dropLast(1) }
+            BackHandler(onBack = close)
+            // Altă cheie pentru fiecare titlu: pagina nouă pornește de sus, cu starea ei.
+            key(opened.size, title.id) { TitleScreen(title, myList, onBack = close, onOpen = open) }
         }
         // Pe Acasă bara de sus are umbra ei, care trece lin în poster.
-        if (tab != Tab.Home || page != null || open != null) StatusBarScrim()
+        if (tab != Tab.Home || page != null || opened.isNotEmpty()) StatusBarScrim()
     }
 }

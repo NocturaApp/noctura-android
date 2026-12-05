@@ -1,6 +1,7 @@
 // Butoanele de peste film: o atingere le arată, alta le ascunde, și dispar
 // singure după trei secunde cât filmul merge. Sus numele și „înapoi”, la
-// mijloc ±10 secunde și pauza, jos bara de timp.
+// mijloc ±10 secunde și pauza, jos bara de timp și rândul cu sunet,
+// subtitrări, altă sursă și episodul următor.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -8,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -25,7 +27,7 @@ import androidx.compose.runtime.setValue
 private const val HIDE_AFTER_MS = 3000L
 
 @Composable
-fun PlayerControls(title: String, mpv: Mpv, onExit: () -> Unit) {
+fun PlayerControls(title: String, mpv: Mpv, acts: PlayerActs) {
     var shown by remember { mutableStateOf(true) }
     // Orice atingere a unui buton numără din nou cele trei secunde.
     var touched by remember { mutableStateOf(0) }
@@ -39,7 +41,7 @@ fun PlayerControls(title: String, mpv: Mpv, onExit: () -> Unit) {
     Box(Modifier.fillMaxSize().clickable(tap, indication = null) { shown = !shown }) {
         if (!shown) return@Box
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
-        TopBar(title, onExit)
+        TopBar(title, acts.exit)
         Row(
             Modifier.align(Alignment.Center),
             horizontalArrangement = Arrangement.spacedBy(48.dp),
@@ -49,6 +51,9 @@ fun PlayerControls(title: String, mpv: Mpv, onExit: () -> Unit) {
             PlayPause(mpv.paused) { mpv.togglePause(); touched += 1 }
             SeekButton("+10") { mpv.seekBy(10); touched += 1 }
         }
-        TimeBar(mpv, Modifier.align(Alignment.BottomCenter), onTouch = { touched += 1 })
+        Column(Modifier.align(Alignment.BottomCenter)) {
+            TimeBar(mpv, Modifier, onTouch = { touched += 1 })
+            PlayerActions(acts, Modifier)
+        }
     }
 }

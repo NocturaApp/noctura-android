@@ -1,6 +1,6 @@
-// Corpul paginii unui titlu: descrierea, distribuția și regia, apoi, la
-// seriale, episoadele. Butonul „Redă” stă deasupra tuturor, „Lista mea” sub
-// descriere. Mesajul de eroare stă tot aici, în locul corpului.
+// Corpul paginii unui titlu: „Redă” și „Altă sursă”, descrierea, distribuția și
+// regia, butoanele „Lista mea” și 👍 / 👎, apoi, la seriale, episoadele.
+// Mesajul de eroare stă tot aici, în locul corpului.
 package app.noctura
 
 import androidx.compose.foundation.layout.Column
@@ -18,16 +18,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Details
-import uniffi.noctura_mobile.Resume
 
-fun LazyListScope.titleBody(details: Details, resume: Resume?, inList: Boolean, onList: () -> Unit, onPlay: (PlayRequest) -> Unit) {
-    item { PlayButton(details, resume, onPlay) }
+fun LazyListScope.titleBody(details: Details, extras: TitleExtras, inList: Boolean, acts: TitleActs) {
+    item { PlayButton(details, extras.resume, acts.play, acts.choose) }
     item { About(details) }
-    item { MyListButton(inList, onList) }
+    item { TitleActions(inList, extras.thumb, acts.list, acts.thumb) }
     if (details.episodes.isNotEmpty()) {
         item {
             Episodes(details.episodes, onPick = { episode ->
-                onPlay(PlayRequest(details.kind, episode.id, details.name, episode.season.toInt(), episode.number.toInt(), details.poster))
+                acts.play(PlayRequest(details.kind, episode.id, details.name, episode.season.toInt(), episode.number.toInt(), details.poster))
             })
         }
     }
@@ -47,7 +46,7 @@ private fun About(details: Details) {
             People(stringResource(R.string.directors), details.directors)
         }
         if (details.genres.isNotEmpty()) {
-            People(stringResource(R.string.genres), details.genres)
+            People(stringResource(R.string.genres), details.genres.map { genreName(it) })
         }
     }
 }

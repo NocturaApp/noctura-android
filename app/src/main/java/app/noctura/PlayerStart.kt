@@ -15,7 +15,9 @@ import uniffi.noctura_mobile.startPlaying
 import uniffi.noctura_mobile.stopPlaying
 
 suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
-    val sources = withContext(Dispatchers.IO) { findSources(request.kind, request.id) }
+    val found = withContext(Dispatchers.IO) { findSources(request.kind, request.id) }
+    // Sursa aleasă de om pornește singură, fără cursă; dacă a dispărut între timp, alegem noi.
+    val sources = found.filter { it.link == request.link }.ifEmpty { found }
     if (sources.isEmpty()) {
         fail(state, noSources())
         return

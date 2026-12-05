@@ -6,6 +6,7 @@
 
 mod addons_popular;
 mod addons_store;
+mod browse;
 mod cards;
 mod certs;
 mod cinemeta;
@@ -17,18 +18,24 @@ mod my_list;
 mod net;
 mod playback;
 mod playback_stats;
+mod prefs;
 mod profiles;
 mod profiles_merge;
 mod progress;
 mod resume;
 mod rows;
 mod search;
+mod similar;
 mod server_link;
 mod source_rank;
 mod source_text;
 mod sources;
+mod storage;
+mod opensubtitles;
+mod subtitles;
 mod store;
 mod sync_round;
+mod thumbs;
 
 pub use cards::{Card, Row};
 pub use details::{Details, Episode, title_details};

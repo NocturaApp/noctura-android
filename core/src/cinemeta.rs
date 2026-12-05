@@ -17,11 +17,17 @@ fn addon() -> Addon {
 }
 
 /// Catalogul „top” al tipului, cu `extra` ca `genre=Action` sau `search=…`.
-/// O eroare dă o listă goală: un rând lipsă e mai bun decât un ecran stricat.
 pub async fn catalog(kind: String, extra: Vec<(String, String)>) -> Vec<Card> {
+    catalog_of(kind, "top", extra).await
+}
+
+/// Un catalog Cinemeta după id („top”, „imdbRating”), cu `extra` ca `genre=Action`,
+/// `search=…` sau `skip=100`. O eroare dă o listă goală: un rând lipsă e mai bun
+/// decât un ecran stricat.
+pub async fn catalog_of(kind: String, id: &str, extra: Vec<(String, String)>) -> Vec<Card> {
     let top = Catalog {
         kind: kind.clone(),
-        id: "top".to_string(),
+        id: id.to_string(),
         ..Catalog::default()
     };
     match addon().catalog(http(), &top, &extra).await {
