@@ -258,4 +258,12 @@
     <string name="subsro_key">Subs.ro のキー</string>
     <string name="subsro_get_key">キーを取得</string>
     <string name="subsro_on">Subs.ro はオンです：ルーマニア語字幕もここから届きます。</string>
+    <string name="recommended_for_you">あなたへのおすすめ</string>
+    <string name="because_watched">「%1$s」を観たあなたに</string>
+    <string name="with_person">%1$s 出演作</string>
+    <string name="directed_by">%1$s 監督作品</string>
+    <string name="films_from">%1$s年代の映画</string>
+    <string name="classics">名作クラシック</string>
+    <string name="see_all">すべて見る</string>
+    <string name="you_stopped_at">%1$s で停止中</string>
 </resources>

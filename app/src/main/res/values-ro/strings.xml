@@ -260,4 +260,12 @@
     <string name="subsro_key">Cheia ta Subs.ro</string>
     <string name="subsro_get_key">Fă-ți o cheie</string>
     <string name="subsro_on">Subs.ro e pornit: subtitrările românești vin și de acolo.</string>
+    <string name="recommended_for_you">Recomandate pentru tine</string>
+    <string name="because_watched">Pentru că ai văzut %1$s</string>
+    <string name="with_person">Cu %1$s</string>
+    <string name="directed_by">Regizat de %1$s</string>
+    <string name="films_from">Filme din anii %1$s</string>
+    <string name="classics">Clasice</string>
+    <string name="see_all">Vezi tot</string>
+    <string name="you_stopped_at">Ai rămas la %1$s</string>
 </resources>

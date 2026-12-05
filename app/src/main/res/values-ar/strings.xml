@@ -263,4 +263,12 @@
     <string name="subsro_key">مفتاح Subs.ro الخاص بك</string>
     <string name="subsro_get_key">احصل على مفتاح</string>
     <string name="subsro_on">Subs.ro مفعّل: تأتي الترجمات الرومانية من هناك أيضًا.</string>
+    <string name="recommended_for_you">مقترحات لك</string>
+    <string name="because_watched">لأنك شاهدت %1$s</string>
+    <string name="with_person">بطولة %1$s</string>
+    <string name="directed_by">إخراج %1$s</string>
+    <string name="films_from">أفلام %1$s</string>
+    <string name="classics">كلاسيكيات</string>
+    <string name="see_all">عرض الكل</string>
+    <string name="you_stopped_at">توقفت عند %1$s</string>
 </resources>

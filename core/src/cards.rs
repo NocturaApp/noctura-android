@@ -18,6 +18,8 @@ pub struct Card {
 pub struct Row {
     pub title: String,
     pub cards: Vec<Card>,
+    /// Ce nu încape pe Acasă, pentru pagina întregului rând (după `cards`).
+    pub more: Vec<Card>,
 }
 
 pub fn card(preview: Preview) -> Card {

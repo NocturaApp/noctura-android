@@ -259,4 +259,12 @@
     <string name="subsro_key">আপনার Subs.ro কী</string>
     <string name="subsro_get_key">কী নিন</string>
     <string name="subsro_on">Subs.ro চালু: রোমানিয়ান সাবটাইটেল সেখান থেকেও আসে।</string>
+    <string name="recommended_for_you">আপনার জন্য প্রস্তাবিত</string>
+    <string name="because_watched">কারণ আপনি %1$s দেখেছেন</string>
+    <string name="with_person">%1$s অভিনীত</string>
+    <string name="directed_by">%1$s পরিচালিত</string>
+    <string name="films_from">%1$s দশকের সিনেমা</string>
+    <string name="classics">ক্লাসিক</string>
+    <string name="see_all">সব দেখুন</string>
+    <string name="you_stopped_at">আপনি %1$s-এ থেমেছিলেন</string>
 </resources>

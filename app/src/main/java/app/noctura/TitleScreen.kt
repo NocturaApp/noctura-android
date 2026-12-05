@@ -30,6 +30,7 @@ import uniffi.noctura_mobile.Details
 import uniffi.noctura_mobile.Resume
 import uniffi.noctura_mobile.Seen
 import uniffi.noctura_mobile.titleDetails
+import uniffi.noctura_mobile.titleOpened
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -64,7 +65,12 @@ fun TitleScreen(card: Card, myList: MyList, onBack: () -> Unit, onOpen: (Card) -
         details = withContext(Dispatchers.IO) { titleDetails(card.kind, card.id) }
         failed = details == null
     }
-    LaunchedEffect(details) { details?.let { loadExtras(it, extras) } }
+    LaunchedEffect(details) {
+        val loaded = details ?: return@LaunchedEffect
+        // Pagina deschisă e un semnal mic de gust (`taste_events.rs`).
+        Thread { titleOpened(loaded) }.start()
+        loadExtras(loaded, extras)
+    }
 
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
         item { TitleHeader(card, details, onBack) }

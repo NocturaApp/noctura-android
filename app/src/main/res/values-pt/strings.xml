@@ -260,4 +260,12 @@
     <string name="subsro_key">A sua chave Subs.ro</string>
     <string name="subsro_get_key">Obter chave</string>
     <string name="subsro_on">Subs.ro está ativo: as legendas em romeno também vêm de lá.</string>
+    <string name="recommended_for_you">Recomendados para você</string>
+    <string name="because_watched">Porque você assistiu %1$s</string>
+    <string name="with_person">Com %1$s</string>
+    <string name="directed_by">Dirigido por %1$s</string>
+    <string name="films_from">Filmes dos anos %1$s</string>
+    <string name="classics">Clássicos</string>
+    <string name="see_all">Ver tudo</string>
+    <string name="you_stopped_at">Você parou em %1$s</string>
 </resources>

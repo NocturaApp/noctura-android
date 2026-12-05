@@ -258,4 +258,12 @@
     <string name="subsro_key">你的 Subs.ro 密钥</string>
     <string name="subsro_get_key">获取密钥</string>
     <string name="subsro_on">Subs.ro 已开启：罗马尼亚语字幕也会从这里获取。</string>
+    <string name="recommended_for_you">为你推荐</string>
+    <string name="because_watched">因为你看过 %1$s</string>
+    <string name="with_person">%1$s 主演</string>
+    <string name="directed_by">%1$s 执导</string>
+    <string name="films_from">%1$s 年代电影</string>
+    <string name="classics">经典老片</string>
+    <string name="see_all">查看全部</string>
+    <string name="you_stopped_at">你看到了 %1$s</string>
 </resources>

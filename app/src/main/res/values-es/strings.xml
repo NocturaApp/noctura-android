@@ -260,4 +260,12 @@
     <string name="subsro_key">Tu clave de Subs.ro</string>
     <string name="subsro_get_key">Obtener clave</string>
     <string name="subsro_on">Subs.ro está activado: los subtítulos en rumano también llegan de allí.</string>
+    <string name="recommended_for_you">Recomendados para ti</string>
+    <string name="because_watched">Porque viste %1$s</string>
+    <string name="with_person">Con %1$s</string>
+    <string name="directed_by">Dirigido por %1$s</string>
+    <string name="films_from">Películas de los %1$s</string>
+    <string name="classics">Clásicos</string>
+    <string name="see_all">Ver todo</string>
+    <string name="you_stopped_at">Te quedaste en %1$s</string>
 </resources>

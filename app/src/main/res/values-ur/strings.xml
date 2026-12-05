@@ -259,4 +259,12 @@
     <string name="subsro_key">آپ کی Subs.ro کلید</string>
     <string name="subsro_get_key">کلید حاصل کریں</string>
     <string name="subsro_on">Subs.ro آن ہے: رومانیائی سب ٹائٹل وہاں سے بھی آتے ہیں۔</string>
+    <string name="recommended_for_you">آپ کے لیے تجاویز</string>
+    <string name="because_watched">کیونکہ آپ نے %1$s دیکھی</string>
+    <string name="with_person">%1$s کے ساتھ</string>
+    <string name="directed_by">ہدایت کار: %1$s</string>
+    <string name="films_from">%1$s کی دہائی کی فلمیں</string>
+    <string name="classics">کلاسیکی</string>
+    <string name="see_all">سب دیکھیں</string>
+    <string name="you_stopped_at">آپ %1$s پر رکے تھے</string>
 </resources>

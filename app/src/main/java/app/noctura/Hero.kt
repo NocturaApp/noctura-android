@@ -1,7 +1,8 @@
 // Posterul mare din capul ecranului Acasă, ca pe Netflix pe telefon: un poster
-// înalt, centrat, cu genurile și butoanele „Redă” și „Detalii” în partea lui de
-// jos. În spate, același poster mărit și estompat umple ecranul cu culorile lui
-// și se stinge în culoarea paginii.
+// înalt, centrat, cu numele rândului din care vine, genurile și butoanele „Redă”
+// și „Detalii” în partea lui de jos. Un titlu început are și bara „Ai rămas la”,
+// iar „Redă” continuă de acolo. În spate, același poster mărit și estompat umple
+// ecranul cu culorile lui și se stinge în culoarea paginii.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -34,7 +35,8 @@ import coil3.request.ImageRequest
 import uniffi.noctura_mobile.Card
 
 @Composable
-fun Hero(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
+fun Hero(pick: HeroPick, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
+    val card = pick.card
     Box(Modifier.fillMaxWidth()) {
         // Fundalul estompat e posterul cerut la 24 de pixeli și întins: arată la fel
         // ca o estompare, dar nu se mai calculează la fiecare cadru de derulare.
@@ -50,13 +52,14 @@ fun Hero(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
             Modifier.fillMaxWidth().topSafePadding().padding(top = 104.dp, bottom = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            HeroCard(card, onOpen, onPlay)
+            HeroCard(pick, onOpen, onPlay)
         }
     }
 }
 
 @Composable
-private fun HeroCard(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
+private fun HeroCard(pick: HeroPick, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
+    val card = pick.card
     val shape = RoundedCornerShape(12.dp)
     Box(
         Modifier.fillMaxWidth(0.84f).aspectRatio(2f / 3f).shadow(28.dp, shape).clip(shape)
@@ -66,9 +69,12 @@ private fun HeroCard(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit)
         val shade = Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.85f))
         Box(Modifier.matchParentSize().background(shade))
         Column(Modifier.align(Alignment.BottomCenter).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            HeroKicker(pick.from)
             Text(card.genres.take(3).joinToString("  •  ") { genreName(it) }, color = Noctura.TextOnArt, fontSize = 13.sp)
+            pick.started?.let { HeroStopped(it) }
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                WideButton(stringResource(R.string.play), light = true, Modifier.weight(1f)) { onPlay(card) }
+                val play = if (pick.started != null) R.string.resume else R.string.play
+                WideButton(stringResource(play), light = true, Modifier.weight(1f)) { onPlay(card) }
                 WideButton(stringResource(R.string.details), light = false, Modifier.weight(1f)) { onOpen(card) }
             }
         }

@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 import uniffi.noctura_mobile.Card
+import uniffi.noctura_mobile.Row
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -41,6 +42,8 @@ fun NocturaApp() {
     var kept by rememberSaveable { mutableStateOf<String?>(null) }
     // Titlurile deschise peste file și pagini, ultimul deasupra.
     var opened by remember { mutableStateOf<List<Card>>(emptyList()) }
+    // Rândul de pe Acasă deschis întreg (`RowScreen`), peste file.
+    var wholeRow by remember { mutableStateOf<Row?>(null) }
     val open = { card: Card -> opened = opened + card }
     val home = remember { HomeState() }
     val search = remember { SearchState() }
@@ -80,7 +83,7 @@ fun NocturaApp() {
         Scaffold(containerColor = Noctura.Bg, bottomBar = { BottomBar(tab, who.current, onPick = { picked -> pickTab(picked, tab, home, scope); tab = picked }) }) { bars ->
             Box(Modifier.padding(bottom = bars.calculateBottomPadding())) {
                 when (tab) {
-                    Tab.Home -> HomeScreen(home, who.current, myList, onOpen = open, onProfile = { tab = Tab.Profile }, onPage = { page = it })
+                    Tab.Home -> HomeScreen(home, who.current, myList, onOpen = open, onProfile = { tab = Tab.Profile }, onPage = { page = it }, onRow = { wholeRow = it })
                     Tab.Search -> SearchScreen(search, onOpen = open)
                     Tab.Profile -> ProfileScreen(who, server, onPage = { page = it }, onSetup = { setup = true })
                 }
@@ -94,8 +97,10 @@ fun NocturaApp() {
             Page.Settings -> SettingsScreen(settings, updater, onBack = { page = null })
             null -> {}
         }
-        // „Înapoi” închide întâi titlul, apoi pagina: ultimul `BackHandler` câștigă.
+        wholeRow?.let { RowScreen(it, onBack = { wholeRow = null }, onOpen = open) }
+        // „Înapoi” închide întâi titlul, apoi rândul, apoi pagina: ultimul `BackHandler` câștigă.
         if (page != null) BackHandler { page = null }
+        if (wholeRow != null) BackHandler { wholeRow = null }
         opened.lastOrNull()?.let { title ->
             val close = {
                 opened = opened.dropLast(1)

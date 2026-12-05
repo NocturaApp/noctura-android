@@ -258,4 +258,12 @@
     <string name="subsro_key">Kunci Subs.ro Anda</string>
     <string name="subsro_get_key">Dapatkan kunci</string>
     <string name="subsro_on">Subs.ro aktif: subtitel Rumania juga datang dari sana.</string>
+    <string name="recommended_for_you">Rekomendasi untukmu</string>
+    <string name="because_watched">Karena kamu menonton %1$s</string>
+    <string name="with_person">Dibintangi %1$s</string>
+    <string name="directed_by">Disutradarai %1$s</string>
+    <string name="films_from">Film tahun %1$s-an</string>
+    <string name="classics">Klasik</string>
+    <string name="see_all">Lihat semua</string>
+    <string name="you_stopped_at">Kamu berhenti di %1$s</string>
 </resources>

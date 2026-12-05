@@ -259,4 +259,12 @@
     <string name="subsro_key">आपकी Subs.ro कुंजी</string>
     <string name="subsro_get_key">कुंजी पाएं</string>
     <string name="subsro_on">Subs.ro चालू है: रोमानियाई उपशीर्षक वहाँ से भी आते हैं।</string>
+    <string name="recommended_for_you">आपके लिए सुझाव</string>
+    <string name="because_watched">क्योंकि आपने %1$s देखी</string>
+    <string name="with_person">%1$s के साथ</string>
+    <string name="directed_by">%1$s द्वारा निर्देशित</string>
+    <string name="films_from">%1$s के दशक की फ़िल्में</string>
+    <string name="classics">क्लासिक्स</string>
+    <string name="see_all">सभी देखें</string>
+    <string name="you_stopped_at">आप %1$s पर रुके थे</string>
 </resources>

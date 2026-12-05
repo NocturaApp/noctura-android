@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
@@ -38,7 +39,10 @@ class HomeState {
 }
 
 @Composable
-fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Card) -> Unit, onProfile: () -> Unit, onPage: (Page) -> Unit) {
+fun HomeScreen(
+    state: HomeState, profile: Profile?, myList: MyList,
+    onOpen: (Card) -> Unit, onProfile: () -> Unit, onPage: (Page) -> Unit, onRow: (Row) -> Unit,
+) {
     LaunchedEffect(state.attempt) { loadHome(state) }
     WatchStarted(state, profile)
     val loaded = state.rows
@@ -46,32 +50,40 @@ fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Car
         when {
             loaded == null -> HomeLoading()
             loaded.isEmpty() -> HomeOffline(onRetry = { state.attempt += 1 })
-            else -> HomePull(state) { HomeRows(loaded, state, myList, onOpen) }
+            else -> HomePull(state) { HomeRows(loaded, state, myList, onOpen, { onPage(Page.MyList) }, onRow) }
         }
         HomeTopBar(profile, { barShade(state.list) }, onProfile, onPage)
     }
 }
 
 @Composable
-private fun HomeRows(rows: List<Row>, state: HomeState, myList: MyList, onOpen: (Card) -> Unit) {
+private fun HomeRows(rows: List<Row>, state: HomeState, myList: MyList, onOpen: (Card) -> Unit, onMyList: () -> Unit, onRow: (Row) -> Unit) {
     val context = LocalContext.current
-    // Un film pornește direct; la un serial omul alege episodul pe pagina lui.
+    // Alt titlu la fiecare încărcare; „Continuă vizionarea” poate sosi după rânduri.
+    val chosen = remember(rows) { heroOf(rows) }
+    val hero = chosen?.let { HeroPick(it.card, it.from, state.started.firstOrNull { resume -> resume.id == it.card.id }) }
+    // Un titlu început continuă de unde a rămas; un film nou pornește direct;
+    // la un serial nou omul alege episodul pe pagina lui.
     val play = { card: Card ->
-        if (card.kind == "movie") context.startPlayer(PlayRequest(card.kind, card.id, card.name, poster = card.poster))
-        else onOpen(card)
+        val started = hero?.started
+        when {
+            started != null && started.id == card.id -> context.startPlayer(started.playRequest())
+            card.kind == "movie" -> context.startPlayer(PlayRequest(card.kind, card.id, card.name, poster = card.poster))
+            else -> onOpen(card)
+        }
     }
     // Fiecare rând are cheia lui: când „Continuă vizionarea” sau „Lista mea” sosesc
     // după ce omul a început să deruleze, lista rămâne pe rândul la care se uita,
     // în loc să sară cu un rând mai jos.
     LazyColumn(Modifier.fillMaxSize(), state = state.list) {
-        item(key = "hero") { Hero(rows.first().cards.first(), onOpen, play) }
+        if (hero != null) item(key = "hero") { Hero(hero, onOpen, play) }
         if (state.started.isNotEmpty()) {
             item(key = "continue") { ContinueRow(state.started, onPlay = { context.startPlayer(it.playRequest()) }) }
         }
         // Ca pe Netflix: „Lista mea” vine imediat după ce ai început deja.
         if (myList.cards.isNotEmpty()) {
-            item(key = "my_list") { CardRow(stringResource(R.string.my_list), myList.cards, onOpen) }
+            item(key = "my_list") { CardRow(stringResource(R.string.my_list), myList.cards, onOpen, onMyList) }
         }
-        itemsIndexed(rows, key = { index, row -> "row/$index/${row.title}" }) { _, row -> PosterRow(row, onOpen) }
+        itemsIndexed(rows, key = { index, row -> "row/$index/${row.title}" }) { _, row -> PosterRow(row, onOpen, onRow) }
     }
 }

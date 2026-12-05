@@ -40,7 +40,8 @@ pub fn set_in_my_list(card: Card, on: bool) {
         let Some(uid) = store.profile.clone() else { return };
         let body = if on { json!({ "on": true, "item": saved(&card) }) } else { json!({ "on": false }) };
         store.put("list", &format!("{uid}/{}", card.id), body);
-    })
+    });
+    crate::taste_events::title_listed(&card, on);
 }
 
 /// Forma desktopului pentru un titlu dintr-un add-on, cu posterul ca imagine.

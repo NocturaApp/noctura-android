@@ -261,4 +261,12 @@
     <string name="subsro_key">Ваш ключ Subs.ro</string>
     <string name="subsro_get_key">Получить ключ</string>
     <string name="subsro_on">Subs.ro включён: румынские субтитры приходят и оттуда.</string>
+    <string name="recommended_for_you">Рекомендуем вам</string>
+    <string name="because_watched">Потому что вы смотрели %1$s</string>
+    <string name="with_person">С участием: %1$s</string>
+    <string name="directed_by">Режиссёр: %1$s</string>
+    <string name="films_from">Фильмы %1$s-х годов</string>
+    <string name="classics">Классика</string>
+    <string name="see_all">Смотреть все</string>
+    <string name="you_stopped_at">Вы остановились на %1$s</string>
 </resources>

@@ -49,8 +49,16 @@ fun PlayerFilm(request: PlayRequest, mpv: Mpv, onExit: () -> Unit, onSwitch: (Pl
     }
     // La ieșire: progresul se salvează și pleacă la server, torrentul trece pe
     // pauză. Pe un fir separat, ca ecranul să se închidă imediat.
+    // O pornire se numără o dată, nu la fiecare schimbare de sursă.
+    var counted by remember { mutableStateOf(false) }
+    LaunchedEffect(state.playing) {
+        if (!state.playing || counted) return@LaunchedEffect
+        counted = true
+        noteStarted(request)
+    }
     DisposableEffect(Unit) {
         onDispose {
+            noteWatched(request, mpv.position, mpv.duration)
             val hash = state.infoHash ?: return@onDispose
             val watched = watched(request, hash, state.fileIndex, mpv.position, mpv.duration)
             Thread { leave(hash, watched) }.start()

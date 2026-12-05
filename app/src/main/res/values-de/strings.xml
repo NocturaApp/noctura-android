@@ -259,4 +259,12 @@
     <string name="subsro_key">Dein Subs.ro-Schlüssel</string>
     <string name="subsro_get_key">Schlüssel holen</string>
     <string name="subsro_on">Subs.ro ist an: Rumänische Untertitel kommen auch von dort.</string>
+    <string name="recommended_for_you">Empfehlungen für dich</string>
+    <string name="because_watched">Weil du %1$s gesehen hast</string>
+    <string name="with_person">Mit %1$s</string>
+    <string name="directed_by">Regie: %1$s</string>
+    <string name="films_from">Filme der %1$ser</string>
+    <string name="classics">Klassiker</string>
+    <string name="see_all">Alle ansehen</string>
+    <string name="you_stopped_at">Du warst bei %1$s</string>
 </resources>

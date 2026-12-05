@@ -52,7 +52,7 @@ fn rated(mut note: Value, details: &Details, thumb: &str, now: u64) -> Value {
 }
 
 /// Ce știe desktopul despre titlu (`film.rs` acolo), ca să-l poată cântări.
-fn film(details: &Details) -> Value {
+pub fn film(details: &Details) -> Value {
     json!({
         "id": details.id, "kind": details.kind, "title": details.name, "year": details.year,
         "poster": details.poster, "genres": details.genres, "cast": details.cast,

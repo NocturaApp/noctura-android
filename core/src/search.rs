@@ -17,7 +17,8 @@ pub fn search(query: String) -> Vec<Row> {
     let mut wanted = Vec::new();
     for (title, kind) in [("movies", "movie"), ("series", "series")] {
         let extra = vec![("search".to_string(), query.clone())];
-        wanted.push(Wanted { title: title.to_string(), kind: kind.to_string(), catalog: "top", extra });
+        let (link, catalog) = (crate::cinemeta::LINK.to_string(), "top".to_string());
+        wanted.push(Wanted { title: title.to_string(), link, kind: kind.to_string(), catalog, extra });
     }
     fetch_rows(wanted)
 }
