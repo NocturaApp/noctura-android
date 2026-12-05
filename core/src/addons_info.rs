@@ -51,7 +51,7 @@ pub fn info(addon: &Addon, official: bool) -> AddonInfo {
 /// Manifestul de la `link`, fără să-l salveze; `None` dacă nu e un add-on.
 #[uniffi::export]
 pub fn check_addon(link: String) -> Option<AddonInfo> {
-    match runtime().block_on(noctura_addons::install(http(), link.trim())) {
+    match runtime().block_on(noctura_addons::install(&http(), link.trim())) {
         Ok(addon) => Some(info(&addon, false)),
         Err(error) => {
             eprintln!("noctura: {link} nu e un add-on: {error:#}");

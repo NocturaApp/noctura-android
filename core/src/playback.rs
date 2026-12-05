@@ -16,9 +16,9 @@ const RACERS: usize = 3;
 
 static ENGINE: Mutex<Option<Running>> = Mutex::new(None);
 
-/// Motorul pornit și drumul lui: alt proxy în Setări cere alt motor.
+/// Motorul pornit și rețeaua lui: alt proxy sau LSD în Setări cere alt motor.
 pub struct Running {
-    pub route: Route,
+    pub network: Network,
     pub engine: Engine,
 }
 
@@ -103,10 +103,10 @@ fn pick(source: &Source, season: Option<u32>, episode: Option<u32>) -> Pick {
 }
 
 /// Pornit abia la primul film, ca aplicația să nu deschidă conexiuni degeaba, și
-/// din nou când drumul din Setări s-a schimbat, ca torentele să nu plece pe cel vechi.
+/// din nou când rețeaua din Setări s-a schimbat, ca torentele să nu plece pe cea veche.
 fn make_ready(running: &mut Option<Running>, network: &Network) {
     if let Some(old) = running.take() {
-        if old.route == network.route {
+        if old.network == *network {
             *running = Some(old);
             return;
         }
@@ -119,7 +119,7 @@ fn make_ready(running: &mut Option<Running>, network: &Network) {
             // curățenia rămasă de data trecută.
             engine.set_policy(crate::cache_policy::policy(&crate::prefs::get_prefs()));
             engine.clean();
-            *running = Some(Running { route: network.route.clone(), engine });
+            *running = Some(Running { network: network.clone(), engine });
         }
         Err(error) => eprintln!("noctura: motorul n-a pornit: {error:#}"),
     }

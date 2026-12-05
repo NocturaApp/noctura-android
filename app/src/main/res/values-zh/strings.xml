@@ -305,4 +305,11 @@
     <string name="addon_gives_subs">字幕</string>
     <string name="addon_configure">配置</string>
     <string name="addon_check">检查</string>
+    <string name="check_again">重新检查</string>
+    <string name="advanced">高级</string>
+    <string name="catalogs_proxy">目录和插件也走代理</string>
+    <string name="catalogs_proxy_note">插件将看到代理地址而不是你的。海报和 Noctura Server 仍然直连。</string>
+    <string name="catalogs_proxy_none">需先在上方保存代理才会生效。</string>
+    <string name="lsd">在家庭网络中查找用户</string>
+    <string name="lsd_note">本地发现 (LSD)：如果家里另一台设备有同一部影片，数据块会从它那里来。Noctura 只监听不广播；通过代理时保持关闭。</string>
 </resources>

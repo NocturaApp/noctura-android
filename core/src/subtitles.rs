@@ -39,7 +39,7 @@ pub fn find_subtitles(kind: String, id: String) -> Vec<SubtitleFile> {
 }
 
 async fn ask(addon: Addon, kind: String, id: String) -> Vec<SubtitleFile> {
-    let list = match addon.subtitles(http(), &kind, &id).await {
+    let list = match addon.subtitles(&http(), &kind, &id).await {
         Ok(list) => list,
         Err(error) => {
             eprintln!("noctura: {} n-a dat subtitrări: {error:#}", addon.manifest.name);

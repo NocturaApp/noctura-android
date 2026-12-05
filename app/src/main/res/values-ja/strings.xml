@@ -305,4 +305,11 @@
     <string name="addon_gives_subs">字幕</string>
     <string name="addon_configure">設定</string>
     <string name="addon_check">確認</string>
+    <string name="check_again">再確認</string>
+    <string name="advanced">詳細設定</string>
+    <string name="catalogs_proxy">カタログとアドオンもプロキシ経由</string>
+    <string name="catalogs_proxy_note">アドオンにはあなたではなくプロキシのアドレスが見えます。ポスターと Noctura Server は直接のままです。</string>
+    <string name="catalogs_proxy_none">上でプロキシを保存した後にのみ機能します。</string>
+    <string name="lsd">自宅ネットワークの相手を探す</string>
+    <string name="lsd_note">ローカル検出 (LSD)：自宅の別の端末に同じ映画があれば、そこからピースが届きます。Noctura は聞くだけで自分を知らせません。プロキシ経由ではオフのままです。</string>
 </resources>

@@ -37,6 +37,10 @@ pub struct Prefs {
     pub cache_limit: u32,
     /// Un film terminat mai trimite altora cel mult o oră (`cache_policy.rs`).
     pub seed: bool,
+    /// Cataloagele, sursele și subtitrările merg și ele prin proxy (`net.rs`).
+    pub catalogs_proxy: bool,
+    /// Descoperirea locală (LSD): găsește oameni din rețeaua de acasă cu același film.
+    pub lsd: bool,
 }
 
 impl Default for Prefs {
@@ -56,6 +60,8 @@ impl Default for Prefs {
             cache: 1,
             cache_limit: 10,
             seed: false,
+            catalogs_proxy: false,
+            lsd: false,
         }
     }
 }

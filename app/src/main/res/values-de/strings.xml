@@ -306,4 +306,11 @@
     <string name="addon_gives_subs">Untertitel</string>
     <string name="addon_configure">Einrichten</string>
     <string name="addon_check">Prüfen</string>
+    <string name="check_again">Erneut prüfen</string>
+    <string name="advanced">Erweitert</string>
+    <string name="catalogs_proxy">Auch Kataloge und Add-ons über den Proxy</string>
+    <string name="catalogs_proxy_note">Add-ons sehen dann die Adresse des Proxys statt deiner. Poster und Noctura Server gehen weiter direkt.</string>
+    <string name="catalogs_proxy_none">Funktioniert erst, wenn du oben einen Proxy speicherst.</string>
+    <string name="lsd">Leute im Heimnetz finden</string>
+    <string name="lsd_note">Lokale Erkennung (LSD): Hat ein anderes Gerät zu Hause denselben Film, kommen die Teile von dort. Noctura hört nur zu und kündigt sich nicht an; über einen Proxy bleibt sie aus.</string>
 </resources>

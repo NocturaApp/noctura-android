@@ -23,7 +23,7 @@ pub fn installed_addons() -> Vec<AddonInfo> {
 /// Aduce manifestul și îl adaugă la listă; `None` dacă linkul nu e un add-on.
 #[uniffi::export]
 pub fn install_addon(link: String) -> Option<AddonInfo> {
-    let addon = match runtime().block_on(noctura_addons::install(http(), &link)) {
+    let addon = match runtime().block_on(noctura_addons::install(&http(), &link)) {
         Ok(addon) => addon,
         Err(error) => {
             eprintln!("noctura: add-on-ul {link} nu s-a instalat: {error:#}");

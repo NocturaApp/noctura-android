@@ -310,4 +310,11 @@
     <string name="addon_gives_subs">ترجمات</string>
     <string name="addon_configure">إعداد</string>
     <string name="addon_check">تحقّق</string>
+    <string name="check_again">تحقّق مرة أخرى</string>
+    <string name="advanced">متقدّم</string>
+    <string name="catalogs_proxy">الكتالوجات والإضافات عبر الوكيل أيضاً</string>
+    <string name="catalogs_proxy_note">سترى الإضافات عنوان الوكيل بدلاً من عنوانك. الملصقات وNoctura Server تبقى مباشرة.</string>
+    <string name="catalogs_proxy_none">يعمل فقط بعد حفظ وكيل في الأعلى.</string>
+    <string name="lsd">البحث عن أشخاص في شبكتك المنزلية</string>
+    <string name="lsd_note">الاكتشاف المحلي (LSD): إن كان جهاز آخر في المنزل يملك الفيلم نفسه، تأتي الأجزاء منه. Noctura يستمع فقط ولا يعلن عن نفسه؛ ويبقى متوقفاً عبر الوكيل.</string>
 </resources>

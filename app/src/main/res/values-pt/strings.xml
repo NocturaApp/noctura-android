@@ -307,4 +307,11 @@
     <string name="addon_gives_subs">Legendas</string>
     <string name="addon_configure">Configurar</string>
     <string name="addon_check">Verificar</string>
+    <string name="check_again">Verificar de novo</string>
+    <string name="advanced">Avançado</string>
+    <string name="catalogs_proxy">Também catálogos e add-ons pelo proxy</string>
+    <string name="catalogs_proxy_note">Os add-ons veem então o endereço do proxy em vez do teu. Os pósteres e o Noctura Server continuam diretos.</string>
+    <string name="catalogs_proxy_none">Só funciona depois de guardares um proxy acima.</string>
+    <string name="lsd">Encontrar pessoas na rede de casa</string>
+    <string name="lsd_note">Descoberta local (LSD): se outro dispositivo em casa tiver o mesmo filme, as partes vêm dele. O Noctura só escuta e não se anuncia; com proxy fica desligada.</string>
 </resources>

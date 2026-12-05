@@ -30,7 +30,7 @@ pub async fn catalog_of(kind: String, id: &str, extra: Vec<(String, String)>) ->
         id: id.to_string(),
         ..Catalog::default()
     };
-    match addon().catalog(http(), &top, &extra).await {
+    match addon().catalog(&http(), &top, &extra).await {
         Ok(previews) => previews.into_iter().map(card).collect(),
         Err(error) => {
             eprintln!("noctura: catalogul {kind} {extra:?} n-a venit: {error:#}");
@@ -40,7 +40,7 @@ pub async fn catalog_of(kind: String, id: &str, extra: Vec<(String, String)>) ->
 }
 
 pub async fn meta(kind: &str, id: &str) -> Option<Meta> {
-    match addon().meta(http(), kind, id).await {
+    match addon().meta(&http(), kind, id).await {
         Ok(meta) => Some(meta),
         Err(error) => {
             eprintln!("noctura: detaliile {kind}/{id} n-au venit: {error:#}");

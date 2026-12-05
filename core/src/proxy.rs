@@ -32,8 +32,10 @@ pub fn proxy_answers(url: String) -> bool {
 
 /// Drumul torentelor după Setări: prin proxy dacă e scris unul, altfel direct.
 pub fn network() -> Network {
-    let proxy = crate::prefs::get_prefs().proxy.trim().to_string();
+    let prefs = crate::prefs::get_prefs();
+    let proxy = prefs.proxy.trim().to_string();
     let mut network = Network::direct();
+    network.lsd = prefs.lsd;
     if !proxy.is_empty() {
         network.route = Route::Socks5(proxy);
     }

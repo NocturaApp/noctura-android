@@ -306,4 +306,11 @@
     <string name="addon_gives_subs">সাবটাইটেল</string>
     <string name="addon_configure">কনফিগার করুন</string>
     <string name="addon_check">যাচাই করুন</string>
+    <string name="check_again">আবার যাচাই করুন</string>
+    <string name="advanced">উন্নত</string>
+    <string name="catalogs_proxy">ক্যাটালগ ও অ্যাড-অনও প্রক্সি দিয়ে</string>
+    <string name="catalogs_proxy_note">অ্যাড-অন তখন আপনার নয়, প্রক্সির ঠিকানা দেখবে। পোস্টার ও Noctura Server সরাসরিই যায়।</string>
+    <string name="catalogs_proxy_none">উপরে প্রক্সি সেভ করার পরই কাজ করে।</string>
+    <string name="lsd">বাড়ির নেটওয়ার্কে মানুষ খুঁজুন</string>
+    <string name="lsd_note">লোকাল ডিসকভারি (LSD): বাড়ির অন্য ডিভাইসে একই সিনেমা থাকলে অংশগুলো সেখান থেকে আসে। Noctura শুধু শোনে, নিজেকে ঘোষণা করে না; প্রক্সিতে এটি বন্ধ থাকে।</string>
 </resources>

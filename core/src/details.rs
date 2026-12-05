@@ -59,7 +59,7 @@ fn addon_meta(kind: &str, id: &str) -> Option<Meta> {
         if !addon.manifest.serves("meta", kind, id) {
             continue;
         }
-        match runtime().block_on(addon.meta(http(), kind, id)) {
+        match runtime().block_on(addon.meta(&http(), kind, id)) {
             Ok(meta) => return Some(meta),
             Err(error) => eprintln!("noctura: {} n-a dat detaliile {id}: {error:#}", addon.manifest.name),
         }

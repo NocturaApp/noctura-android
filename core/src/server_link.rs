@@ -6,7 +6,7 @@
 use serde::Deserialize;
 use serde_json::json;
 
-use crate::net::{http, runtime};
+use crate::net::{direct, runtime};
 use crate::store::with_store;
 
 const PORT: u16 = 8787;
@@ -22,7 +22,7 @@ pub fn link_server(address: String, code: String, device: String) -> Option<Stri
     let address = full_address(&address);
     let body = json!({ "code": code, "name": device });
     // Cererea se face în runtime: reqwest pornește ceasul pentru timeout chiar la `send()`.
-    let sent = runtime().block_on(async { http().post(format!("{address}/api/pair")).json(&body).send().await });
+    let sent = runtime().block_on(async { direct().post(format!("{address}/api/pair")).json(&body).send().await });
     let response = match sent {
         Ok(response) => response,
         Err(_) => return Some("server_unreachable".to_string()),

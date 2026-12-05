@@ -306,4 +306,11 @@
     <string name="addon_gives_subs">سب ٹائٹلز</string>
     <string name="addon_configure">کنفیگر کریں</string>
     <string name="addon_check">جانچیں</string>
+    <string name="check_again">دوبارہ جانچیں</string>
+    <string name="advanced">ایڈوانسڈ</string>
+    <string name="catalogs_proxy">کیٹلاگ اور ایڈ آنز بھی پراکسی سے</string>
+    <string name="catalogs_proxy_note">ایڈ آنز تب آپ کا نہیں، پراکسی کا پتہ دیکھیں گے۔ پوسٹرز اور Noctura Server سیدھے ہی جاتے ہیں۔</string>
+    <string name="catalogs_proxy_none">اوپر پراکسی محفوظ کرنے کے بعد ہی کام کرتا ہے۔</string>
+    <string name="lsd">گھر کے نیٹ ورک میں لوگ تلاش کریں</string>
+    <string name="lsd_note">لوکل ڈسکوری (LSD): اگر گھر کے کسی اور ڈیوائس پر وہی فلم ہے تو حصے وہیں سے آتے ہیں۔ Noctura صرف سنتا ہے، اپنا اعلان نہیں کرتا؛ پراکسی سے یہ بند رہتا ہے۔</string>
 </resources>

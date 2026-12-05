@@ -307,4 +307,11 @@
     <string name="addon_gives_subs">Subtitrări</string>
     <string name="addon_configure">Configurează</string>
     <string name="addon_check">Verifică</string>
+    <string name="check_again">Verifică din nou</string>
+    <string name="advanced">Avansat</string>
+    <string name="catalogs_proxy">Și cataloagele și add-on-urile prin proxy</string>
+    <string name="catalogs_proxy_note">Add-on-urile văd atunci adresa proxy-ului, nu pe a ta. Posterele și Noctura Server merg tot direct.</string>
+    <string name="catalogs_proxy_none">Merge doar după ce salvezi un proxy mai sus.</string>
+    <string name="lsd">Găsește oameni din rețeaua de acasă</string>
+    <string name="lsd_note">Descoperirea locală (LSD): dacă alt dispozitiv de acasă are același film, bucățile vin de la el. Noctura doar ascultă și nu se anunță; prin proxy rămâne oprită.</string>
 </resources>

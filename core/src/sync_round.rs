@@ -7,7 +7,7 @@
 use serde::Deserialize;
 use serde_json::json;
 
-use crate::net::{http, runtime};
+use crate::net::{direct, runtime};
 use crate::store::{Item, with_store};
 
 /// Serverul primește cel mult 1000 odată; trimitem câte 500, ca desktopul.
@@ -59,7 +59,7 @@ async fn pull(address: &str, token: &str, since: i64) -> Result<(Vec<Item>, i64)
     let mut items = Vec::new();
     let mut next = since;
     loop {
-        let asked = http().get(format!("{address}/api/sync?since={next}")).bearer_auth(token).send().await;
+        let asked = direct().get(format!("{address}/api/sync?since={next}")).bearer_auth(token).send().await;
         let page: Page = check(asked)?.json().await.map_err(|_| Failure::Offline)?;
         items.extend(page.items);
         next = page.next;
@@ -71,7 +71,7 @@ async fn pull(address: &str, token: &str, since: i64) -> Result<(Vec<Item>, i64)
 
 async fn push(address: &str, token: &str, outbox: &[Item]) -> Result<(), Failure> {
     for chunk in outbox.chunks(CHUNK) {
-        let sent = http().post(format!("{address}/api/sync")).bearer_auth(token).json(&json!({ "items": chunk })).send().await;
+        let sent = direct().post(format!("{address}/api/sync")).bearer_auth(token).json(&json!({ "items": chunk })).send().await;
         check(sent)?;
     }
     Ok(())

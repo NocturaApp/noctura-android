@@ -306,4 +306,11 @@
     <string name="addon_gives_subs">Subtitles</string>
     <string name="addon_configure">Configure</string>
     <string name="addon_check">Check</string>
+    <string name="check_again">Check again</string>
+    <string name="advanced">Advanced</string>
+    <string name="catalogs_proxy">Catalogs and add-ons through the proxy too</string>
+    <string name="catalogs_proxy_note">Add-ons then see the proxy\'s address instead of yours. Posters and the Noctura Server still go directly.</string>
+    <string name="catalogs_proxy_none">Works only after you save a proxy above.</string>
+    <string name="lsd">Find people on your home network</string>
+    <string name="lsd_note">Local discovery (LSD): if another device at home has the same film, pieces come from it. Noctura only listens and doesn\'t announce itself; it stays off through a proxy.</string>
 </resources>

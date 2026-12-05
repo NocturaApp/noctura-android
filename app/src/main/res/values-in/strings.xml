@@ -305,4 +305,11 @@
     <string name="addon_gives_subs">Subtitel</string>
     <string name="addon_configure">Atur</string>
     <string name="addon_check">Periksa</string>
+    <string name="check_again">Periksa lagi</string>
+    <string name="advanced">Lanjutan</string>
+    <string name="catalogs_proxy">Katalog dan add-on juga lewat proxy</string>
+    <string name="catalogs_proxy_note">Add-on lalu melihat alamat proxy, bukan alamatmu. Poster dan Noctura Server tetap langsung.</string>
+    <string name="catalogs_proxy_none">Hanya berfungsi setelah kamu menyimpan proxy di atas.</string>
+    <string name="lsd">Cari orang di jaringan rumah</string>
+    <string name="lsd_note">Penemuan lokal (LSD): jika perangkat lain di rumah punya film yang sama, bagiannya datang dari sana. Noctura hanya mendengar dan tidak mengumumkan diri; lewat proxy tetap mati.</string>
 </resources>

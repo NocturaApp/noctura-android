@@ -307,4 +307,11 @@
     <string name="addon_gives_subs">Sous-titres</string>
     <string name="addon_configure">Configurer</string>
     <string name="addon_check">Vérifier</string>
+    <string name="check_again">Vérifier à nouveau</string>
+    <string name="advanced">Avancé</string>
+    <string name="catalogs_proxy">Catalogues et add-ons aussi via le proxy</string>
+    <string name="catalogs_proxy_note">Les add-ons voient alors l’adresse du proxy au lieu de la vôtre. Les affiches et Noctura Server restent en direct.</string>
+    <string name="catalogs_proxy_none">Fonctionne seulement après avoir enregistré un proxy ci-dessus.</string>
+    <string name="lsd">Trouver des pairs sur le réseau local</string>
+    <string name="lsd_note">Découverte locale (LSD) : si un autre appareil de la maison a le même film, les morceaux viennent de lui. Noctura écoute seulement et ne s’annonce pas ; via un proxy, elle reste désactivée.</string>
 </resources>

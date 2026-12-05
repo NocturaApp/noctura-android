@@ -61,7 +61,7 @@ pub fn find_sources(kind: String, id: String) -> Vec<Source> {
 }
 
 async fn ask(addon: Addon, kind: String, id: String) -> Vec<Source> {
-    let streams = match addon.streams(http(), &kind, &id).await {
+    let streams = match addon.streams(&http(), &kind, &id).await {
         Ok(streams) => streams,
         Err(error) => {
             eprintln!("noctura: {} n-a dat surse: {error:#}", addon.manifest.name);

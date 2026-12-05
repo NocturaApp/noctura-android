@@ -308,4 +308,11 @@
     <string name="addon_gives_subs">Субтитры</string>
     <string name="addon_configure">Настроить</string>
     <string name="addon_check">Проверить</string>
+    <string name="check_again">Проверить снова</string>
+    <string name="advanced">Дополнительно</string>
+    <string name="catalogs_proxy">Каталоги и дополнения тоже через прокси</string>
+    <string name="catalogs_proxy_note">Дополнения увидят адрес прокси, а не ваш. Постеры и Noctura Server по-прежнему идут напрямую.</string>
+    <string name="catalogs_proxy_none">Работает только после сохранения прокси выше.</string>
+    <string name="lsd">Искать участников в домашней сети</string>
+    <string name="lsd_note">Локальное обнаружение (LSD): если у другого устройства дома тот же фильм, части придут от него. Noctura только слушает и не объявляет себя; через прокси отключено.</string>
 </resources>
