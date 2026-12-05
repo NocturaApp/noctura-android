@@ -18,6 +18,8 @@ class ServerState {
     var address by mutableStateOf("")
     var code by mutableStateOf("")
     var busy by mutableStateOf(false)
+    // La legare: profilurile telefonului se ascund dacă serverul are deja (ca pe desktop).
+    var onlyServer by mutableStateOf(false)
     // Ultimul mesaj pentru om: o greșeală sau „Sincronizat”.
     var message by mutableStateOf<String?>(null)
 }
@@ -31,7 +33,7 @@ suspend fun link(server: ServerState) {
     server.message = null
     // Numele telefonului apare în lista de dispozitive de pe calculator.
     val device = "${Build.MANUFACTURER} ${Build.MODEL}"
-    server.message = withContext(Dispatchers.IO) { linkServer(server.address, server.code, device) }?.let { coreText(it) }
+    server.message = withContext(Dispatchers.IO) { linkServer(server.address, server.code, device, server.onlyServer) }?.let { coreText(it) }
     if (server.message == null) server.code = ""
     loadServer(server)
     server.busy = false

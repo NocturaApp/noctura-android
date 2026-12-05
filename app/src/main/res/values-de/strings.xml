@@ -313,4 +313,9 @@
     <string name="catalogs_proxy_none">Funktioniert erst, wenn du oben einen Proxy speicherst.</string>
     <string name="lsd">Leute im Heimnetz finden</string>
     <string name="lsd_note">Lokale Erkennung (LSD): Hat ein anderes Gerät zu Hause denselben Film, kommen die Teile von dort. Noctura hört nur zu und kündigt sich nicht an; über einen Proxy bleibt sie aus.</string>
+    <string name="join_title">Wenn der Server schon Profile hat</string>
+    <string name="join_by_name">Nach Namen zusammenführen</string>
+    <string name="join_by_name_note">Ein Profil mit gleichem Namen wird eins, mit Fortschritt und Liste; die anderen kommen dazu.</string>
+    <string name="join_only_server">Nur die Profile des Servers</string>
+    <string name="join_only_server_note">Die Profile dieses Handys werden ausgeblendet; ihr Verlauf bleibt nur hier.</string>
 </resources>

@@ -44,6 +44,7 @@ mod prefs;
 mod profiles;
 mod profiles_edit;
 mod profiles_merge;
+mod profiles_move;
 mod progress;
 mod proxy;
 mod resume;

@@ -58,6 +58,7 @@ fun NocturaApp() {
     // Configurarea apare o dată, după alegerea profilului, și din nou din fila Profil.
     var setup by rememberSaveable { mutableStateOf(!setupDone(context)) }
     LaunchedEffect(Unit) { startProfiles(who, restore) }
+    SyncTimer(who)
     // O versiune nouă se anunță o dată, la pornire; apoi stă în Setări.
     LaunchedEffect(Unit) {
         if (isLocalBuild(context)) return@LaunchedEffect

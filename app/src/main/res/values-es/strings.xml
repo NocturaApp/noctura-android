@@ -314,4 +314,9 @@
     <string name="catalogs_proxy_none">Solo funciona después de guardar un proxy arriba.</string>
     <string name="lsd">Buscar personas en tu red de casa</string>
     <string name="lsd_note">Descubrimiento local (LSD): si otro dispositivo de casa tiene la misma película, las partes vienen de él. Noctura solo escucha y no se anuncia; con proxy queda apagado.</string>
+    <string name="join_title">Si el servidor ya tiene perfiles</string>
+    <string name="join_by_name">Unir por nombre</string>
+    <string name="join_by_name_note">Un perfil con el mismo nombre se vuelve uno solo, con su progreso y su lista; los demás se añaden.</string>
+    <string name="join_only_server">Solo los perfiles del servidor</string>
+    <string name="join_only_server_note">Los perfiles de este teléfono se ocultan y su historial queda solo aquí.</string>
 </resources>

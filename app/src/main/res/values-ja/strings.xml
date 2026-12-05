@@ -312,4 +312,9 @@
     <string name="catalogs_proxy_none">上でプロキシを保存した後にのみ機能します。</string>
     <string name="lsd">自宅ネットワークの相手を探す</string>
     <string name="lsd_note">ローカル検出 (LSD)：自宅の別の端末に同じ映画があれば、そこからピースが届きます。Noctura は聞くだけで自分を知らせません。プロキシ経由ではオフのままです。</string>
+    <string name="join_title">サーバーに既にプロフィールがある場合</string>
+    <string name="join_by_name">名前で統合</string>
+    <string name="join_by_name_note">同じ名前のプロフィールは進捗とリストごと1つになり、ほかは追加されます。</string>
+    <string name="join_only_server">サーバーのプロフィールのみ</string>
+    <string name="join_only_server_note">このスマホのプロフィールは非表示になり、履歴はここだけに残ります。</string>
 </resources>

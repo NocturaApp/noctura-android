@@ -18,7 +18,7 @@ struct Paired {
 
 /// `None` când a mers; altfel codul mesajului pentru om (Kotlin îl traduce).
 #[uniffi::export]
-pub fn link_server(address: String, code: String, device: String) -> Option<String> {
+pub fn link_server(address: String, code: String, device: String, only_server: bool) -> Option<String> {
     let address = full_address(&address);
     let body = json!({ "code": code, "name": device });
     // Cererea se face în runtime: reqwest pornește ceasul pentru timeout chiar la `send()`.
@@ -37,6 +37,7 @@ pub fn link_server(address: String, code: String, device: String) -> Option<Stri
         store.address = Some(address);
         store.token = Some(paired.token);
         store.since = 0;
+        store.only_server = only_server;
     });
     // Prima sincronizare (de la zero) potrivește și profilurile după nume.
     crate::sync_round::sync_now()

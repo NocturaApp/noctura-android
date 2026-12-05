@@ -315,4 +315,9 @@
     <string name="catalogs_proxy_none">Работает только после сохранения прокси выше.</string>
     <string name="lsd">Искать участников в домашней сети</string>
     <string name="lsd_note">Локальное обнаружение (LSD): если у другого устройства дома тот же фильм, части придут от него. Noctura только слушает и не объявляет себя; через прокси отключено.</string>
+    <string name="join_title">Если на сервере уже есть профили</string>
+    <string name="join_by_name">Объединить по имени</string>
+    <string name="join_by_name_note">Профиль с тем же именем станет одним, с прогрессом и списком; остальные добавятся.</string>
+    <string name="join_only_server">Только профили сервера</string>
+    <string name="join_only_server_note">Профили этого телефона скрываются, а их история остаётся только здесь.</string>
 </resources>

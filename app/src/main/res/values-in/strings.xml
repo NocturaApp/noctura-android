@@ -312,4 +312,9 @@
     <string name="catalogs_proxy_none">Hanya berfungsi setelah kamu menyimpan proxy di atas.</string>
     <string name="lsd">Cari orang di jaringan rumah</string>
     <string name="lsd_note">Penemuan lokal (LSD): jika perangkat lain di rumah punya film yang sama, bagiannya datang dari sana. Noctura hanya mendengar dan tidak mengumumkan diri; lewat proxy tetap mati.</string>
+    <string name="join_title">Jika server sudah punya profil</string>
+    <string name="join_by_name">Gabungkan menurut nama</string>
+    <string name="join_by_name_note">Profil dengan nama sama menjadi satu, dengan progres dan daftarnya; sisanya ditambahkan.</string>
+    <string name="join_only_server">Hanya profil server</string>
+    <string name="join_only_server_note">Profil ponsel ini disembunyikan dan riwayatnya hanya tetap di sini.</string>
 </resources>

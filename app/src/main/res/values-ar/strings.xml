@@ -317,4 +317,9 @@
     <string name="catalogs_proxy_none">يعمل فقط بعد حفظ وكيل في الأعلى.</string>
     <string name="lsd">البحث عن أشخاص في شبكتك المنزلية</string>
     <string name="lsd_note">الاكتشاف المحلي (LSD): إن كان جهاز آخر في المنزل يملك الفيلم نفسه، تأتي الأجزاء منه. Noctura يستمع فقط ولا يعلن عن نفسه؛ ويبقى متوقفاً عبر الوكيل.</string>
+    <string name="join_title">إذا كان الخادم يملك ملفات شخصية بالفعل</string>
+    <string name="join_by_name">الدمج حسب الاسم</string>
+    <string name="join_by_name_note">يصبح الملف بنفس الاسم ملفاً واحداً مع تقدّمه وقائمته؛ وتُضاف البقية.</string>
+    <string name="join_only_server">ملفات الخادم فقط</string>
+    <string name="join_only_server_note">تُخفى ملفات هذا الهاتف ويبقى سجلّها هنا فقط.</string>
 </resources>

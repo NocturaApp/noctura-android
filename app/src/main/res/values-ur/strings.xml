@@ -313,4 +313,9 @@
     <string name="catalogs_proxy_none">اوپر پراکسی محفوظ کرنے کے بعد ہی کام کرتا ہے۔</string>
     <string name="lsd">گھر کے نیٹ ورک میں لوگ تلاش کریں</string>
     <string name="lsd_note">لوکل ڈسکوری (LSD): اگر گھر کے کسی اور ڈیوائس پر وہی فلم ہے تو حصے وہیں سے آتے ہیں۔ Noctura صرف سنتا ہے، اپنا اعلان نہیں کرتا؛ پراکسی سے یہ بند رہتا ہے۔</string>
+    <string name="join_title">اگر سرور پر پہلے سے پروفائلز ہیں</string>
+    <string name="join_by_name">نام سے ملائیں</string>
+    <string name="join_by_name_note">ایک ہی نام کی پروفائل اپنی پیش رفت اور فہرست کے ساتھ ایک ہو جاتی ہے؛ باقی شامل ہو جاتی ہیں۔</string>
+    <string name="join_only_server">صرف سرور کی پروفائلز</string>
+    <string name="join_only_server_note">اس فون کی پروفائلز چھپ جاتی ہیں اور ان کی تاریخ صرف یہیں رہتی ہے۔</string>
 </resources>

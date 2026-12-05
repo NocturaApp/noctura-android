@@ -312,4 +312,9 @@
     <string name="catalogs_proxy_none">需先在上方保存代理才会生效。</string>
     <string name="lsd">在家庭网络中查找用户</string>
     <string name="lsd_note">本地发现 (LSD)：如果家里另一台设备有同一部影片，数据块会从它那里来。Noctura 只监听不广播；通过代理时保持关闭。</string>
+    <string name="join_title">如果服务器上已有个人资料</string>
+    <string name="join_by_name">按名称合并</string>
+    <string name="join_by_name_note">同名的个人资料会合并为一个，保留进度和列表；其余的会被添加。</string>
+    <string name="join_only_server">仅服务器的个人资料</string>
+    <string name="join_only_server_note">本机的个人资料会被隐藏，其历史只保留在这里。</string>
 </resources>

@@ -314,4 +314,9 @@
     <string name="catalogs_proxy_none">Merge doar după ce salvezi un proxy mai sus.</string>
     <string name="lsd">Găsește oameni din rețeaua de acasă</string>
     <string name="lsd_note">Descoperirea locală (LSD): dacă alt dispozitiv de acasă are același film, bucățile vin de la el. Noctura doar ascultă și nu se anunță; prin proxy rămâne oprită.</string>
+    <string name="join_title">Dacă serverul are deja profiluri</string>
+    <string name="join_by_name">Unește după nume</string>
+    <string name="join_by_name_note">Un profil cu același nume devine unul singur, cu progresul și lista lui; restul se adaugă.</string>
+    <string name="join_only_server">Doar profilurile serverului</string>
+    <string name="join_only_server_note">Profilurile de pe telefon se ascund, iar istoricul lor rămâne doar aici.</string>
 </resources>

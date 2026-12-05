@@ -314,4 +314,9 @@
     <string name="catalogs_proxy_none">Fonctionne seulement après avoir enregistré un proxy ci-dessus.</string>
     <string name="lsd">Trouver des pairs sur le réseau local</string>
     <string name="lsd_note">Découverte locale (LSD) : si un autre appareil de la maison a le même film, les morceaux viennent de lui. Noctura écoute seulement et ne s’annonce pas ; via un proxy, elle reste désactivée.</string>
+    <string name="join_title">Si le serveur a déjà des profils</string>
+    <string name="join_by_name">Fusionner par nom</string>
+    <string name="join_by_name_note">Un profil du même nom n’en fait plus qu’un, avec sa progression et sa liste ; les autres sont ajoutés.</string>
+    <string name="join_only_server">Seulement les profils du serveur</string>
+    <string name="join_only_server_note">Les profils de ce téléphone sont masqués et leur historique reste ici seulement.</string>
 </resources>

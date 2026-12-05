@@ -313,4 +313,9 @@
     <string name="catalogs_proxy_none">ऊपर प्रॉक्सी सेव करने के बाद ही काम करता है।</string>
     <string name="lsd">घर के नेटवर्क में लोग खोजें</string>
     <string name="lsd_note">लोकल डिस्कवरी (LSD): अगर घर के किसी और डिवाइस पर वही फ़िल्म है, तो हिस्से वहीं से आते हैं। Noctura सिर्फ़ सुनता है, खुद की घोषणा नहीं करता; प्रॉक्सी से यह बंद रहता है।</string>
+    <string name="join_title">अगर सर्वर पर पहले से प्रोफ़ाइल हैं</string>
+    <string name="join_by_name">नाम से जोड़ें</string>
+    <string name="join_by_name_note">एक ही नाम की प्रोफ़ाइल अपनी प्रगति और सूची के साथ एक हो जाती है; बाकी जुड़ जाती हैं।</string>
+    <string name="join_only_server">सिर्फ़ सर्वर की प्रोफ़ाइल</string>
+    <string name="join_only_server_note">इस फ़ोन की प्रोफ़ाइल छिप जाती हैं और उनका इतिहास सिर्फ़ यहीं रहता है।</string>
 </resources>

@@ -33,6 +33,9 @@ pub struct Store {
     pub outbox: Vec<Item>,
     /// Profilul ales pe acest telefon; nu se sincronizează.
     pub profile: Option<String>,
+    /// La legare omul a ales „Doar profilurile serverului” (`profiles_merge.rs`).
+    #[serde(default)]
+    pub only_server: bool,
 }
 
 /// Kotlin cheamă din mai multe fire deodată; fișierul se citește și se scrie

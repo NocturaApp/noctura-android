@@ -314,4 +314,9 @@
     <string name="catalogs_proxy_none">Só funciona depois de guardares um proxy acima.</string>
     <string name="lsd">Encontrar pessoas na rede de casa</string>
     <string name="lsd_note">Descoberta local (LSD): se outro dispositivo em casa tiver o mesmo filme, as partes vêm dele. O Noctura só escuta e não se anuncia; com proxy fica desligada.</string>
+    <string name="join_title">Se o servidor já tiver perfis</string>
+    <string name="join_by_name">Juntar pelo nome</string>
+    <string name="join_by_name_note">Um perfil com o mesmo nome torna-se um só, com o progresso e a lista; os outros são adicionados.</string>
+    <string name="join_only_server">Só os perfis do servidor</string>
+    <string name="join_only_server_note">Os perfis deste telemóvel ficam ocultos e o histórico fica só aqui.</string>
 </resources>
