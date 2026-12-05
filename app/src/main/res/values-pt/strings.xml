@@ -170,4 +170,6 @@
     <string name="close">Fechar</string>
     <string name="test_versions">Receber versões de teste</string>
     <string name="test_versions_note">O Noctura atualiza para cada versão de desenvolvimento, não só para as estáveis. Chegam com mais frequência e podem ter erros.</string>
+    <string name="fill_screen">Preencher tela</string>
+    <string name="fit_screen">Ajustar à tela</string>
 </resources>

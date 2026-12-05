@@ -168,4 +168,6 @@
     <string name="close">Tutup</string>
     <string name="test_versions">Terima versi uji coba</string>
     <string name="test_versions_note">Noctura diperbarui ke setiap versi pengembangan, bukan hanya versi stabil. Versi ini lebih sering datang dan bisa berisi bug.</string>
+    <string name="fill_screen">Penuhi layar</string>
+    <string name="fit_screen">Seluruh gambar</string>
 </resources>

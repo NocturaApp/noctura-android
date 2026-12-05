@@ -169,4 +169,6 @@
     <string name="close">बंद करें</string>
     <string name="test_versions">टेस्ट संस्करण पाएं</string>
     <string name="test_versions_note">Noctura हर डेवलपमेंट संस्करण पर अपडेट होगा, सिर्फ़ स्थिर संस्करणों पर नहीं। ये ज़्यादा बार आते हैं और इनमें गड़बड़ियाँ हो सकती हैं।</string>
+    <string name="fill_screen">स्क्रीन भरें</string>
+    <string name="fit_screen">पूरी तस्वीर</string>
 </resources>

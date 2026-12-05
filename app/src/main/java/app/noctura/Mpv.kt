@@ -25,6 +25,9 @@ class Mpv(context: Context) : MPVLib.EventObserver {
     var ended by mutableStateOf(false)
     // Adevărat după ce mpv a deschis fișierul; abia atunci primește subtitrări.
     var loaded by mutableStateOf(false)
+    // Pe tot ecranul (marginile tăiate) sau întreg, cu benzi negre; vezi PlayerFit.
+    var filled by mutableStateOf(false)
+        private set
 
     init {
         MPVLib.create(context)
@@ -71,6 +74,12 @@ class Mpv(context: Context) : MPVLib.EventObserver {
     fun pause() = MPVLib.setPropertyBoolean("pause", true)
     fun seekBy(seconds: Int) = MPVLib.command(arrayOf("seek", seconds.toString(), "relative"))
     fun seekTo(seconds: Double) = MPVLib.command(arrayOf("seek", seconds.toString(), "absolute"))
+
+    /// `panscan` 1 mărește filmul până umple ecranul; 0 îl arată întreg.
+    fun fill(on: Boolean) {
+        filled = on
+        MPVLib.setPropertyDouble("panscan", if (on) 1.0 else 0.0)
+    }
 
     fun destroy() {
         MPVLib.removeObserver(this)

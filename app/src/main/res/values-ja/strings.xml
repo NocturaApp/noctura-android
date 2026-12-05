@@ -168,4 +168,6 @@
     <string name="close">閉じる</string>
     <string name="test_versions">テスト版を受け取る</string>
     <string name="test_versions_note">Noctura は安定版だけでなく、すべての開発版に更新されます。更新の頻度が高く、不具合があることもあります。</string>
+    <string name="fill_screen">画面いっぱい</string>
+    <string name="fit_screen">全体を表示</string>
 </resources>

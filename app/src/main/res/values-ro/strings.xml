@@ -170,4 +170,6 @@
     <string name="close">Închide</string>
     <string name="test_versions">Primește versiunile de test</string>
     <string name="test_versions_note">Noctura se actualizează la fiecare versiune de dezvoltare, nu doar la cele stabile. Vin mai des și pot avea greșeli.</string>
+    <string name="fill_screen">Pe tot ecranul</string>
+    <string name="fit_screen">Tot filmul</string>
 </resources>

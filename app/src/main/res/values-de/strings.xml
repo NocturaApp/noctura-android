@@ -169,4 +169,6 @@
     <string name="close">Schließen</string>
     <string name="test_versions">Testversionen erhalten</string>
     <string name="test_versions_note">Noctura aktualisiert sich auf jede Entwicklungsversion, nicht nur auf stabile. Sie kommen öfter und können Fehler haben.</string>
+    <string name="fill_screen">Bildschirm füllen</string>
+    <string name="fit_screen">Ganzes Bild</string>
 </resources>

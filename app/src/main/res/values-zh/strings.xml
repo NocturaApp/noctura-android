@@ -168,4 +168,6 @@
     <string name="close">关闭</string>
     <string name="test_versions">接收测试版本</string>
     <string name="test_versions_note">Noctura 会更新到每个开发版本，而不只是稳定版本。测试版本更新更频繁，可能有错误。</string>
+    <string name="fill_screen">填满屏幕</string>
+    <string name="fit_screen">完整画面</string>
 </resources>

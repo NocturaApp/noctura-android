@@ -21,6 +21,7 @@ class PlayerActivity : ComponentActivity() {
         Texts.context = applicationContext
         fullScreen()
         mpv = Mpv(this)
+        mpv.fill(savedFill(this))
         val request = intent.playRequest()
         setContent {
             NocturaTheme {

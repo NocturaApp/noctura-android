@@ -173,4 +173,6 @@
     <string name="close">إغلاق</string>
     <string name="test_versions">الحصول على النسخ التجريبية</string>
     <string name="test_versions_note">يتحدّث Noctura إلى كل نسخة تطوير، وليس إلى النسخ المستقرة فقط. تصل أكثر تكرارًا وقد تحتوي على أخطاء.</string>
+    <string name="fill_screen">ملء الشاشة</string>
+    <string name="fit_screen">الصورة كاملة</string>
 </resources>

@@ -170,4 +170,6 @@
     <string name="close">Cerrar</string>
     <string name="test_versions">Recibir versiones de prueba</string>
     <string name="test_versions_note">Noctura se actualiza a cada versión de desarrollo, no solo a las estables. Llegan más a menudo y pueden tener errores.</string>
+    <string name="fill_screen">Llenar pantalla</string>
+    <string name="fit_screen">Ajustar a pantalla</string>
 </resources>

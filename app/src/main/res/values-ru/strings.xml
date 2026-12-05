@@ -171,4 +171,6 @@
     <string name="close">Закрыть</string>
     <string name="test_versions">Получать тестовые версии</string>
     <string name="test_versions_note">Noctura будет обновляться до каждой версии разработки, а не только до стабильных. Они выходят чаще и могут содержать ошибки.</string>
+    <string name="fill_screen">Заполнить экран</string>
+    <string name="fit_screen">Весь кадр</string>
 </resources>
