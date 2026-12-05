@@ -14,6 +14,8 @@ Stremio add-ons, your Noctura Server profiles and the same look as the desktop a
   <img src="docs/screenshots/tracks.jpg" width="410" alt="Audio and subtitles, with OpenSubtitles built in">
 </p>
 
+- A short setup on first launch: language, how you hide your IP address, add-ons,
+  films you like, profiles and quality
 - Home, Movies and Series from your add-ons, search, My list and Continue watching
 - Plays while it downloads; pick another source or let the fastest one win
 - Subtitles in your language from OpenSubtitles, sound tracks, next episode

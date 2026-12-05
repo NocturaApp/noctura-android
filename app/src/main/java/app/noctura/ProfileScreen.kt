@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -34,7 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 @Composable
-fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit) {
+fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit, onSetup: () -> Unit) {
     val scope = rememberCoroutineScope()
     var adding by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding()) {
@@ -47,6 +48,7 @@ fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit) {
                 LinkRow(painterResource(R.drawable.ic_history), stringResource(R.string.watch_history)) { onPage(Page.History) }
                 LinkRow(rememberVectorPainter(Icons.AutoMirrored.Filled.List), stringResource(R.string.my_list)) { onPage(Page.MyList) }
                 LinkRow(rememberVectorPainter(Icons.Outlined.Settings), stringResource(R.string.settings)) { onPage(Page.Settings) }
+                LinkRow(rememberVectorPainter(Icons.Outlined.Refresh), stringResource(R.string.setup_redo), onSetup)
             }
         }
         item {

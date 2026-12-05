@@ -20,6 +20,8 @@ object Noctura {
     val TextOnArt = Color(0xFFE2E7F2)
     // Accentul coral: logo, progres, butonul principal.
     val Accent = Color(0xFFFF7A59)
+    // Galbenul de avertizare, de pildă pentru „adresa IP e la vedere”.
+    val Warn = Color(0xFFF5C46B)
 }
 
 @Composable

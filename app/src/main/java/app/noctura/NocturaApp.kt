@@ -1,6 +1,7 @@
-// Scheletul aplicației: întâi „Cine se uită?”, apoi filele de jos (Acasă,
-// Căutare, Profil). Peste ele se deschid paginile (Filme și Seriale de pe Acasă;
-// Istoric, Lista mea și Setări din Profil) și paginile titlurilor, una peste
+// Scheletul aplicației: întâi „Cine se uită?”, la prima pornire configurarea
+// (Setup.kt), apoi filele de jos (Acasă, Căutare, Profil). Peste ele se deschid
+// paginile (Filme și Seriale de pe Acasă; Istoric, Lista mea și Setări din
+// Profil) și paginile titlurilor, una peste
 // alta: „Înapoi” de pe un titlu asemănător duce la titlul de dinainte. Filele
 // rămân dedesubt, ca la întoarcere rândurile și locul din listă să fie cum le-a
 // lăsat omul.
@@ -51,6 +52,8 @@ fun NocturaApp() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val restore = kept
+    // Configurarea apare o dată, după alegerea profilului, și din nou din fila Profil.
+    var setup by rememberSaveable { mutableStateOf(!setupDone(context)) }
     LaunchedEffect(Unit) { startProfiles(who, restore) }
     // O versiune nouă se anunță o dată, la pornire; apoi stă în Setări.
     LaunchedEffect(Unit) {
@@ -68,6 +71,10 @@ fun NocturaApp() {
         else WhoScreen(profiles, onChosen = { scope.launch { pick(who, it) } }, onAdd = { scope.launch { addNewProfile(who, it) } })
         return
     }
+    if (setup) {
+        SetupScreen(settings, who, server, onDone = { setup = false; tab = Tab.Home; home.refresh() })
+        return
+    }
 
     Box(Modifier.fillMaxSize()) {
         Scaffold(containerColor = Noctura.Bg, bottomBar = { BottomBar(tab, who.current, onPick = { picked -> pickTab(picked, tab, home, scope); tab = picked }) }) { bars ->
@@ -75,7 +82,7 @@ fun NocturaApp() {
                 when (tab) {
                     Tab.Home -> HomeScreen(home, who.current, myList, onOpen = open, onProfile = { tab = Tab.Profile }, onPage = { page = it })
                     Tab.Search -> SearchScreen(search, onOpen = open)
-                    Tab.Profile -> ProfileScreen(who, server, onPage = { page = it })
+                    Tab.Profile -> ProfileScreen(who, server, onPage = { page = it }, onSetup = { setup = true })
                 }
             }
         }

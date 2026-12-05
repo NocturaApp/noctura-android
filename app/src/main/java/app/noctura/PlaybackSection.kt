@@ -24,7 +24,7 @@ import uniffi.noctura_mobile.Prefs
 private val QUALITIES = listOf(0u, 2160u, 1080u, 720u)
 
 /// Limbile aplicației, ca subtitrarea să poată porni în oricare dintre ele.
-private val LANGUAGES = listOf("ro", "en", "es", "fr", "de", "pt", "ru", "zh", "ja", "hi", "bn", "ar", "ur", "id")
+val APP_LANGUAGES = listOf("ro", "en", "es", "fr", "de", "pt", "ru", "zh", "ja", "hi", "bn", "ar", "ur", "id")
 
 @Composable
 fun PlaybackSection(prefs: Prefs, onChange: (Prefs) -> Unit) {
@@ -35,7 +35,7 @@ fun PlaybackSection(prefs: Prefs, onChange: (Prefs) -> Unit) {
     }
     SectionCard(stringResource(R.string.subtitles)) {
         Label(stringResource(R.string.sub_language))
-        Chips(listOf("") + LANGUAGES, { if (it.isEmpty()) text(R.string.subs_off) else languageName(it) }, prefs.subLang) { onChange(prefs.copy(subLang = it)) }
+        Chips(listOf("") + APP_LANGUAGES, { if (it.isEmpty()) text(R.string.subs_off) else languageName(it) }, prefs.subLang) { onChange(prefs.copy(subLang = it)) }
         Label(stringResource(R.string.size))
         val sizes = listOf(text(R.string.small), text(R.string.normal), text(R.string.large))
         Chips(listOf(0u, 1u, 2u), { sizes[it.toInt()] }, prefs.subSize) { onChange(prefs.copy(subSize = it)) }
