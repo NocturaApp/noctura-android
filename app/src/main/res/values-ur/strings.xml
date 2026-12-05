@@ -147,4 +147,15 @@
         <item quantity="one">%d سیزن</item>
         <item quantity="other">%d سیزن</item>
     </plurals>
+    <string name="proxy_title">ٹورنٹ کے لیے SOCKS5 پراکسی</string>
+    <string name="proxy_hint">socks5://name:password@host:1080</string>
+    <string name="proxy_note">تب ٹورنٹ صرف پراکسی سے جاتے ہیں، VPN ایپ کے بغیر؛ کیٹلاگ اور تصویریں سیدھی لوڈ ہوتی ہیں۔ PIA کے لیے: socks5://name:password@proxy-nl.privateinternetaccess.com:1080، PIA کنٹرول پینل کے SOCKS نام اور پاس ورڈ کے ساتھ (اکاؤنٹ کا لاگ اِن نہیں)۔ UDP ٹریکر پھر بھی آپ کا اصل پتہ دیکھ سکتے ہیں۔ پراکسی کے بغیر چلانے کے لیے خالی چھوڑ دیں۔</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="proxy_ok">پراکسی جواب دے رہی ہے۔ ٹورنٹ اسی سے جاتے ہیں۔</string>
+    <string name="proxy_bad">اسے socks5://name:password@host:1080 کی طرح لکھیں۔ محفوظ نہیں ہوا۔</string>
+    <string name="proxy_off">کوئی پراکسی نہیں: ٹورنٹ سیدھے جاتے ہیں۔</string>
+    <string name="proxy_silent">محفوظ ہو گیا، لیکن پراکسی جواب نہیں دے رہی۔ جواب ملنے تک فلمیں شروع نہیں ہوں گی۔</string>
+    <string name="proxy_down">ترتیبات کی SOCKS5 پراکسی جواب نہیں دے رہی، اس لیے فلم شروع نہیں ہوئی۔</string>
+    <string name="proxy_down_title">پراکسی جواب نہیں دے رہی</string>
+    <string name="proxy_down_text">ٹورنٹ صرف ترتیبات ← رازداری کی SOCKS5 پراکسی سے جاتے ہیں، اور وہ ابھی جواب نہیں دے رہی۔ آپ کا اصل پتہ چھپا رہے، اس لیے Noctura نے فلم شروع نہیں کی۔ اپنا انٹرنیٹ اور پراکسی کا نام اور پاس ورڈ چیک کریں، یا ترتیبات میں پراکسی ہٹا دیں۔</string>
 </resources>

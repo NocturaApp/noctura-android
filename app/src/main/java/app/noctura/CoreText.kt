@@ -20,6 +20,7 @@ fun coreText(code: String): String {
         "no_space" -> R.string.no_space
         "nothing_started" -> R.string.nothing_started
         "start_stopped" -> R.string.start_stopped
+        "proxy_down" -> R.string.proxy_down
         // Legarea și sincronizarea cu Noctura Server.
         "server_unreachable" -> R.string.server_unreachable
         "bad_code" -> R.string.bad_code

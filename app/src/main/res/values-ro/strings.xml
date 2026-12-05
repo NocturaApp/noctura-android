@@ -148,4 +148,15 @@
         <item quantity="few">%d sezoane</item>
         <item quantity="other">%d de sezoane</item>
     </plurals>
+    <string name="proxy_title">Proxy SOCKS5 pentru torente</string>
+    <string name="proxy_hint">socks5://nume:parolă@gazdă:1080</string>
+    <string name="proxy_note">Torentele trec atunci doar prin proxy, fără aplicație de VPN; catalogul și imaginile se încarcă direct. Pentru PIA: socks5://nume:parolă@proxy-nl.privateinternetaccess.com:1080, cu numele și parola SOCKS din panoul PIA (nu cele cu care intri în cont). Trackerele UDP pot vedea totuși adresa ta reală. Lasă gol ca să mergi fără proxy.</string>
+    <string name="save">Salvează</string>
+    <string name="proxy_ok">Proxy-ul răspunde. Torentele trec prin el.</string>
+    <string name="proxy_bad">Scrie-l ca socks5://nume:parolă@gazdă:1080. Nu l-am salvat.</string>
+    <string name="proxy_off">Fără proxy: torentele pleacă direct.</string>
+    <string name="proxy_silent">Salvat, dar proxy-ul nu răspunde. Filmele nu pornesc până nu răspunde.</string>
+    <string name="proxy_down">Proxy-ul SOCKS5 din Setări nu răspunde, deci filmul n-a pornit.</string>
+    <string name="proxy_down_title">Proxy-ul nu răspunde</string>
+    <string name="proxy_down_text">Torentele trec doar prin proxy-ul SOCKS5 din Setări → Confidențialitate, iar el nu răspunde acum. Noctura n-a pornit filmul, ca adresa ta reală să rămână ascunsă. Verifică internetul, numele și parola proxy-ului sau scoate proxy-ul din Setări.</string>
 </resources>

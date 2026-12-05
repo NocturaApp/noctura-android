@@ -2106,6 +2106,7 @@ dependencies = [
  "serde_json",
  "tokio",
  "uniffi",
+ "url",
 ]
 
 [[package]]

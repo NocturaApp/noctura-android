@@ -148,4 +148,15 @@
         <item quantity="many">%d temporadas</item>
         <item quantity="other">%d temporadas</item>
     </plurals>
+    <string name="proxy_title">Proxy SOCKS5 para torrents</string>
+    <string name="proxy_hint">socks5://nombre:contraseña@host:1080</string>
+    <string name="proxy_note">Así los torrents van solo por el proxy, sin app de VPN; el catálogo y las imágenes cargan directamente. Para PIA: socks5://nombre:contraseña@proxy-nl.privateinternetaccess.com:1080, con el nombre y la contraseña SOCKS del panel de PIA (no los de tu cuenta). Los trackers UDP aún pueden ver tu dirección real. Déjalo vacío para ir sin proxy.</string>
+    <string name="save">Guardar</string>
+    <string name="proxy_ok">El proxy responde. Los torrents pasan por él.</string>
+    <string name="proxy_bad">Escríbelo como socks5://nombre:contraseña@host:1080. No se guardó.</string>
+    <string name="proxy_off">Sin proxy: los torrents van directos.</string>
+    <string name="proxy_silent">Guardado, pero el proxy no responde. Las películas no empezarán hasta que responda.</string>
+    <string name="proxy_down">El proxy SOCKS5 de Configuración no responde, así que la película no empezó.</string>
+    <string name="proxy_down_title">El proxy no responde</string>
+    <string name="proxy_down_text">Los torrents van solo por el proxy SOCKS5 de Configuración → Privacidad, y ahora no responde. Noctura no empezó la película para que tu dirección real siga oculta. Revisa tu internet y el nombre y la contraseña del proxy, o quita el proxy en Configuración.</string>
 </resources>

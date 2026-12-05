@@ -146,4 +146,15 @@
     <plurals name="seasons">
         <item quantity="other">%dシーズン</item>
     </plurals>
+    <string name="proxy_title">トレント用 SOCKS5 プロキシ</string>
+    <string name="proxy_hint">socks5://名前:パスワード@ホスト:1080</string>
+    <string name="proxy_note">トレントはプロキシだけを通ります（VPN アプリは不要）。カタログと画像は直接読み込みます。PIA の場合: socks5://名前:パスワード@proxy-nl.privateinternetaccess.com:1080。名前とパスワードは PIA のコントロールパネルにある SOCKS 用のものです（アカウントのログイン情報ではありません）。UDP トラッカーには実際のアドレスが見えることがあります。プロキシを使わない場合は空欄のままにします。</string>
+    <string name="save">保存</string>
+    <string name="proxy_ok">プロキシが応答しています。トレントはプロキシを通ります。</string>
+    <string name="proxy_bad">socks5://名前:パスワード@ホスト:1080 の形で入力してください。保存していません。</string>
+    <string name="proxy_off">プロキシなし: トレントは直接接続します。</string>
+    <string name="proxy_silent">保存しましたが、プロキシが応答しません。応答するまで映画は始まりません。</string>
+    <string name="proxy_down">設定の SOCKS5 プロキシが応答しないため、映画を開始しませんでした。</string>
+    <string name="proxy_down_title">プロキシが応答しません</string>
+    <string name="proxy_down_text">トレントは 設定 → プライバシー の SOCKS5 プロキシだけを通りますが、今は応答がありません。実際のアドレスを隠したままにするため、Noctura は映画を開始しませんでした。インターネット接続とプロキシの名前・パスワードを確認するか、設定でプロキシを削除してください。</string>
 </resources>

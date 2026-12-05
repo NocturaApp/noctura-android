@@ -58,12 +58,13 @@ fun SettingsScreen(state: SettingsState, onBack: () -> Unit) {
         }
     }
     val mine = state.installed.map { it.link }.toSet()
+    val save = { changed: Prefs -> state.prefs = changed; Thread { setPrefs(changed) }.start() }
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
         item { PageBar(stringResource(R.string.settings), onBack) }
         val prefs = state.prefs
-        if (prefs != null) item { PlaybackSection(prefs) { changed -> state.prefs = changed; Thread { setPrefs(changed) }.start() } }
+        if (prefs != null) item { PlaybackSection(prefs, save) }
         item { StorageSection(state) { scope.launch { clear(state) } } }
-        item { PrivacySection(state) }
+        item { PrivacySection(state, save) }
         item { SectionTitle(stringResource(R.string.sources_addons)) }
         item { AddonLinkField(state) }
         item { SectionTitle(stringResource(R.string.installed)) }

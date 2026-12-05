@@ -146,4 +146,15 @@
     <plurals name="seasons">
         <item quantity="other">%d 季</item>
     </plurals>
+    <string name="proxy_title">种子的 SOCKS5 代理</string>
+    <string name="proxy_hint">socks5://用户名:密码@主机:1080</string>
+    <string name="proxy_note">这样种子只走代理，无需 VPN 应用；片库和图片直接加载。PIA 用户：socks5://用户名:密码@proxy-nl.privateinternetaccess.com:1080，用户名和密码是 PIA 控制面板里的 SOCKS 凭据（不是账户登录信息）。UDP tracker 仍可能看到你的真实地址。留空则不使用代理。</string>
+    <string name="save">保存</string>
+    <string name="proxy_ok">代理有响应。种子通过它传输。</string>
+    <string name="proxy_bad">请写成 socks5://用户名:密码@主机:1080。未保存。</string>
+    <string name="proxy_off">无代理：种子直接连接。</string>
+    <string name="proxy_silent">已保存，但代理没有响应。在它响应之前影片不会开始。</string>
+    <string name="proxy_down">设置中的 SOCKS5 代理没有响应，所以影片没有开始。</string>
+    <string name="proxy_down_title">代理没有响应</string>
+    <string name="proxy_down_text">种子只通过 设置 → 隐私 中的 SOCKS5 代理传输，但它现在没有响应。为了让你的真实地址保持隐藏，Noctura 没有开始播放影片。请检查网络以及代理的用户名和密码，或在设置中删除代理。</string>
 </resources>

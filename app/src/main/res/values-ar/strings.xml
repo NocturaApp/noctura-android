@@ -151,4 +151,15 @@
         <item quantity="many">%d موسمًا</item>
         <item quantity="other">%d موسم</item>
     </plurals>
+    <string name="proxy_title">وكيل SOCKS5 للتورنت</string>
+    <string name="proxy_hint">socks5://name:password@host:1080</string>
+    <string name="proxy_note">عندها يمر التورنت عبر الوكيل فقط، دون تطبيق VPN؛ ويُحمَّل الكتالوج والصور مباشرة. لـ PIA: socks5://name:password@proxy-nl.privateinternetaccess.com:1080، مع اسم المستخدم وكلمة المرور الخاصين بـ SOCKS من لوحة تحكم PIA (وليس بيانات الدخول إلى حسابك). قد تظل متتبعات UDP ترى عنوانك الحقيقي. اتركه فارغًا للعمل دون وكيل.</string>
+    <string name="save">حفظ</string>
+    <string name="proxy_ok">الوكيل يستجيب. التورنت يمر عبره.</string>
+    <string name="proxy_bad">اكتبه بالشكل socks5://name:password@host:1080. لم يُحفظ.</string>
+    <string name="proxy_off">بلا وكيل: التورنت يتصل مباشرة.</string>
+    <string name="proxy_silent">تم الحفظ، لكن الوكيل لا يستجيب. لن تبدأ الأفلام حتى يستجيب.</string>
+    <string name="proxy_down">وكيل SOCKS5 في الإعدادات لا يستجيب، لذلك لم يبدأ الفيلم.</string>
+    <string name="proxy_down_title">الوكيل لا يستجيب</string>
+    <string name="proxy_down_text">يمر التورنت فقط عبر وكيل SOCKS5 في الإعدادات ← الخصوصية، وهو لا يستجيب الآن. لم يبدأ Noctura الفيلم كي يبقى عنوانك الحقيقي مخفيًا. تحقق من الإنترنت ومن اسم المستخدم وكلمة المرور للوكيل، أو احذف الوكيل من الإعدادات.</string>
 </resources>

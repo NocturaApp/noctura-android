@@ -147,4 +147,15 @@
         <item quantity="one">%d সিজন</item>
         <item quantity="other">%d সিজন</item>
     </plurals>
+    <string name="proxy_title">টরেন্টের জন্য SOCKS5 প্রক্সি</string>
+    <string name="proxy_hint">socks5://name:password@host:1080</string>
+    <string name="proxy_note">তখন টরেন্ট শুধু প্রক্সি দিয়ে যাবে, VPN অ্যাপ ছাড়াই; ক্যাটালগ আর ছবি সরাসরি লোড হয়। PIA-র জন্য: socks5://name:password@proxy-nl.privateinternetaccess.com:1080, PIA কন্ট্রোল প্যানেলের SOCKS নাম ও পাসওয়ার্ড দিয়ে (অ্যাকাউন্টের লগইন নয়)। UDP ট্র্যাকার তবুও আপনার আসল ঠিকানা দেখতে পারে। প্রক্সি ছাড়া চালাতে খালি রাখুন।</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="proxy_ok">প্রক্সি সাড়া দিচ্ছে। টরেন্ট এর মধ্য দিয়ে যায়।</string>
+    <string name="proxy_bad">socks5://name:password@host:1080 এভাবে লিখুন। সংরক্ষণ হয়নি।</string>
+    <string name="proxy_off">প্রক্সি নেই: টরেন্ট সরাসরি যায়।</string>
+    <string name="proxy_silent">সংরক্ষিত, কিন্তু প্রক্সি সাড়া দিচ্ছে না। সাড়া না দেওয়া পর্যন্ত সিনেমা শুরু হবে না।</string>
+    <string name="proxy_down">সেটিংসের SOCKS5 প্রক্সি সাড়া দিচ্ছে না, তাই সিনেমা শুরু হয়নি।</string>
+    <string name="proxy_down_title">প্রক্সি সাড়া দিচ্ছে না</string>
+    <string name="proxy_down_text">টরেন্ট শুধু সেটিংস → গোপনীয়তা-র SOCKS5 প্রক্সি দিয়ে যায়, আর সেটি এখন সাড়া দিচ্ছে না। আপনার আসল ঠিকানা লুকানো রাখতে Noctura সিনেমা শুরু করেনি। ইন্টারনেট এবং প্রক্সির নাম ও পাসওয়ার্ড দেখুন, অথবা সেটিংসে প্রক্সি সরিয়ে দিন।</string>
 </resources>

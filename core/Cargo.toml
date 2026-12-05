@@ -28,8 +28,11 @@ serde_json = "1"
 serde = { version = "1", features = ["derive"] }
 uniffi = { version = "0.33", features = ["cli"] }
 # Aceleași opțiuni ca în noctura-addons, ca reqwest să se compileze o singură dată.
-reqwest = { version = "0.13", default-features = false, features = ["default-tls", "json"] }
-tokio = { version = "1", features = ["rt-multi-thread"] }
+reqwest = { version = "0.13", default-features = false, features = ["default-tls", "json", "socks"] }
+# `net` și `time`: verificăm că proxy-ul răspunde înainte de film.
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time"] }
+# Adresa proxy-ului, citită cum o citește și librqbit.
+url = "2"
 
 # librqbit calculează SHA-1 cu OpenSSL pe Linux și Android. Telefonul nu are
 # OpenSSL pentru aplicații, așa că îl compilăm din sursă și îl legăm în miez.

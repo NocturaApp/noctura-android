@@ -17,8 +17,9 @@ pub fn films_size() -> u64 {
 /// scoate întâi torrentele puse pe pauză, altfel ar crede că mai are bucățile.
 #[uniffi::export]
 pub fn clear_films() {
-    if let Some(engine) = crate::playback::engine_if_started() {
-        let _ = crate::net::runtime().block_on(engine.clear());
+    let cleared = crate::playback::running().as_ref().map(|running| running.engine.clear());
+    if let Some(cleared) = cleared {
+        let _ = crate::net::runtime().block_on(cleared);
         return;
     }
     let folder = crate::folders::cache().join("films");
@@ -45,14 +46,17 @@ fn size_of(path: &Path) -> u64 {
 }
 
 /// Adresa IP pe care o văd sursele și ceilalți din torrent, ca pe desktop
-/// (`ip_check.rs` acolo). `None` fără rețea.
+/// (`ip_check.rs` acolo): cu proxy, a proxy-ului. `None` fără rețea.
 #[uniffi::export]
 pub fn public_ip() -> Option<String> {
-    let ask = async { crate::net::http().get("https://api.ipify.org").send().await?.text().await };
+    let ask = async {
+        let client = crate::net::http_like_torrents()?;
+        anyhow::Ok(client.get("https://api.ipify.org").send().await?.text().await?)
+    };
     match crate::net::runtime().block_on(ask) {
         Ok(text) => Some(text.trim().to_string()),
         Err(error) => {
-            eprintln!("noctura: adresa IP n-a venit: {error}");
+            eprintln!("noctura: adresa IP n-a venit: {error:#}");
             None
         }
     }

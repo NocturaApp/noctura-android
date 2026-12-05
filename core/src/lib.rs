@@ -22,6 +22,7 @@ mod prefs;
 mod profiles;
 mod profiles_merge;
 mod progress;
+mod proxy;
 mod resume;
 mod rows;
 mod search;

@@ -1,7 +1,8 @@
 // Setări → Stocare și Confidențialitate, ca pe desktop: cât ocupă filmele
 // descărcate (și golirea lor) și adresa IP pe care o văd ceilalți din torrent.
 // Pe telefon nu există VPN în Noctura, deci nota spune ce poate face omul, iar
-// comutatorul de jos repornește întrebarea dinaintea filmului (VpnCheck.kt).
+// comutatorul repornește întrebarea dinaintea filmului (VpnCheck.kt). Dedesubt,
+// proxy-ul SOCKS5 prin care pot trece torentele (ProxyField.kt).
 package app.noctura
 
 import android.text.format.Formatter
@@ -22,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import uniffi.noctura_mobile.Prefs
 
 @Composable
 fun StorageSection(state: SettingsState, onClear: () -> Unit) {
@@ -35,7 +37,7 @@ fun StorageSection(state: SettingsState, onClear: () -> Unit) {
 }
 
 @Composable
-fun PrivacySection(state: SettingsState) {
+fun PrivacySection(state: SettingsState, onSave: (Prefs) -> Unit) {
     SectionCard(stringResource(R.string.privacy)) {
         val ip = state.ip
         val line = when {
@@ -46,6 +48,7 @@ fun PrivacySection(state: SettingsState) {
         Text(line, color = Noctura.Text)
         SettingsNoteText(stringResource(R.string.ip_note))
         AskWithoutVpn()
+        state.prefs?.let { ProxyField(state, it, onSave) }
     }
 }
 

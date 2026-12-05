@@ -2,10 +2,11 @@
 //! serverul lui HTTP local, din care libmpv citește filmul în timp ce vine.
 //! Ca pe desktop, primele surse fac o cursă scurtă și câștigă cea care aduce
 //! prima începutul filmului, ca „Redă” să nu rămână agățat de un torrent mort.
+//! Cu proxy în Setări, motorul pleacă prin el (vezi `proxy.rs`).
 
-use std::sync::OnceLock;
+use std::sync::{Mutex, MutexGuard};
 
-use noctura_torrent::{Engine, Network, NoSpace, Pick};
+use noctura_torrent::{Engine, Network, NoSpace, Pick, Route};
 
 use crate::net::runtime;
 use crate::sources::Source;
@@ -13,7 +14,13 @@ use crate::sources::Source;
 /// Câte surse intră în cursă; mai multe ar împărți banda telefonului degeaba.
 const RACERS: usize = 3;
 
-static ENGINE: OnceLock<Engine> = OnceLock::new();
+static ENGINE: Mutex<Option<Running>> = Mutex::new(None);
+
+/// Motorul pornit și drumul lui: alt proxy în Setări cere alt motor.
+pub struct Running {
+    pub route: Route,
+    pub engine: Engine,
+}
 
 /// Ce primește playerul: adresa filmului sau codul mesajului pentru om, pe
 /// care Kotlin îl traduce în limba telefonului (`CoreText.kt`).
@@ -34,14 +41,27 @@ pub fn start_playing(sources: Vec<Source>, season: Option<u32>, episode: Option<
     if !first.torrent {
         return Started { url: Some(first.link.clone()), info_hash: None, file_index: 0, error: None };
     }
-    let Some(engine) = engine() else {
-        return failed("engine_failed");
-    };
+    // Printr-un proxy căzut torrentul n-ar pleca deloc; omul află de ce.
+    let network = crate::proxy::network();
+    if let Route::Socks5(url) = &network.route {
+        if !crate::proxy::proxy_answers(url.clone()) {
+            return failed("proxy_down");
+        }
+    }
     let mut racers = Vec::new();
     for source in sources.iter().filter(|source| source.torrent).take(RACERS) {
         racers.push((source.link.clone(), pick(source, season, episode)));
     }
-    match runtime().block_on(engine.race(racers)) {
+    // Lacătul ține doar cât pornește cursa, ca cifrele din player să nu aștepte după ea.
+    let race = {
+        let mut running = running();
+        make_ready(&mut running, &network);
+        match running.as_ref() {
+            Some(running) => running.engine.race(racers),
+            None => return failed("engine_failed"),
+        }
+    };
+    match runtime().block_on(race) {
         Ok(Ok(won)) => Started {
             url: Some(won.opened.url),
             info_hash: Some(won.opened.info_hash),
@@ -59,15 +79,16 @@ pub fn start_playing(sources: Vec<Source>, season: Option<u32>, episode: Option<
     }
 }
 
-pub fn engine_if_started() -> Option<&'static Engine> {
-    ENGINE.get()
+/// Motorul, dacă a pornit; `None` înăuntru până la primul film.
+pub fn running() -> MutexGuard<'static, Option<Running>> {
+    ENGINE.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
 /// La ieșirea din player: torrentul trece pe pauză, cu ce s-a descărcat păstrat.
 #[uniffi::export]
 pub fn stop_playing(info_hash: String) {
-    if let Some(engine) = ENGINE.get() {
-        engine.release(&info_hash);
+    if let Some(running) = running().as_ref() {
+        running.engine.release(&info_hash);
     }
 }
 
@@ -81,18 +102,21 @@ fn pick(source: &Source, season: Option<u32>, episode: Option<u32>) -> Pick {
     }
 }
 
-/// Pornit abia la primul film, ca aplicația să nu deschidă conexiuni degeaba.
-fn engine() -> Option<&'static Engine> {
-    if ENGINE.get().is_none() {
-        let folder = crate::folders::cache().join("films");
-        match Engine::start(folder, &Network::direct()) {
-            Ok(engine) => {
-                let _ = ENGINE.set(engine);
-            }
-            Err(error) => eprintln!("noctura: motorul n-a pornit: {error:#}"),
+/// Pornit abia la primul film, ca aplicația să nu deschidă conexiuni degeaba, și
+/// din nou când drumul din Setări s-a schimbat, ca torentele să nu plece pe cel vechi.
+fn make_ready(running: &mut Option<Running>, network: &Network) {
+    if let Some(old) = running.take() {
+        if old.route == network.route {
+            *running = Some(old);
+            return;
         }
+        old.engine.stop();
     }
-    ENGINE.get()
+    let folder = crate::folders::cache().join("films");
+    match Engine::start(folder, network) {
+        Ok(engine) => *running = Some(Running { route: network.route.clone(), engine }),
+        Err(error) => eprintln!("noctura: motorul n-a pornit: {error:#}"),
+    }
 }
 
 fn failed(message: &str) -> Started {

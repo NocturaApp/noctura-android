@@ -1,7 +1,7 @@
 //! Cifrele de pe ecranul de pornire și din player: câți peers dau filmul, cât
 //! de repede vine și cât s-a descărcat, ca omul să vadă că se întâmplă ceva.
 
-use crate::playback::engine_if_started;
+use crate::playback::running;
 
 #[derive(uniffi::Record)]
 pub struct Progress {
@@ -13,6 +13,7 @@ pub struct Progress {
 
 #[uniffi::export]
 pub fn playing_stats(info_hash: String, file_index: u32) -> Option<Progress> {
-    let stats = engine_if_started()?.stats(&info_hash, file_index as usize)?;
+    let running = running();
+    let stats = running.as_ref()?.engine.stats(&info_hash, file_index as usize)?;
     Some(Progress { peers: stats.peers, mib_per_s: stats.download_mib, done: stats.done })
 }

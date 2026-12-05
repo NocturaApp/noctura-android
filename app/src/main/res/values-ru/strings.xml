@@ -149,4 +149,15 @@
         <item quantity="many">%d сезонов</item>
         <item quantity="other">%d сезона</item>
     </plurals>
+    <string name="proxy_title">SOCKS5-прокси для торрентов</string>
+    <string name="proxy_hint">socks5://имя:пароль@хост:1080</string>
+    <string name="proxy_note">Тогда торренты идут только через прокси, без VPN-приложения; каталог и картинки загружаются напрямую. Для PIA: socks5://имя:пароль@proxy-nl.privateinternetaccess.com:1080, с именем и паролем SOCKS из панели управления PIA (не теми, что от аккаунта). UDP-трекеры всё равно могут видеть ваш настоящий адрес. Оставьте пустым, чтобы обойтись без прокси.</string>
+    <string name="save">Сохранить</string>
+    <string name="proxy_ok">Прокси отвечает. Торренты идут через него.</string>
+    <string name="proxy_bad">Напишите в виде socks5://имя:пароль@хост:1080. Не сохранено.</string>
+    <string name="proxy_off">Без прокси: торренты идут напрямую.</string>
+    <string name="proxy_silent">Сохранено, но прокси не отвечает. Фильмы не запустятся, пока он не ответит.</string>
+    <string name="proxy_down">SOCKS5-прокси из настроек не отвечает, поэтому фильм не запущен.</string>
+    <string name="proxy_down_title">Прокси не отвечает</string>
+    <string name="proxy_down_text">Торренты идут только через SOCKS5-прокси из Настройки → Конфиденциальность, а он сейчас не отвечает. Noctura не стала запускать фильм, чтобы ваш настоящий адрес остался скрытым. Проверьте интернет, имя и пароль прокси или уберите прокси в настройках.</string>
 </resources>

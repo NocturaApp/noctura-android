@@ -2,13 +2,18 @@
 // PlayerFilm). „Altă sursă” și „Episodul următor” pornesc alt film în același
 // ecran: mpv e unul singur pe toată aplicația, deci nu putem deschide încă un
 // player peste acesta. Suprafața rămâne aceeași de la un film la altul.
-// Fără VPN, înainte de primul film apare întâi avertismentul (VpnWarning).
+// Înainte de primul film trece întâi de PlayGate: avertismentul fără VPN
+// (VpnWarning) sau, cu proxy care nu răspunde, ProxyDown.
 package app.noctura
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -42,19 +47,23 @@ fun PlayerScreen(first: PlayRequest, mpv: Mpv, onExit: () -> Unit) {
         mpv.stop()
         request = next
     }
-    // Fără VPN întrebăm o dată, la deschidere; altă sursă sau episodul următor nu mai întreabă.
+    // Verificăm o dată, la deschidere; altă sursă sau episodul următor nu mai întreabă
+    // (miezul refuză oricum să pornească printr-un proxy căzut).
     val context = LocalContext.current
-    var cleared by remember { mutableStateOf(vpnOn(context) || !askWithoutVpn(context)) }
+    var gate by remember { mutableStateOf(Gate.Checking) }
+    var tries by remember { mutableIntStateOf(0) }
+    LaunchedEffect(tries) { gate = firstGate(context) }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         MpvSurface(mpv, Modifier.fillMaxSize())
-        if (cleared) {
-            key(request) { PlayerFilm(request, mpv, onExit, switch) }
-        } else {
-            VpnWarning(
-                onPlay = { cleared = true },
-                onNever = { setAskWithoutVpn(context, false); cleared = true },
+        when (gate) {
+            Gate.Checking -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Noctura.Accent)
+            Gate.Play -> key(request) { PlayerFilm(request, mpv, onExit, switch) }
+            Gate.NoVpn -> VpnWarning(
+                onPlay = { gate = Gate.Play },
+                onNever = { setAskWithoutVpn(context, false); gate = Gate.Play },
                 onBack = onExit,
             )
+            Gate.ProxyDown -> ProxyDown(onRetry = { gate = Gate.Checking; tries++ }, onBack = onExit)
         }
     }
 }

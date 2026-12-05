@@ -20,6 +20,8 @@ fun NocturaField(
     modifier: Modifier = Modifier,
     keyboard: KeyboardOptions = KeyboardOptions.Default,
     trailing: @Composable () -> Unit = {},
+    // Într-o casetă de Setări, care are deja fundalul `Surface`, câmpul ia `Bg`.
+    container: Color = Noctura.Surface,
 ) {
     TextField(
         value = value,
@@ -30,8 +32,8 @@ fun NocturaField(
         keyboardOptions = keyboard,
         shape = RoundedCornerShape(8.dp),
         colors = TextFieldDefaults.colors(
-            focusedContainerColor = Noctura.Surface,
-            unfocusedContainerColor = Noctura.Surface,
+            focusedContainerColor = container,
+            unfocusedContainerColor = container,
             focusedTextColor = Noctura.Text,
             unfocusedTextColor = Noctura.Text,
             cursorColor = Noctura.Accent,

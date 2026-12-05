@@ -146,4 +146,15 @@
     <plurals name="seasons">
         <item quantity="other">%d musim</item>
     </plurals>
+    <string name="proxy_title">Proxy SOCKS5 untuk torrent</string>
+    <string name="proxy_hint">socks5://nama:sandi@host:1080</string>
+    <string name="proxy_note">Torrent lalu hanya lewat proxy, tanpa aplikasi VPN; katalog dan gambar dimuat langsung. Untuk PIA: socks5://nama:sandi@proxy-nl.privateinternetaccess.com:1080, dengan nama dan sandi SOCKS dari panel kontrol PIA (bukan login akun Anda). Tracker UDP tetap bisa melihat alamat asli Anda. Biarkan kosong untuk tanpa proxy.</string>
+    <string name="save">Simpan</string>
+    <string name="proxy_ok">Proxy menjawab. Torrent lewat proxy ini.</string>
+    <string name="proxy_bad">Tulis seperti socks5://nama:sandi@host:1080. Tidak disimpan.</string>
+    <string name="proxy_off">Tanpa proxy: torrent langsung.</string>
+    <string name="proxy_silent">Disimpan, tapi proxy tidak menjawab. Film tidak akan mulai sampai proxy menjawab.</string>
+    <string name="proxy_down">Proxy SOCKS5 dari Pengaturan tidak menjawab, jadi film tidak dimulai.</string>
+    <string name="proxy_down_title">Proxy tidak menjawab</string>
+    <string name="proxy_down_text">Torrent hanya lewat proxy SOCKS5 dari Pengaturan → Privasi, dan saat ini proxy tidak menjawab. Noctura tidak memulai film agar alamat asli Anda tetap tersembunyi. Periksa internet serta nama dan sandi proxy, atau hapus proxy di Pengaturan.</string>
 </resources>

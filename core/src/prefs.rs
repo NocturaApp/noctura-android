@@ -1,6 +1,6 @@
 //! Alegerile din Setări care țin de telefon, nu de profil: calitatea căutată de
-//! „Redă” și cum arată subtitrările. Stau în `prefs.json` în folderul aplicației,
-//! ca restul datelor din miez.
+//! „Redă”, cum arată subtitrările și proxy-ul torentelor. Stau în `prefs.json`
+//! în folderul aplicației, ca restul datelor din miez.
 
 use std::fs;
 use std::path::PathBuf;
@@ -18,11 +18,13 @@ pub struct Prefs {
     pub sub_size: u32,
     /// Bandă închisă sub text, ca pe Netflix, în loc de contur.
     pub sub_box: bool,
+    /// Proxy-ul SOCKS5 al torentelor (`socks5://nume:parolă@gazdă:port`); gol = direct.
+    pub proxy: String,
 }
 
 impl Default for Prefs {
     fn default() -> Prefs {
-        Prefs { quality: 0, sub_lang: String::new(), sub_size: 1, sub_box: false }
+        Prefs { quality: 0, sub_lang: String::new(), sub_size: 1, sub_box: false, proxy: String::new() }
     }
 }
 

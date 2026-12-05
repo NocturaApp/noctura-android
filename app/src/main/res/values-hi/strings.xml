@@ -147,4 +147,15 @@
         <item quantity="one">%d सीज़न</item>
         <item quantity="other">%d सीज़न</item>
     </plurals>
+    <string name="proxy_title">टॉरेंट के लिए SOCKS5 प्रॉक्सी</string>
+    <string name="proxy_hint">socks5://name:password@host:1080</string>
+    <string name="proxy_note">तब टॉरेंट सिर्फ़ प्रॉक्सी से जाते हैं, बिना VPN ऐप के; कैटलॉग और तस्वीरें सीधे लोड होती हैं। PIA के लिए: socks5://name:password@proxy-nl.privateinternetaccess.com:1080, PIA कंट्रोल पैनल के SOCKS नाम और पासवर्ड के साथ (खाते का लॉगिन नहीं)। UDP ट्रैकर फिर भी आपका असली पता देख सकते हैं। बिना प्रॉक्सी के लिए खाली छोड़ दें।</string>
+    <string name="save">सहेजें</string>
+    <string name="proxy_ok">प्रॉक्सी जवाब दे रहा है। टॉरेंट इसी से जाते हैं।</string>
+    <string name="proxy_bad">इसे socks5://name:password@host:1080 की तरह लिखें। सहेजा नहीं गया।</string>
+    <string name="proxy_off">कोई प्रॉक्सी नहीं: टॉरेंट सीधे जाते हैं।</string>
+    <string name="proxy_silent">सहेजा गया, लेकिन प्रॉक्सी जवाब नहीं दे रहा। जवाब मिलने तक फ़िल्में शुरू नहीं होंगी।</string>
+    <string name="proxy_down">सेटिंग्स का SOCKS5 प्रॉक्सी जवाब नहीं दे रहा, इसलिए फ़िल्म शुरू नहीं हुई।</string>
+    <string name="proxy_down_title">प्रॉक्सी जवाब नहीं दे रहा</string>
+    <string name="proxy_down_text">टॉरेंट सिर्फ़ सेटिंग्स → गोपनीयता के SOCKS5 प्रॉक्सी से जाते हैं, और वह अभी जवाब नहीं दे रहा। आपका असली पता छिपा रहे, इसलिए Noctura ने फ़िल्म शुरू नहीं की। अपना इंटरनेट और प्रॉक्सी का नाम व पासवर्ड जाँचें, या सेटिंग्स में प्रॉक्सी हटा दें।</string>
 </resources>
