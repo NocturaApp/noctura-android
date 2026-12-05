@@ -7,8 +7,10 @@ package app.noctura
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -41,7 +43,7 @@ fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit, onSetup
     val editor = remember { ProfileEditor() }
     // Copiii nu fac profiluri, nu refac configurarea și nu leagă serverul, ca pe desktop.
     val kids = who.current?.kids == true
-    LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding()) {
+    LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding(), contentPadding = PaddingValues(bottom = 16.dp)) {
         who.current?.let { current ->
             item { Me(current, onPicture = { scope.launch { changePicture(who, current, it) } }, onSwitch = { who.current = null }) }
         }
@@ -56,7 +58,9 @@ fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit, onSetup
         }
         if (!kids) item {
             SectionCard(stringResource(R.string.profiles)) {
-                LazyRow {
+                // Plăcile au 10dp de jur împrejur pentru atingere; trase la stânga
+                // cu atât, avatarul stă pe aceeași linie cu titlul secțiunii.
+                LazyRow(Modifier.offset(x = (-10).dp)) {
                     // Alt profil se alege cu „Schimbă profilul”; aici doar se schimbă.
                     items(who.profiles ?: emptyList()) { profile -> ProfileTile(profile, size = 60.dp) { editor.edit(profile) } }
                     item { AddTile(60.dp) { editor.new(who) } }

@@ -40,6 +40,7 @@ fun SourceSheet(request: PlayRequest, stalled: Boolean, onDismiss: () -> Unit, o
     var shown by remember { mutableStateOf(0u) }
     LaunchedEffect(request.id) { sources = withContext(Dispatchers.IO) { findSources(request.kind, request.id) } }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Noctura.Surface) {
+        HideSheetStatusBar()
         Text(stringResource(R.string.other_source), color = Noctura.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 16.dp, bottom = 8.dp))
         // Ca pe desktop (player_sources_menu.rs): omul află de ce ar schimba sursa.
         if (stalled) Text(stringResource(R.string.source_stalled), color = Noctura.Warn, fontSize = 14.sp, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))

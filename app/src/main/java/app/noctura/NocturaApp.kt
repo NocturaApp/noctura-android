@@ -110,6 +110,8 @@ fun NocturaApp() {
         }
         wholeRow?.let { RowScreen(it, onBack = { wholeRow = null }, onOpen = open) }
         // „Înapoi” închide întâi titlul, apoi rândul, apoi pagina: ultimul `BackHandler` câștigă.
+        // Pe Căutare sau Profil duce întâi la Acasă, ca pe Netflix, nu afară din aplicație.
+        if (tab != Tab.Home) BackHandler { tab = Tab.Home }
         if (page != null) BackHandler { page = null }
         if (wholeRow != null) BackHandler { wholeRow = null }
         opened.lastOrNull()?.let { title ->
