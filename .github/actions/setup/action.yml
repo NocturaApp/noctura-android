@@ -10,10 +10,11 @@ runs:
       with:
         distribution: temurin
         java-version: "17"
+    # Fără `packages`, acțiunea cere și pachetul vechi „tools”, care nu mai
+    # există, și se oprește cu eroare.
     - uses: android-actions/setup-android@v3
-    - name: NDK
-      shell: bash
-      run: sdkmanager "ndk;27.2.12479018"
+      with:
+        packages: platform-tools ndk;27.2.12479018
     - uses: dtolnay/rust-toolchain@stable
       with:
         targets: aarch64-linux-android,x86_64-linux-android
