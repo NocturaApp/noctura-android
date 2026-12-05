@@ -269,4 +269,6 @@
     <string name="classics">Классика</string>
     <string name="see_all">Смотреть все</string>
     <string name="you_stopped_at">Вы остановились на %1$s</string>
+    <string name="search_try">Попробуйте найти</string>
+    <string name="search_sources">Ответили источники: %1$d из %2$d</string>
 </resources>

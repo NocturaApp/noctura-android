@@ -267,4 +267,6 @@
     <string name="classics">क्लासिक्स</string>
     <string name="see_all">सभी देखें</string>
     <string name="you_stopped_at">आप %1$s पर रुके थे</string>
+    <string name="search_try">यह खोजकर देखें</string>
+    <string name="search_sources">%2$d में से %1$d स्रोतों ने जवाब दिया</string>
 </resources>

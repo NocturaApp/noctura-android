@@ -267,4 +267,6 @@
     <string name="classics">Classics</string>
     <string name="see_all">See all</string>
     <string name="you_stopped_at">You stopped at %1$s</string>
+    <string name="search_try">Try searching</string>
+    <string name="search_sources">%1$d of %2$d sources answered</string>
 </resources>

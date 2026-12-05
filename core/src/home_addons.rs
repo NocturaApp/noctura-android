@@ -3,8 +3,6 @@
 //! rândurilor) aduce primele lui cataloage de filme și seriale, cu numele lor.
 //! Cataloagele care cer ceva (o căutare, un gen anume) nu se pot arăta singure.
 
-use noctura_addons::Catalog;
-
 use crate::addons_store::load;
 use crate::rows::Wanted;
 
@@ -19,16 +17,18 @@ pub fn addon_wanted() -> Vec<Wanted> {
             continue;
         }
         let mut taken = 0;
-        for catalog in &addon.manifest.catalogs {
-            if taken == EACH || wanted.len() == MOST || !shown_alone(catalog) {
-                continue;
+        let mut catalogs = addon.manifest.browse_catalogs("movie");
+        catalogs.extend(addon.manifest.browse_catalogs("series"));
+        for catalog in catalogs {
+            if taken == EACH || wanted.len() == MOST {
+                break;
             }
             let name = catalog.name.clone().unwrap_or(addon.manifest.name.clone());
             wanted.push(Wanted {
                 title: format!("text:{name}"),
                 link: addon.link.clone(),
-                kind: catalog.kind.clone(),
-                catalog: catalog.id.clone(),
+                kind: catalog.kind,
+                catalog: catalog.id,
                 extra: Vec::new(),
             });
             taken += 1;
@@ -37,8 +37,3 @@ pub fn addon_wanted() -> Vec<Wanted> {
     wanted
 }
 
-fn shown_alone(catalog: &Catalog) -> bool {
-    let film_or_series = catalog.kind == "movie" || catalog.kind == "series";
-    let needs = !catalog.extra_required.is_empty() || catalog.extra.iter().any(|extra| extra.is_required);
-    film_or_series && !needs
-}

@@ -271,4 +271,6 @@
     <string name="classics">كلاسيكيات</string>
     <string name="see_all">عرض الكل</string>
     <string name="you_stopped_at">توقفت عند %1$s</string>
+    <string name="search_try">جرّب البحث عن</string>
+    <string name="search_sources">استجابت %1$d من %2$d مصادر</string>
 </resources>

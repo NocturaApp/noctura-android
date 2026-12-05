@@ -267,4 +267,6 @@
     <string name="classics">Klassiker</string>
     <string name="see_all">Alle ansehen</string>
     <string name="you_stopped_at">Du warst bei %1$s</string>
+    <string name="search_try">Versuch mal</string>
+    <string name="search_sources">%1$d von %2$d Quellen haben geantwortet</string>
 </resources>

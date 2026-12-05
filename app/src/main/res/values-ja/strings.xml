@@ -266,4 +266,6 @@
     <string name="classics">名作クラシック</string>
     <string name="see_all">すべて見る</string>
     <string name="you_stopped_at">%1$s で停止中</string>
+    <string name="search_try">こちらを検索</string>
+    <string name="search_sources">%2$d 件中 %1$d 件のソースが応答</string>
 </resources>

@@ -268,4 +268,6 @@
     <string name="classics">Classiques</string>
     <string name="see_all">Tout voir</string>
     <string name="you_stopped_at">Vous vous êtes arrêté à %1$s</string>
+    <string name="search_try">Essayez de chercher</string>
+    <string name="search_sources">%1$d sources sur %2$d ont répondu</string>
 </resources>

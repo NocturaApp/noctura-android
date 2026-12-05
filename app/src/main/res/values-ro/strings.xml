@@ -268,4 +268,6 @@
     <string name="classics">Clasice</string>
     <string name="see_all">Vezi tot</string>
     <string name="you_stopped_at">Ai rămas la %1$s</string>
+    <string name="search_try">Încearcă să cauți</string>
+    <string name="search_sources">Au răspuns %1$d din %2$d surse</string>
 </resources>

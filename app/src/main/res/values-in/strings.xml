@@ -266,4 +266,6 @@
     <string name="classics">Klasik</string>
     <string name="see_all">Lihat semua</string>
     <string name="you_stopped_at">Kamu berhenti di %1$s</string>
+    <string name="search_try">Coba cari</string>
+    <string name="search_sources">%1$d dari %2$d sumber menjawab</string>
 </resources>

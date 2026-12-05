@@ -4,7 +4,7 @@
 use noctura_addons::{Meta, Video};
 
 use crate::cinemeta;
-use crate::net::runtime;
+use crate::net::{http, runtime};
 
 #[derive(uniffi::Record)]
 pub struct Details {
@@ -39,11 +39,32 @@ pub struct Episode {
     pub released: Option<String>,
 }
 
-/// `None` când Cinemeta nu răspunde; ecranul arată atunci „Încearcă din nou”.
+/// `None` când nimeni nu răspunde; ecranul arată atunci „Încearcă din nou”.
+/// Titlurile cu id IMDb vin de la Cinemeta, celelalte (`kitsu:…` de la un add-on
+/// de anime, de pildă) de la add-on-ul instalat care le știe. Numele și descrierea
+/// vin apoi în limba aplicației, de la TMDB, dacă le are.
 #[uniffi::export]
 pub fn title_details(kind: String, id: String) -> Option<Details> {
-    let meta = runtime().block_on(cinemeta::meta(&kind, &id))?;
-    Some(details(meta))
+    let meta = match id.starts_with("tt") {
+        true => runtime().block_on(cinemeta::meta(&kind, &id))?,
+        false => addon_meta(&kind, &id)?,
+    };
+    let mut details = details(meta);
+    crate::tmdb_cache::localize(&mut details);
+    Some(details)
+}
+
+fn addon_meta(kind: &str, id: &str) -> Option<Meta> {
+    for addon in crate::addons_store::load() {
+        if !addon.manifest.serves("meta", kind, id) {
+            continue;
+        }
+        match runtime().block_on(addon.meta(http(), kind, id)) {
+            Ok(meta) => return Some(meta),
+            Err(error) => eprintln!("noctura: {} n-a dat detaliile {id}: {error:#}", addon.manifest.name),
+        }
+    }
+    None
 }
 
 fn details(meta: Meta) -> Details {

@@ -1,9 +1,8 @@
-//! Mai multe rânduri cerute deodată de la Cinemeta, pentru Acasă și Căutare:
+//! Mai multe rânduri cerute deodată de la Cinemeta, pentru Acasă:
 //! toate cererile pleacă împreună, iar rândurile rămân în ordinea cerută.
 //! Cele goale (eroare sau niciun rezultat) nu ajung pe ecran. Titlurile vin ca
 //! `Film`, cu actori și regizori, ca Acasă să le poată cântări (`home_taste.rs`).
 
-use crate::cards::Row;
 use crate::catalog_films::catalog_films;
 use crate::cinemeta::LINK;
 use crate::film::Film;
@@ -43,16 +42,6 @@ impl Wanted {
         let (link, catalog) = (LINK.to_string(), "year".to_string());
         Wanted { title: format!("era:{}", (year / 10 * 10).max(1960)), link, kind: "movie".to_string(), catalog, extra }
     }
-}
-
-/// Rândurile ca titluri și postere, pentru Căutare.
-pub fn fetch_rows(wanted: Vec<Wanted>) -> Vec<Row> {
-    let mut rows = Vec::new();
-    for (title, films) in fetch_films(wanted) {
-        let cards = films.iter().map(Film::card).collect();
-        rows.push(Row { title, cards, more: Vec::new() });
-    }
-    rows
 }
 
 pub fn fetch_films(wanted: Vec<Wanted>) -> Vec<(String, Vec<Film>)> {

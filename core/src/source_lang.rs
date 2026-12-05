@@ -17,7 +17,7 @@ pub fn set_app_language(code: String) {
     *LANG.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = code;
 }
 
-fn app_language() -> String {
+pub fn app_language() -> String {
     LANG.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).clone()
 }
 

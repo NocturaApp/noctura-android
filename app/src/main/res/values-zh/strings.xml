@@ -266,4 +266,6 @@
     <string name="classics">经典老片</string>
     <string name="see_all">查看全部</string>
     <string name="you_stopped_at">你看到了 %1$s</string>
+    <string name="search_try">试试搜索</string>
+    <string name="search_sources">%2$d 个来源中有 %1$d 个已响应</string>
 </resources>
