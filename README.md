@@ -10,8 +10,8 @@ Stremio add-ons, your Noctura Server profiles and the same look as the desktop a
   <img src="docs/screenshots/settings.jpg" width="200" alt="Settings: quality, subtitles and storage">
 </p>
 <p>
-  <img src="docs/screenshots/player.jpg" width="410" alt="The player, with Sound and subtitles, Other source and Next episode">
-  <img src="docs/screenshots/tracks.jpg" width="410" alt="Sound and subtitles, with OpenSubtitles built in">
+  <img src="docs/screenshots/player.jpg" width="410" alt="The player, with Audio and subtitles, Other source and Next episode">
+  <img src="docs/screenshots/tracks.jpg" width="410" alt="Audio and subtitles, with OpenSubtitles built in">
 </p>
 
 - Home, Movies and Series from your add-ons, search, My list and Continue watching
@@ -19,13 +19,17 @@ Stremio add-ons, your Noctura Server profiles and the same look as the desktop a
 - Subtitles in your language from OpenSubtitles, sound tracks, next episode
 - Profiles, PIN and progress shared with the desktop app through Noctura Server
 - A warning before a film when no VPN is on: others in the torrent see your IP address
+- Torrents through your own SOCKS5 proxy, for example PIA's, without a VPN app
+- Updates itself from GitHub, with an optional test channel
 - 14 languages
 
 ## Download
 
 The APK for Android 8.0 and newer (64-bit) is on the
-[latest release](https://github.com/NocturaApp/noctura-android/releases/latest). A
-newer APK installs over the old one and keeps your settings.
+[latest release](https://github.com/NocturaApp/noctura-android/releases/latest). After
+that, Noctura tells you about a new version and installs it over the old one, keeping
+your settings. Turn on “Get test versions” in Settings → Updates to also get the
+builds made from every change, before they become a stable release.
 
 ## Build
 
