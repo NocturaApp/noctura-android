@@ -317,4 +317,18 @@
     <string name="join_by_name_note">同名的个人资料会合并为一个，保留进度和列表；其余的会被添加。</string>
     <string name="join_only_server">仅服务器的个人资料</string>
     <string name="join_only_server_note">本机的个人资料会被隐藏，其历史只保留在这里。</string>
+    <string name="goal_streaming">最适合流媒体</string>
+    <string name="goal_recommended">推荐</string>
+    <string name="goal_streaming_pro1">几秒钟即可开始播放，不会停下来缓冲。</string>
+    <string name="goal_streaming_pro2">文件小（2–8 GB），移动数据或普通网络也能用。</string>
+    <string name="goal_streaming_con1">画质很好，但不是最好的。</string>
+    <string name="goal_streaming_con2">很少有 4K 或 HDR。</string>
+    <string name="goal_picture">最佳画质</string>
+    <string name="goal_picture_pro1">最好的版本：蓝光、REMUX、HDR。</string>
+    <string name="goal_picture_pro2">细节、色彩和声音与光盘一致。</string>
+    <string name="goal_picture_con1">文件大（15–60 GB）：启动更慢，占满手机空间。</string>
+    <string name="goal_picture_con2">需要快速 Wi-Fi，否则可能会停下来缓冲。</string>
+    <string name="picture_height">分辨率</string>
+    <string name="setup_sum_goal">更看重什么</string>
+    <string name="setup_storage_note">观看时影片保存在手机上。当前可用 %1$s。可随时在 设置 → 存储 中更改。</string>
 </resources>

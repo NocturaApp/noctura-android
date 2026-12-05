@@ -319,4 +319,18 @@
     <string name="join_by_name_note">Um perfil com o mesmo nome torna-se um só, com o progresso e a lista; os outros são adicionados.</string>
     <string name="join_only_server">Só os perfis do servidor</string>
     <string name="join_only_server_note">Os perfis deste telemóvel ficam ocultos e o histórico fica só aqui.</string>
+    <string name="goal_streaming">Melhor para streaming</string>
+    <string name="goal_recommended">Recomendado</string>
+    <string name="goal_streaming_pro1">O filme começa em poucos segundos e não para para carregar.</string>
+    <string name="goal_streaming_pro2">Ficheiros pequenos (2–8 GB); funciona com dados móveis ou uma ligação normal.</string>
+    <string name="goal_streaming_con1">A imagem é muito boa, mas não a melhor possível.</string>
+    <string name="goal_streaming_con2">Raramente 4K ou HDR.</string>
+    <string name="goal_picture">Melhor imagem</string>
+    <string name="goal_picture_pro1">A melhor cópia que existe: Blu-ray, REMUX, HDR.</string>
+    <string name="goal_picture_pro2">Detalhes, cores e som como no disco.</string>
+    <string name="goal_picture_con1">Ficheiros grandes (15–60 GB): demoram a começar e enchem o telemóvel.</string>
+    <string name="goal_picture_con2">Precisa de um Wi-Fi rápido; senão o filme pode parar para carregar.</string>
+    <string name="picture_height">Resolução</string>
+    <string name="setup_sum_goal">O que importa mais</string>
+    <string name="setup_storage_note">Os filmes ficam no telemóvel enquanto vê. Agora há %1$s livres. Pode mudar em Definições → Armazenamento.</string>
 </resources>

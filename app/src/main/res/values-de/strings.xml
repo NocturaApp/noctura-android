@@ -318,4 +318,18 @@
     <string name="join_by_name_note">Ein Profil mit gleichem Namen wird eins, mit Fortschritt und Liste; die anderen kommen dazu.</string>
     <string name="join_only_server">Nur die Profile des Servers</string>
     <string name="join_only_server_note">Die Profile dieses Handys werden ausgeblendet; ihr Verlauf bleibt nur hier.</string>
+    <string name="goal_streaming">Am besten zum Streamen</string>
+    <string name="goal_recommended">Empfohlen</string>
+    <string name="goal_streaming_pro1">Der Film startet in wenigen Sekunden und hält nicht zum Laden an.</string>
+    <string name="goal_streaming_pro2">Kleine Dateien (2–8 GB); geht auch mit mobilen Daten oder normaler Verbindung.</string>
+    <string name="goal_streaming_con1">Das Bild ist sehr gut, aber nicht das bestmögliche.</string>
+    <string name="goal_streaming_con2">Selten 4K oder HDR.</string>
+    <string name="goal_picture">Bestes Bild</string>
+    <string name="goal_picture_pro1">Die beste Kopie, die es gibt: Blu-ray, REMUX, HDR.</string>
+    <string name="goal_picture_pro2">Details, Farben und Ton wie auf der Disc.</string>
+    <string name="goal_picture_con1">Große Dateien (15–60 GB): starten langsamer und füllen das Handy.</string>
+    <string name="goal_picture_con2">Braucht schnelles WLAN; sonst kann der Film zum Laden anhalten.</string>
+    <string name="picture_height">Auflösung</string>
+    <string name="setup_sum_goal">Was wichtiger ist</string>
+    <string name="setup_storage_note">Filme liegen beim Ansehen auf dem Handy. Gerade %1$s frei. Jederzeit änderbar unter Einstellungen → Speicher.</string>
 </resources>

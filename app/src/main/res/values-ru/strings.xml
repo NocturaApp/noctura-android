@@ -320,4 +320,18 @@
     <string name="join_by_name_note">Профиль с тем же именем станет одним, с прогрессом и списком; остальные добавятся.</string>
     <string name="join_only_server">Только профили сервера</string>
     <string name="join_only_server_note">Профили этого телефона скрываются, а их история остаётся только здесь.</string>
+    <string name="goal_streaming">Лучше для стриминга</string>
+    <string name="goal_recommended">Рекомендуется</string>
+    <string name="goal_streaming_pro1">Фильм начинается за несколько секунд и не останавливается на загрузку.</string>
+    <string name="goal_streaming_pro2">Небольшие файлы (2–8 ГБ); подходит и для мобильного интернета.</string>
+    <string name="goal_streaming_con1">Картинка очень хорошая, но не лучшая из возможных.</string>
+    <string name="goal_streaming_con2">Редко 4K или HDR.</string>
+    <string name="goal_picture">Лучшая картинка</string>
+    <string name="goal_picture_pro1">Лучшая копия из существующих: Blu-ray, REMUX, HDR.</string>
+    <string name="goal_picture_pro2">Детали, цвета и звук как на диске.</string>
+    <string name="goal_picture_con1">Большие файлы (15–60 ГБ): дольше запускаются и занимают память телефона.</string>
+    <string name="goal_picture_con2">Нужен быстрый Wi-Fi, иначе фильм может останавливаться на загрузку.</string>
+    <string name="picture_height">Разрешение</string>
+    <string name="setup_sum_goal">Что важнее</string>
+    <string name="setup_storage_note">Фильмы хранятся на телефоне, пока вы смотрите. Сейчас свободно %1$s. Можно изменить в Настройки → Хранилище.</string>
 </resources>

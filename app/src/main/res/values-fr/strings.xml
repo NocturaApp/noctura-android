@@ -319,4 +319,18 @@
     <string name="join_by_name_note">Un profil du même nom n’en fait plus qu’un, avec sa progression et sa liste ; les autres sont ajoutés.</string>
     <string name="join_only_server">Seulement les profils du serveur</string>
     <string name="join_only_server_note">Les profils de ce téléphone sont masqués et leur historique reste ici seulement.</string>
+    <string name="goal_streaming">Idéal pour le streaming</string>
+    <string name="goal_recommended">Recommandé</string>
+    <string name="goal_streaming_pro1">Le film démarre en quelques secondes et ne s\'arrête pas pour charger.</string>
+    <string name="goal_streaming_pro2">Petits fichiers (2–8 Go) ; ça marche en données mobiles ou sur une connexion ordinaire.</string>
+    <string name="goal_streaming_con1">L\'image est très bonne, mais pas la meilleure possible.</string>
+    <string name="goal_streaming_con2">Rarement en 4K ou HDR.</string>
+    <string name="goal_picture">La meilleure image</string>
+    <string name="goal_picture_pro1">La meilleure copie qui existe : Blu-ray, REMUX, HDR.</string>
+    <string name="goal_picture_pro2">Détails, couleurs et son comme sur le disque.</string>
+    <string name="goal_picture_con1">Gros fichiers (15–60 Go) : plus lents à démarrer, ils remplissent le téléphone.</string>
+    <string name="goal_picture_con2">Demande un Wi-Fi rapide ; sinon le film peut s\'arrêter pour charger.</string>
+    <string name="picture_height">Résolution</string>
+    <string name="setup_sum_goal">Ce qui compte le plus</string>
+    <string name="setup_storage_note">Les films restent sur le téléphone pendant que vous regardez. %1$s libres maintenant. Modifiable dans Réglages → Stockage.</string>
 </resources>

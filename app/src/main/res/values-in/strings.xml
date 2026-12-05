@@ -317,4 +317,18 @@
     <string name="join_by_name_note">Profil dengan nama sama menjadi satu, dengan progres dan daftarnya; sisanya ditambahkan.</string>
     <string name="join_only_server">Hanya profil server</string>
     <string name="join_only_server_note">Profil ponsel ini disembunyikan dan riwayatnya hanya tetap di sini.</string>
+    <string name="goal_streaming">Terbaik untuk streaming</string>
+    <string name="goal_recommended">Disarankan</string>
+    <string name="goal_streaming_pro1">Film mulai dalam beberapa detik dan tidak berhenti untuk memuat.</string>
+    <string name="goal_streaming_pro2">File kecil (2–8 GB); cukup dengan data seluler atau koneksi biasa.</string>
+    <string name="goal_streaming_con1">Gambarnya sangat bagus, tapi bukan yang terbaik.</string>
+    <string name="goal_streaming_con2">Jarang 4K atau HDR.</string>
+    <string name="goal_picture">Gambar terbaik</string>
+    <string name="goal_picture_pro1">Salinan terbaik yang ada: Blu-ray, REMUX, HDR.</string>
+    <string name="goal_picture_pro2">Detail, warna, dan suara seperti di disk.</string>
+    <string name="goal_picture_con1">File besar (15–60 GB): lebih lambat mulai dan memenuhi ponsel.</string>
+    <string name="goal_picture_con2">Butuh Wi-Fi cepat; jika tidak, film bisa berhenti untuk memuat.</string>
+    <string name="picture_height">Resolusi</string>
+    <string name="setup_sum_goal">Yang lebih penting</string>
+    <string name="setup_storage_note">Film disimpan di ponsel selama ditonton. Sekarang %1$s kosong. Ubah kapan saja di Setelan → Penyimpanan.</string>
 </resources>

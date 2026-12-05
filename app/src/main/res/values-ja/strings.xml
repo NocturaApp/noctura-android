@@ -317,4 +317,18 @@
     <string name="join_by_name_note">同じ名前のプロフィールは進捗とリストごと1つになり、ほかは追加されます。</string>
     <string name="join_only_server">サーバーのプロフィールのみ</string>
     <string name="join_only_server_note">このスマホのプロフィールは非表示になり、履歴はここだけに残ります。</string>
+    <string name="goal_streaming">ストリーミング向け</string>
+    <string name="goal_recommended">おすすめ</string>
+    <string name="goal_streaming_pro1">数秒で再生が始まり、読み込みで止まりません。</string>
+    <string name="goal_streaming_pro2">小さなファイル（2–8 GB）。モバイル通信や普通の回線でも大丈夫。</string>
+    <string name="goal_streaming_con1">画質はとても良いですが、最高ではありません。</string>
+    <string name="goal_streaming_con2">4K や HDR はまれです。</string>
+    <string name="goal_picture">最高画質</string>
+    <string name="goal_picture_pro1">最高のコピー：Blu-ray、REMUX、HDR。</string>
+    <string name="goal_picture_pro2">ディスクと同じ細部、色、音。</string>
+    <string name="goal_picture_con1">大きなファイル（15–60 GB）：開始が遅く、スマホの容量を圧迫します。</string>
+    <string name="goal_picture_con2">高速な Wi-Fi が必要です。そうでないと読み込みで止まることがあります。</string>
+    <string name="picture_height">解像度</string>
+    <string name="setup_sum_goal">重視すること</string>
+    <string name="setup_storage_note">視聴中、映画はスマホに保存されます。現在の空き容量は %1$s。設定 → ストレージ でいつでも変更できます。</string>
 </resources>

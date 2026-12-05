@@ -318,4 +318,18 @@
     <string name="join_by_name_note">एक ही नाम की प्रोफ़ाइल अपनी प्रगति और सूची के साथ एक हो जाती है; बाकी जुड़ जाती हैं।</string>
     <string name="join_only_server">सिर्फ़ सर्वर की प्रोफ़ाइल</string>
     <string name="join_only_server_note">इस फ़ोन की प्रोफ़ाइल छिप जाती हैं और उनका इतिहास सिर्फ़ यहीं रहता है।</string>
+    <string name="goal_streaming">स्ट्रीमिंग के लिए सबसे अच्छा</string>
+    <string name="goal_recommended">सुझाया गया</string>
+    <string name="goal_streaming_pro1">फ़िल्म कुछ सेकंड में शुरू होती है और लोड होने के लिए नहीं रुकती।</string>
+    <string name="goal_streaming_pro2">छोटी फ़ाइलें (2–8 GB); मोबाइल डेटा या साधारण कनेक्शन पर भी चलती हैं।</string>
+    <string name="goal_streaming_con1">तस्वीर बहुत अच्छी है, पर सबसे अच्छी नहीं।</string>
+    <string name="goal_streaming_con2">शायद ही कभी 4K या HDR।</string>
+    <string name="goal_picture">सबसे अच्छी तस्वीर</string>
+    <string name="goal_picture_pro1">सबसे अच्छी कॉपी: Blu-ray, REMUX, HDR।</string>
+    <string name="goal_picture_pro2">डिस्क जैसे विवरण, रंग और आवाज़।</string>
+    <string name="goal_picture_con1">बड़ी फ़ाइलें (15–60 GB): देर से शुरू होती हैं और फ़ोन भर देती हैं।</string>
+    <string name="goal_picture_con2">तेज़ Wi-Fi चाहिए; वरना फ़िल्म लोड होने के लिए रुक सकती है।</string>
+    <string name="picture_height">रिज़ॉल्यूशन</string>
+    <string name="setup_sum_goal">क्या ज़्यादा मायने रखता है</string>
+    <string name="setup_storage_note">देखते समय फ़िल्में फ़ोन पर रहती हैं। अभी %1$s खाली है। सेटिंग्स → स्टोरेज में कभी भी बदलें।</string>
 </resources>

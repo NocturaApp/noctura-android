@@ -54,6 +54,7 @@ mod search_recent;
 mod similar;
 mod server_link;
 mod source_chosen;
+mod source_goal;
 mod source_hdr;
 mod source_lang;
 mod source_rank;

@@ -1,5 +1,6 @@
-// Pasul „Calitatea imaginii”: ce caută „Redă” întâi, cu ce câștigă și ce pierde
-// omul la fiecare alegere, ca pe desktop. Se schimbă oricând din Setări → Redare.
+// Pasul „Calitatea imaginii”: ce caută „Redă” întâi (pornire rapidă sau cea mai
+// bună imagine, `GoalCards.kt`) și înălțimea, cu ce câștigă și ce pierde omul la
+// fiecare alegere, ca pe desktop. Se schimbă oricând din Setări → Redare.
 package app.noctura
 
 import androidx.compose.runtime.Composable
@@ -18,6 +19,8 @@ fun SetupQuality(state: SettingsState) {
     SetupPage {
         SetupHeading(stringResource(R.string.picture_quality), stringResource(R.string.setup_quality_note))
         val prefs = state.prefs ?: return@SetupPage
+        GoalCards(prefs) { savePrefs(state, it) }
+        ChoiceLabel(stringResource(R.string.picture_height))
         for ((height, note) in CHOICES) {
             ChoiceCard(qualityLabel(height), stringResource(note), prefs.quality == height) {
                 savePrefs(state, prefs.copy(quality = height))

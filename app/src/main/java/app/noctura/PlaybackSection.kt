@@ -1,4 +1,4 @@
-// Setări → Redare, ca pe desktop: calitatea căutată întâi de „Redă”. Se salvează
+// Setări → Redare, ca pe desktop: calitatea căutată întâi de „Redă” și ce contează mai mult (`GoalCards.kt`). Se salvează
 // pe loc, fără buton „Salvează”; playerul o citește la fiecare film. Subtitrările
 // au secțiunea lor (`SubsSection.kt`).
 package app.noctura
@@ -19,6 +19,8 @@ fun PlaybackSection(prefs: Prefs, onChange: (Prefs) -> Unit) {
         ChoiceLabel(stringResource(R.string.picture_quality))
         ChoiceChips(QUALITIES, { if (it == 0u) text(R.string.quality_auto) else qualityName(it) }, prefs.quality) { onChange(prefs.copy(quality = it)) }
         SettingsNoteText(stringResource(R.string.quality_note))
+        ChoiceLabel(stringResource(R.string.setup_sum_goal))
+        GoalCards(prefs, Noctura.Bg, onChange)
     }
     SubsSection(prefs, onChange)
 }

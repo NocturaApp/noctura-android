@@ -41,7 +41,7 @@ fun StorageSection(state: SettingsState, onSave: (Prefs) -> Unit, onClear: () ->
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CacheChoices(prefs: Prefs, onSave: (Prefs) -> Unit) {
+fun CacheChoices(prefs: Prefs, onSave: (Prefs) -> Unit) {
     ChoiceLabel(stringResource(R.string.cache_after_film))
     val names = MODES.map { stringResource(it.first) }
     // Pe rânduri, nu într-un rând care se derulează: trei moduri încap toate la vedere.

@@ -319,4 +319,18 @@
     <string name="join_by_name_note">Un profil cu același nume devine unul singur, cu progresul și lista lui; restul se adaugă.</string>
     <string name="join_only_server">Doar profilurile serverului</string>
     <string name="join_only_server_note">Profilurile de pe telefon se ascund, iar istoricul lor rămâne doar aici.</string>
+    <string name="goal_streaming">Cea mai bună pentru streaming</string>
+    <string name="goal_recommended">Recomandat</string>
+    <string name="goal_streaming_pro1">Filmul pornește în câteva secunde și nu se oprește să se încarce.</string>
+    <string name="goal_streaming_pro2">Fișiere mici (2–8 GB); merge și pe date mobile sau o conexiune obișnuită.</string>
+    <string name="goal_streaming_con1">Imaginea e foarte bună, dar nu cea mai bună posibilă.</string>
+    <string name="goal_streaming_con2">Rar 4K sau HDR.</string>
+    <string name="goal_picture">Cea mai bună imagine</string>
+    <string name="goal_picture_pro1">Cea mai bună copie care există: Blu-ray, REMUX, HDR.</string>
+    <string name="goal_picture_pro2">Detalii, culori și sunet ca pe disc.</string>
+    <string name="goal_picture_con1">Fișiere mari (15–60 GB): pornesc mai greu și umplu telefonul.</string>
+    <string name="goal_picture_con2">Cere un Wi-Fi rapid; altfel filmul se poate opri să se încarce.</string>
+    <string name="picture_height">Rezoluția</string>
+    <string name="setup_sum_goal">Ce contează mai mult</string>
+    <string name="setup_storage_note">Filmele stau pe telefon cât le vezi. Acum sunt %1$s libere. Se schimbă oricând din Setări → Stocare.</string>
 </resources>

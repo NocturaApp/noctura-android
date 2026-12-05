@@ -318,4 +318,18 @@
     <string name="join_by_name_note">ایک ہی نام کی پروفائل اپنی پیش رفت اور فہرست کے ساتھ ایک ہو جاتی ہے؛ باقی شامل ہو جاتی ہیں۔</string>
     <string name="join_only_server">صرف سرور کی پروفائلز</string>
     <string name="join_only_server_note">اس فون کی پروفائلز چھپ جاتی ہیں اور ان کی تاریخ صرف یہیں رہتی ہے۔</string>
+    <string name="goal_streaming">اسٹریمنگ کے لیے بہترین</string>
+    <string name="goal_recommended">تجویز کردہ</string>
+    <string name="goal_streaming_pro1">فلم چند سیکنڈ میں شروع ہوتی ہے اور لوڈ ہونے کے لیے نہیں رکتی۔</string>
+    <string name="goal_streaming_pro2">چھوٹی فائلیں (2–8 GB)؛ موبائل ڈیٹا یا عام کنکشن پر بھی چلتی ہیں۔</string>
+    <string name="goal_streaming_con1">تصویر بہت اچھی ہے، مگر بہترین نہیں۔</string>
+    <string name="goal_streaming_con2">شاذ و نادر ہی 4K یا HDR۔</string>
+    <string name="goal_picture">بہترین تصویر</string>
+    <string name="goal_picture_pro1">بہترین کاپی: Blu-ray، REMUX، HDR۔</string>
+    <string name="goal_picture_pro2">ڈسک جیسی تفصیل، رنگ اور آواز۔</string>
+    <string name="goal_picture_con1">بڑی فائلیں (15–60 GB): دیر سے شروع ہوتی ہیں اور فون بھر دیتی ہیں۔</string>
+    <string name="goal_picture_con2">تیز Wi-Fi چاہیے؛ ورنہ فلم لوڈ ہونے کے لیے رک سکتی ہے۔</string>
+    <string name="picture_height">ریزولوشن</string>
+    <string name="setup_sum_goal">کیا زیادہ اہم ہے</string>
+    <string name="setup_storage_note">دیکھتے وقت فلمیں فون پر رہتی ہیں۔ ابھی %1$s خالی ہے۔ ترتیبات ← اسٹوریج میں کبھی بھی بدلیں۔</string>
 </resources>

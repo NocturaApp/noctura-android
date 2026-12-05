@@ -322,4 +322,18 @@
     <string name="join_by_name_note">يصبح الملف بنفس الاسم ملفاً واحداً مع تقدّمه وقائمته؛ وتُضاف البقية.</string>
     <string name="join_only_server">ملفات الخادم فقط</string>
     <string name="join_only_server_note">تُخفى ملفات هذا الهاتف ويبقى سجلّها هنا فقط.</string>
+    <string name="goal_streaming">الأفضل للبث</string>
+    <string name="goal_recommended">موصى به</string>
+    <string name="goal_streaming_pro1">يبدأ الفيلم خلال ثوانٍ ولا يتوقف للتحميل.</string>
+    <string name="goal_streaming_pro2">ملفات صغيرة (2–8 غيغابايت)؛ تعمل مع بيانات الجوال أو اتصال عادي.</string>
+    <string name="goal_streaming_con1">الصورة جيدة جدًا، لكنها ليست الأفضل.</string>
+    <string name="goal_streaming_con2">نادرًا بدقة 4K أو HDR.</string>
+    <string name="goal_picture">أفضل صورة</string>
+    <string name="goal_picture_pro1">أفضل نسخة متاحة: Blu-ray وREMUX وHDR.</string>
+    <string name="goal_picture_pro2">تفاصيل وألوان وصوت كما على القرص.</string>
+    <string name="goal_picture_con1">ملفات كبيرة (15–60 غيغابايت): تبدأ أبطأ وتملأ الهاتف.</string>
+    <string name="goal_picture_con2">يحتاج إلى Wi-Fi سريع؛ وإلا فقد يتوقف الفيلم للتحميل.</string>
+    <string name="picture_height">الدقة</string>
+    <string name="setup_sum_goal">ما الأهم</string>
+    <string name="setup_storage_note">تُحفظ الأفلام على الهاتف أثناء المشاهدة. المساحة الحرة الآن %1$s. يمكنك التغيير من الإعدادات ← التخزين.</string>
 </resources>

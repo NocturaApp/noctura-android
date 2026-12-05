@@ -5,6 +5,7 @@
 
 use std::cmp::Reverse;
 
+use crate::source_goal::goal_points;
 use crate::sources::Source;
 
 /// Cât de bine se potrivește calitatea cu cea aleasă în Setări (`wanted`, 0 =
@@ -25,7 +26,8 @@ fn quality_points(height: u32, wanted: u32) -> u32 {
 }
 
 pub fn rank(sources: &mut [Source]) {
-    let wanted = crate::prefs::get_prefs().quality;
+    let prefs = crate::prefs::get_prefs();
+    let (wanted, goal) = (prefs.quality, prefs.goal);
     sources.sort_by_key(|source| {
         (
             !source.chosen,
@@ -33,6 +35,8 @@ pub fn rank(sources: &mut [Source]) {
             source.foreign,
             source.dv_only,
             Reverse(quality_points(source.quality, wanted)),
+            // Între copii la fel de înalte decide ce a ales omul la configurare.
+            Reverse(goal_points(&format!("{} {}", source.label, source.filename.as_deref().unwrap_or("")), goal)),
             Reverse(source.seeders.unwrap_or(0)),
         )
     });

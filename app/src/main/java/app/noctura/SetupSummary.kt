@@ -41,6 +41,10 @@ fun SetupSummary(state: SettingsState, taste: TasteState, who: Who) {
             SummaryRow(stringResource(R.string.setup_sum_liked), taste.liked.size.toString())
             SummaryRow(stringResource(R.string.profiles), (who.profiles?.size ?: 0).toString())
             SummaryRow(stringResource(R.string.picture_quality), qualityLabel(state.prefs?.quality ?: 0u))
+            state.prefs?.let { prefs ->
+                SummaryRow(stringResource(R.string.setup_sum_goal), goalName(prefs.goal))
+                SummaryRow(stringResource(R.string.storage), cacheName(prefs))
+            }
         }
         // Fără add-on-uri, „Redă” nu are de unde porni: o spunem aici, nu la primul film.
         if (state.installed.isEmpty()) {

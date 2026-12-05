@@ -41,6 +41,8 @@ pub struct Prefs {
     pub catalogs_proxy: bool,
     /// Descoperirea locală (LSD): găsește oameni din rețeaua de acasă cu același film.
     pub lsd: bool,
+    /// Ce caută „Redă”: 0 pornire rapidă (copii WEB), 1 cea mai bună imagine (`source_goal.rs`).
+    pub goal: u32,
 }
 
 impl Default for Prefs {
@@ -62,6 +64,7 @@ impl Default for Prefs {
             seed: false,
             catalogs_proxy: false,
             lsd: false,
+            goal: 0,
         }
     }
 }

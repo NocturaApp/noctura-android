@@ -1,8 +1,7 @@
 // Configurarea de la prima pornire, ca pe desktop: bun venit și limba, cum își
-// ascunde omul adresa, sursele, ce-i place, cine se uită, calitatea și rezumatul.
-// Fără ea, omul ajungea direct pe Acasă fără add-on-uri, iar „Redă” nu avea de
-// unde porni filmul. Pasul „Stocare” de pe desktop lipsește: pe telefon nu e nimic
-// de ales acolo. Fiecare alegere se salvează pe loc, ca în Setări, deci o
+// ascunde omul adresa, sursele, ce-i place, cine se uită, calitatea, stocarea și
+// rezumatul. Fără ea, omul ajungea direct pe Acasă fără add-on-uri, iar „Redă” nu
+// avea de unde porni filmul. Fiecare alegere se salvează pe loc, ca în Setări, deci o
 // configurare lăsată la jumătate nu pierde nimic.
 package app.noctura
 
@@ -26,8 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 
-/// Pașii: 0 bun venit, 1 adresa, 2 surse, 3 gusturi, 4 profiluri, 5 calitate, 6 gata.
-const val SETUP_STEPS = 7
+/// Pașii: 0 bun venit, 1 adresa, 2 surse, 3 gusturi, 4 profiluri, 5 calitate, 6 stocare, 7 gata.
+const val SETUP_STEPS = 8
 
 @Composable
 fun SetupScreen(settings: SettingsState, who: Who, server: ServerState, onDone: () -> Unit) {
@@ -61,6 +60,7 @@ fun SetupScreen(settings: SettingsState, who: Who, server: ServerState, onDone: 
                     3 -> SetupTaste(taste)
                     4 -> SetupViewers(who, server)
                     5 -> SetupQuality(settings)
+                    6 -> SetupStorage(settings)
                     else -> SetupSummary(settings, taste, who)
                 }
             }
