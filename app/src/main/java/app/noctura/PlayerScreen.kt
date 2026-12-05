@@ -38,6 +38,10 @@ class PlayerState {
     var subtitles by mutableStateOf<List<SubtitleFile>?>(null)
     // Adresele celor deja date lui mpv, care apar acum ca piste ale filmului.
     val added = mutableStateListOf<String>()
+    // Sursa stă de mult în încărcare: „Altă sursă” o spune (SourceSheet).
+    var stalled by mutableStateOf(false)
+    // Adresa e ascunsă (VPN pornit sau proxy pus): insigna din bara de sus.
+    var shielded by mutableStateOf<Boolean?>(null)
 }
 
 @Composable

@@ -32,12 +32,13 @@ import androidx.compose.ui.unit.sp
 /// În dreapta, „Pe tot ecranul” sau „Tot filmul”, după cum e acum (vezi PlayerFit);
 /// cât filmul încă se încarcă nu e nimic de umplut, deci fără `onFill` lipsește.
 @Composable
-fun TopBar(title: String, onExit: () -> Unit, filled: Boolean = false, onFill: (() -> Unit)? = null) {
+fun TopBar(title: String, onExit: () -> Unit, filled: Boolean = false, shielded: Boolean? = null, onFill: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onExit) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = Noctura.Text)
         }
         Text(title, color = Noctura.Text, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+        if (shielded != null) ShieldBadge(shielded)
         if (onFill == null) return@Row
         val label = stringResource(if (filled) R.string.fit_screen else R.string.fill_screen)
         Text(label, color = Noctura.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.clickable(onClick = onFill).padding(12.dp))

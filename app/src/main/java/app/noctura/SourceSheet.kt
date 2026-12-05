@@ -2,6 +2,7 @@
 // variantelor de la add-on-uri, într-o foaie care urcă de jos. Deasupra,
 // pastilele de calitate („Toate · 58”, „1080p · 25”), ca omul care vrea 1080p
 // să nu caute printre zeci de fișiere 4K. O atingere pornește varianta aceea.
+// Din player, când sursa de acum s-a împotmolit, sus apare un rând galben.
 package app.noctura
 
 import androidx.compose.foundation.layout.Box
@@ -32,13 +33,15 @@ import androidx.compose.runtime.setValue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SourceSheet(request: PlayRequest, onDismiss: () -> Unit, onPlay: (PlayRequest) -> Unit) {
+fun SourceSheet(request: PlayRequest, stalled: Boolean, onDismiss: () -> Unit, onPlay: (PlayRequest) -> Unit) {
     // `null` cât timp add-on-urile caută.
     var sources by remember { mutableStateOf<List<Source>?>(null) }
     var shown by remember { mutableStateOf(0u) }
     LaunchedEffect(request.id) { sources = withContext(Dispatchers.IO) { findSources(request.kind, request.id) } }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Noctura.Surface) {
         Text(stringResource(R.string.other_source), color = Noctura.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 16.dp, bottom = 8.dp))
+        // Ca pe desktop (player_sources_menu.rs): omul află de ce ar schimba sursa.
+        if (stalled) Text(stringResource(R.string.source_stalled), color = Noctura.Warn, fontSize = 14.sp, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
         val found = sources
         when {
             found == null -> Waiting()

@@ -1,38 +1,51 @@
 // Un film pornit în player: întâi ecranul de pornire (caut surse, pornesc
-// filmul), apoi butoanele peste film, panoul cu sunet și subtitrări și foaia
-// „Altă sursă”. La seriale, după ultimul minut vine singur episodul următor.
+// filmul), apoi butoanele peste film și, deasupra lor, ce poate apărea: „Sari
+// peste intro”, panourile din dreapta, foaia „Altă sursă” și finalul
+// („Urmează” sau „Ai terminat serialul”, vezi PlayerEnd).
 package app.noctura
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.getPrefs
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 
 @Composable
 fun PlayerFilm(request: PlayRequest, mpv: Mpv, onExit: () -> Unit, onSwitch: (PlayRequest) -> Unit) {
+    val context = LocalContext.current
     val state = remember { PlayerState() }
-    var panel by remember { mutableStateOf(false) }
+    var panel by remember { mutableStateOf(PlayerPanel.None) }
     var choosing by remember { mutableStateOf(false) }
-    var next by remember { mutableStateOf<PlayRequest?>(null) }
+    var series by remember { mutableStateOf<SeriesInPlayer?>(null) }
+    var chapters by remember { mutableStateOf("[]") }
     LaunchedEffect(Unit) {
         val prefs = withContext(Dispatchers.IO) { getPrefs() }
         applySubtitlePrefs(prefs)
-        launch { next = withContext(Dispatchers.IO) { nextEpisode(request) } }
+        state.shielded = prefs.proxy.isNotEmpty() || vpnOn(context)
+        launch { series = withContext(Dispatchers.IO) { seriesInPlayer(request) } }
         launch { findFilmSubtitles(request, mpv, state, prefs) }
         startFilm(request, mpv, state)
     }
     LaunchedEffect(state.playing) { if (state.playing) watchProgress(state) }
-    LaunchedEffect(mpv.ended) {
-        if (!mpv.ended) return@LaunchedEffect
-        val after = next
-        if (after != null) onSwitch(after) else onExit()
+    LaunchedEffect(mpv.loaded) {
+        if (!mpv.loaded) return@LaunchedEffect
+        chapters = mpvChapters()
+        skipCommentary()
+    }
+    // Zece secunde de încărcare la rând: sursa s-a împotmolit.
+    LaunchedEffect(mpv.buffering, state.playing) {
+        state.stalled = false
+        if (!mpv.buffering || !state.playing) return@LaunchedEffect
+        delay(10_000)
+        state.stalled = true
     }
     // La ieșire: progresul se salvează și pleacă la server, torrentul trece pe
     // pauză. Pe un fir separat, ca ecranul să se închidă imediat.
@@ -47,12 +60,27 @@ fun PlayerFilm(request: PlayRequest, mpv: Mpv, onExit: () -> Unit, onSwitch: (Pl
         PlayerWaiting(request.title, state, onExit)
         return
     }
-    val after = next
-    val acts = PlayerActs(onExit, { panel = true }, { choosing = true }, after?.let { { onSwitch(it) } })
-    PlayerControls(episodeTitle(request), mpv, acts)
+    MediaSessionFor(episodeTitle(request), mpv)
+    val open = { which: PlayerPanel -> panel = which }
+    val next = series?.next
+    val acts = PlayerActs(onExit, { choosing = true }, open, series != null, next?.let { { onSwitch(it) } })
+    PlayerControls(episodeTitle(request), mpv, state, acts)
     if (mpv.buffering) Buffering(state.progress)
-    if (panel) TracksPanel(state, onClose = { panel = false })
-    if (choosing) SourceSheet(request, onDismiss = { choosing = false }, onPlay = onSwitch)
+    SkipButton(chapters, mpv)
+    PlayerPanels(panel, request, series, state, mpv, onSwitch) { panel = PlayerPanel.None }
+    if (choosing) SourceSheet(request, state.stalled, onDismiss = { choosing = false }, onPlay = onSwitch)
+    PlayerEnd(series, chapters, mpv, onSwitch, onExit)
+}
+
+@Composable
+private fun PlayerPanels(panel: PlayerPanel, request: PlayRequest, series: SeriesInPlayer?, state: PlayerState, mpv: Mpv, onSwitch: (PlayRequest) -> Unit, onClose: () -> Unit) {
+    when (panel) {
+        PlayerPanel.None -> {}
+        PlayerPanel.Tracks -> TracksPanel(state, onClose)
+        PlayerPanel.Speed -> SpeedPanel(mpv, onClose)
+        PlayerPanel.Episodes -> EpisodesPanel(request, series, onSwitch, onClose)
+        PlayerPanel.Stats -> StatsPanel(state, mpv, onClose)
+    }
 }
 
 /// „Breaking Bad · S2:E5”, ca omul să știe ce episod vede.

@@ -1,11 +1,18 @@
 // Bara de timp de jos: cât a trecut, glisorul și cât durează filmul. Cât omul
 // trage de glisor arătăm locul tras; mpv sare acolo abia când ridică degetul,
-// ca să nu ceară zeci de salturi torrentului.
+// ca să nu ceară zeci de salturi torrentului. Pe bară, mai deschis, se vede cât
+// are mpv deja în față, ca pe desktop (player_buffer.rs).
 package app.noctura
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -18,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TimeBar(mpv: Mpv, modifier: Modifier, onTouch: () -> Unit) {
     var dragged by remember { mutableStateOf<Float?>(null) }
@@ -32,14 +40,24 @@ fun TimeBar(mpv: Mpv, modifier: Modifier, onTouch: () -> Unit) {
                 dragged?.let { mpv.seekTo(it * length) }
                 dragged = null
             },
-            colors = SliderDefaults.colors(
-                thumbColor = Noctura.Accent,
-                activeTrackColor = Noctura.Accent,
-                inactiveTrackColor = Noctura.Text.copy(alpha = 0.3f),
-            ),
+            colors = SliderDefaults.colors(thumbColor = Noctura.Accent),
             modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
+            track = { BufferedTrack(shown.coerceIn(0f, 1f), ((mpv.position + mpv.cached) / length).toFloat()) },
         )
         Text(clock(mpv.duration), color = Noctura.Text)
+    }
+}
+
+@Composable
+private fun BufferedTrack(played: Float, buffered: Float) {
+    Canvas(Modifier.fillMaxWidth().height(4.dp)) {
+        val middle = size.height / 2
+        val line = { from: Float, to: Float, color: Color ->
+            drawLine(color, Offset(from * size.width, middle), Offset(to.coerceIn(0f, 1f) * size.width, middle), size.height, StrokeCap.Round)
+        }
+        line(0f, 1f, Noctura.Text.copy(alpha = 0.25f))
+        line(0f, buffered, Noctura.Text.copy(alpha = 0.5f))
+        line(0f, played, Noctura.Accent)
     }
 }
 

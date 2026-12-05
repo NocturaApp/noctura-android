@@ -42,3 +42,13 @@ fun languageName(code: String): String {
     if (name.isBlank() || name == code) return code
     return name.replaceFirstChar { it.titlecase(Locale.getDefault()) }
 }
+
+/// Ca pe desktop (audio_commentary.rs): unele filme pun pe primul loc pista cu
+/// comentariul regizorului. Dacă mpv a ales-o, trecem pe prima pistă obișnuită.
+fun skipCommentary() {
+    val audio = mpvTracks().filter { it.type == "audio" }
+    val chosen = audio.firstOrNull { it.selected } ?: return
+    if (!chosen.name.contains("commentary", ignoreCase = true)) return
+    val plain = audio.firstOrNull { !it.name.contains("commentary", ignoreCase = true) } ?: return
+    selectTrack("audio", plain.id)
+}

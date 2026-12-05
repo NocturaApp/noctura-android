@@ -28,6 +28,11 @@ class Mpv(context: Context) : MPVLib.EventObserver {
     // Pe tot ecranul (marginile tăiate) sau întreg, cu benzi negre; vezi PlayerFit.
     var filled by mutableStateOf(false)
         private set
+    // Viteza de redare (PlayerSpeed); rămâne aceeași de la un episod la altul.
+    var speed by mutableDoubleStateOf(1.0)
+        private set
+    // Câte secunde de după poziție are mpv deja în memorie, pentru bara de timp.
+    var cached by mutableDoubleStateOf(0.0)
 
     init {
         MPVLib.create(context)
@@ -52,6 +57,7 @@ class Mpv(context: Context) : MPVLib.EventObserver {
         MPVLib.observeProperty("pause", MPVLib.MPV_FORMAT_FLAG)
         MPVLib.observeProperty("paused-for-cache", MPVLib.MPV_FORMAT_FLAG)
         MPVLib.observeProperty("eof-reached", MPVLib.MPV_FORMAT_FLAG)
+        MPVLib.observeProperty("demuxer-cache-duration", MPVLib.MPV_FORMAT_DOUBLE)
     }
 
     /// `start` în secunde, ca filmul să continue de unde a rămas omul.
@@ -81,6 +87,12 @@ class Mpv(context: Context) : MPVLib.EventObserver {
         MPVLib.setPropertyDouble("panscan", if (on) 1.0 else 0.0)
     }
 
+    /// mpv păstrează tonul vocilor la orice viteză.
+    fun changeSpeed(value: Double) {
+        speed = value
+        MPVLib.setPropertyDouble("speed", value)
+    }
+
     fun destroy() {
         MPVLib.removeObserver(this)
         MPVLib.destroy()
@@ -91,6 +103,7 @@ class Mpv(context: Context) : MPVLib.EventObserver {
             when (property) {
                 "time-pos" -> position = value
                 "duration" -> duration = value
+                "demuxer-cache-duration" -> cached = value
             }
         }
     }

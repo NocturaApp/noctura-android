@@ -29,7 +29,7 @@ import androidx.compose.runtime.setValue
 private const val HIDE_AFTER_MS = 3000L
 
 @Composable
-fun PlayerControls(title: String, mpv: Mpv, acts: PlayerActs) {
+fun PlayerControls(title: String, mpv: Mpv, state: PlayerState, acts: PlayerActs) {
     val context = LocalContext.current
     var shown by remember { mutableStateOf(true) }
     // Orice atingere a unui buton numără din nou cele trei secunde.
@@ -51,7 +51,7 @@ fun PlayerControls(title: String, mpv: Mpv, acts: PlayerActs) {
         if (jumped != 0) SeekFlash(jumped, jumps) { jumped = 0 }
         if (!shown) return@Box
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
-        TopBar(title, acts.exit, mpv.filled) { fill(!mpv.filled) }
+        TopBar(title, acts.exit, mpv.filled, state.shielded) { fill(!mpv.filled) }
         Row(
             Modifier.align(Alignment.Center),
             horizontalArrangement = Arrangement.spacedBy(48.dp),
@@ -63,7 +63,7 @@ fun PlayerControls(title: String, mpv: Mpv, acts: PlayerActs) {
         }
         Column(Modifier.align(Alignment.BottomCenter)) {
             TimeBar(mpv, Modifier, onTouch = { touched += 1 })
-            PlayerActions(acts, Modifier)
+            PlayerActions(acts, mpv.speed, Modifier)
         }
     }
 }

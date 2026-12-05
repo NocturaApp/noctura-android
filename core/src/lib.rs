@@ -10,6 +10,7 @@ mod addons_popular;
 mod addons_store;
 mod browse;
 mod cards;
+mod chapters;
 mod certs;
 mod cinemeta;
 mod details;

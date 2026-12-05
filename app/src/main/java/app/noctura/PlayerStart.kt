@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import uniffi.noctura_mobile.Started
 import uniffi.noctura_mobile.findSources
 import uniffi.noctura_mobile.installedAddons
 import uniffi.noctura_mobile.playingStats
@@ -15,6 +16,12 @@ import uniffi.noctura_mobile.startPlaying
 import uniffi.noctura_mobile.stopPlaying
 
 suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
+    // Episodul pornit dinainte, pe la finalul celui de dinainte (Prefetch).
+    val ready = Prefetch.take(request)
+    if (ready != null) {
+        play(request, ready, mpv, state)
+        return
+    }
     val found = withContext(Dispatchers.IO) { findSources(request.kind, request.id) }
     // Sursa aleasă de om pornește singură, fără cursă; dacă a dispărut între timp, alegem noi.
     val sources = found.filter { it.link == request.link }.ifEmpty { found }
@@ -29,6 +36,10 @@ suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
         if (!isActive) started.infoHash?.let { stopPlaying(it) }
         started
     }
+    play(request, started, mpv, state)
+}
+
+private suspend fun play(request: PlayRequest, started: Started, mpv: Mpv, state: PlayerState) {
     state.infoHash = started.infoHash
     state.fileIndex = started.fileIndex
     val url = started.url

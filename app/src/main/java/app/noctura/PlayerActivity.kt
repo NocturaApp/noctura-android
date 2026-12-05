@@ -37,6 +37,8 @@ class PlayerActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        // Episodul pornit dinainte și nevăzut nu mai are cine să-l oprească.
+        Prefetch.drop()
         mpv.destroy()
         super.onDestroy()
     }

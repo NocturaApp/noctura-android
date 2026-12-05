@@ -83,7 +83,7 @@ fun TitleScreen(card: Card, myList: MyList, onBack: () -> Unit, onOpen: (Card) -
         }
     }
     extras.choosing?.let { request ->
-        SourceSheet(request, onDismiss = { extras.choosing = null }, onPlay = { extras.choosing = null; context.startPlayer(it) })
+        SourceSheet(request, stalled = false, onDismiss = { extras.choosing = null }, onPlay = { extras.choosing = null; context.startPlayer(it) })
     }
 }
 
