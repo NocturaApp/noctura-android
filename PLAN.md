@@ -83,7 +83,11 @@ pentru Noctura din setările telefonului (Android 13+). Apoi, ce lipsea față d
 desktop: pe Acasă rândurile „Cele mai apreciate” și cele pe genuri (fiecare titlu o
 singură dată), paginile Filme și Seriale cu genuri, 👍/👎 pe titlu (scrise în gusturile
 profilului, deci schimbă și recomandările de pe calculator), „Mai multe ca acesta”, iar
-în Setări Stocarea (cât ocupă filmele, golirea lor) și Confidențialitatea (adresa IP).*
+în Setări Stocarea (cât ocupă filmele, golirea lor) și Confidențialitatea (adresa IP).
+Înainte de film, dacă telefonul nu are un VPN pornit, un ecran spune ce se vede din
+afară și lasă omul să se întoarcă, să pornească oricum sau să nu mai fie întrebat
+(comutatorul e și în Confidențialitate). Torrentul pornește abia după alegere. Un
+workflow construiește APK-ul de test la fiecare push.*
 
 ## Întrebări deschise
 
@@ -91,3 +95,5 @@ profilului, deci schimbă și recomandările de pe calculator), „Mai multe ca 
   (`home_mix.rs`, `home_order.rs`). Logica stă în `crates/app`, legată de GPUI; o mutăm
   într-un crate comun când telefonul are nevoie de ea, în loc s-o copiem.
 - Unde stau filmele descărcate: în memoria aplicației sau pe cardul SD.
+- Un proxy SOCKS5 sau un fișier WireGuard pus în Setări, ca doar torrentele să treacă
+  prin VPN-ul omului, ca „Prin VPN” și „Prin proxy SOCKS5” de pe desktop.

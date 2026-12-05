@@ -138,6 +138,11 @@
     <string name="your_ip">Ваш IP-адрес: %s</string>
     <string name="ip_note">Этот адрес видят источники и другие участники торрента. На телефоне у Noctura нет VPN: чтобы скрыть адрес, включите VPN-приложение перед фильмом.</string>
     <string name="ip_unknown">Сейчас не удаётся проверить IP-адрес.</string>
+    <string name="vpn_title">VPN не включён</string>
+    <string name="vpn_text">Пока идёт фильм, Noctura отправляет его части другим участникам торрента, и они видят ваш IP-адрес. Компании, которые следят за торрентами, могут отправить вашему интернет-провайдеру уведомление о нарушении авторских прав, даже если вы смотрели всего несколько секунд. Включите VPN-приложение перед фильмом, чтобы скрыть адрес.</string>
+    <string name="vpn_play">Всё равно смотреть</string>
+    <string name="vpn_never">Больше не спрашивать</string>
+    <string name="vpn_ask">Спрашивать перед фильмом без VPN</string>
     <plurals name="seasons">
         <item quantity="one">%d сезон</item>
         <item quantity="few">%d сезона</item>

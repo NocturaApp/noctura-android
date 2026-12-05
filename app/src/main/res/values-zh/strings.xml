@@ -138,6 +138,11 @@
     <string name="your_ip">你的 IP 地址：%s</string>
     <string name="ip_note">来源和种子里的其他人能看到这个地址。手机上的 Noctura 没有 VPN：如果想隐藏它，请在看片前打开一个 VPN 应用。</string>
     <string name="ip_unknown">现在无法查询 IP 地址。</string>
+    <string name="vpn_title">未开启 VPN</string>
+    <string name="vpn_text">播放影片时，Noctura 会把影片的片段发送给种子里的其他人，他们能看到你的 IP 地址。监控种子的公司可能会向你的网络服务商发送版权通知，即使你只看了几秒钟。请在看片前打开 VPN 应用来隐藏你的地址。</string>
+    <string name="vpn_play">仍然播放</string>
+    <string name="vpn_never">不再询问</string>
+    <string name="vpn_ask">没有 VPN 时在看片前询问</string>
     <plurals name="seasons">
         <item quantity="other">%d 季</item>
     </plurals>

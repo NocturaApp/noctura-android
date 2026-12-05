@@ -138,6 +138,11 @@
     <string name="your_ip">Alamat IP Anda: %s</string>
     <string name="ip_note">Sumber dan orang lain di torrent melihat alamat ini. Di ponsel Noctura tidak punya VPN: untuk menyembunyikannya, nyalakan aplikasi VPN sebelum film.</string>
     <string name="ip_unknown">Alamat IP tidak bisa diperiksa sekarang.</string>
+    <string name="vpn_title">Tidak ada VPN yang aktif</string>
+    <string name="vpn_text">Selama film diputar, Noctura mengirim potongan film ke orang lain di torrent, dan mereka melihat alamat IP Anda. Perusahaan yang memantau torrent bisa mengirim pemberitahuan hak cipta ke penyedia internet Anda, meskipun Anda hanya menonton beberapa detik. Nyalakan aplikasi VPN sebelum film untuk menyembunyikan alamat Anda.</string>
+    <string name="vpn_play">Tetap putar</string>
+    <string name="vpn_never">Jangan tanya lagi</string>
+    <string name="vpn_ask">Tanya sebelum film tanpa VPN</string>
     <plurals name="seasons">
         <item quantity="other">%d musim</item>
     </plurals>

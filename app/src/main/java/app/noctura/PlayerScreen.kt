@@ -2,6 +2,7 @@
 // PlayerFilm). „Altă sursă” și „Episodul următor” pornesc alt film în același
 // ecran: mpv e unul singur pe toată aplicația, deci nu putem deschide încă un
 // player peste acesta. Suprafața rămâne aceeași de la un film la altul.
+// Fără VPN, înainte de primul film apare întâi avertismentul (VpnWarning).
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -14,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import uniffi.noctura_mobile.Progress
 import uniffi.noctura_mobile.SubtitleFile
 import androidx.compose.runtime.getValue
@@ -40,8 +42,19 @@ fun PlayerScreen(first: PlayRequest, mpv: Mpv, onExit: () -> Unit) {
         mpv.stop()
         request = next
     }
+    // Fără VPN întrebăm o dată, la deschidere; altă sursă sau episodul următor nu mai întreabă.
+    val context = LocalContext.current
+    var cleared by remember { mutableStateOf(vpnOn(context) || !askWithoutVpn(context)) }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         MpvSurface(mpv, Modifier.fillMaxSize())
-        key(request) { PlayerFilm(request, mpv, onExit, switch) }
+        if (cleared) {
+            key(request) { PlayerFilm(request, mpv, onExit, switch) }
+        } else {
+            VpnWarning(
+                onPlay = { cleared = true },
+                onNever = { setAskWithoutVpn(context, false); cleared = true },
+                onBack = onExit,
+            )
+        }
     }
 }

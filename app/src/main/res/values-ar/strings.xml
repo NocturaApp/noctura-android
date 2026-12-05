@@ -138,6 +138,11 @@
     <string name="your_ip">عنوان IP الخاص بك: %s</string>
     <string name="ip_note">ترى المصادر والآخرون في التورنت هذا العنوان. لا يوجد VPN في Noctura على الهاتف: لإخفائه شغّل تطبيق VPN قبل الفيلم.</string>
     <string name="ip_unknown">لا يمكن التحقق من عنوان IP الآن.</string>
+    <string name="vpn_title">لا يوجد VPN مُفعّل</string>
+    <string name="vpn_text">أثناء تشغيل الفيلم يرسل Noctura أجزاءً منه إلى الآخرين في التورنت، ويرون عنوان IP الخاص بك. يمكن للشركات التي تراقب التورنت أن ترسل إلى مزوّد الإنترنت لديك إشعار حقوق نشر، حتى لو شاهدت بضع ثوانٍ فقط. شغّل تطبيق VPN قبل الفيلم لإخفاء عنوانك.</string>
+    <string name="vpn_play">تشغيل على أي حال</string>
+    <string name="vpn_never">لا تسأل مرة أخرى</string>
+    <string name="vpn_ask">اسأل قبل فيلم بدون VPN</string>
     <plurals name="seasons">
         <item quantity="zero">%d مواسم</item>
         <item quantity="one">موسم واحد</item>

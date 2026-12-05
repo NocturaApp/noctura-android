@@ -1,10 +1,21 @@
 // Setări → Stocare și Confidențialitate, ca pe desktop: cât ocupă filmele
 // descărcate (și golirea lor) și adresa IP pe care o văd ceilalți din torrent.
-// Pe telefon nu există VPN în Noctura, deci nota spune ce poate face omul.
+// Pe telefon nu există VPN în Noctura, deci nota spune ce poate face omul, iar
+// comutatorul de jos repornește întrebarea dinaintea filmului (VpnCheck.kt).
 package app.noctura
 
 import android.text.format.Formatter
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -34,5 +45,21 @@ fun PrivacySection(state: SettingsState) {
         }
         Text(line, color = Noctura.Text)
         SettingsNoteText(stringResource(R.string.ip_note))
+        AskWithoutVpn()
+    }
+}
+
+/// Repornește întrebarea dinaintea filmului, oprită cu „Nu mai întreba”.
+@Composable
+private fun AskWithoutVpn() {
+    val context = LocalContext.current
+    var ask by remember { mutableStateOf(askWithoutVpn(context)) }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.vpn_ask), color = Noctura.Text, modifier = Modifier.weight(1f))
+        Switch(
+            checked = ask,
+            onCheckedChange = { ask = it; setAskWithoutVpn(context, it) },
+            colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = Noctura.Accent),
+        )
     }
 }

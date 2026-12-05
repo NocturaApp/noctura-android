@@ -138,6 +138,11 @@
     <string name="your_ip">আপনার IP ঠিকানা: %s</string>
     <string name="ip_note">উৎস আর টরেন্টের অন্যরা এই ঠিকানা দেখে। ফোনে Noctura-র VPN নেই: লুকাতে চাইলে সিনেমার আগে একটি VPN অ্যাপ চালু করুন।</string>
     <string name="ip_unknown">এখন IP ঠিকানা যাচাই করা যাচ্ছে না।</string>
+    <string name="vpn_title">কোনো VPN চালু নেই</string>
+    <string name="vpn_text">সিনেমা চলার সময় Noctura তার অংশ টরেন্টের অন্যদের পাঠায়, আর তারা আপনার IP ঠিকানা দেখে। যে কোম্পানিগুলো টরেন্ট নজরে রাখে, তারা আপনার ইন্টারনেট সরবরাহকারীকে কপিরাইট নোটিশ পাঠাতে পারে, এমনকি আপনি মাত্র কয়েক সেকেন্ড দেখলেও। ঠিকানা লুকাতে সিনেমার আগে একটি VPN অ্যাপ চালু করুন।</string>
+    <string name="vpn_play">তবুও চালান</string>
+    <string name="vpn_never">আর জিজ্ঞেস করবেন না</string>
+    <string name="vpn_ask">VPN ছাড়া সিনেমার আগে জিজ্ঞেস করুন</string>
     <plurals name="seasons">
         <item quantity="one">%d সিজন</item>
         <item quantity="other">%d সিজন</item>

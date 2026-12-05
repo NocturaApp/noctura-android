@@ -138,6 +138,11 @@
     <string name="your_ip">Adresa ta IP: %s</string>
     <string name="ip_note">Sursele și ceilalți din torrent văd adresa asta. Pe telefon Noctura nu are VPN: dacă vrei s-o ascunzi, pornește o aplicație VPN înainte de film.</string>
     <string name="ip_unknown">Adresa IP nu se poate afla acum.</string>
+    <string name="vpn_title">Nu ai un VPN pornit</string>
+    <string name="vpn_text">Cât merge filmul, Noctura trimite bucăți din el celorlalți din torrent, iar ei îți văd adresa IP. Firmele care urmăresc torrentele pot trimite furnizorului tău de internet o notificare de copyright, chiar dacă te uiți doar câteva secunde. Pornește o aplicație VPN înainte de film ca să-ți ascunzi adresa.</string>
+    <string name="vpn_play">Redă oricum</string>
+    <string name="vpn_never">Nu mai întreba</string>
+    <string name="vpn_ask">Întreabă înainte de un film fără VPN</string>
     <plurals name="seasons">
         <item quantity="one">%d sezon</item>
         <item quantity="few">%d sezoane</item>

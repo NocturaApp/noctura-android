@@ -1,0 +1,25 @@
+# Uneltele pentru build, comune pentru build.yml și release.yml: Java 17,
+# SDK-ul și NDK-ul Android, Rust cu cele două ținte (telefoane arm64 și
+# emulatorul x86_64) și cargo-ndk, care construiește miezul Rust pentru ele.
+name: setup
+description: Java, Android SDK and NDK, Rust and cargo-ndk
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+    - uses: android-actions/setup-android@v3
+    - name: NDK
+      shell: bash
+      run: sdkmanager "ndk;27.2.12479018"
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: aarch64-linux-android,x86_64-linux-android
+    - uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: core
+    - name: cargo-ndk
+      shell: bash
+      run: cargo install cargo-ndk --locked

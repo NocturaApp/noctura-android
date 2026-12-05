@@ -28,7 +28,9 @@ class Mpv(context: Context) : MPVLib.EventObserver {
 
     init {
         MPVLib.create(context)
-        // Folderul cu fontul subtitrărilor (vezi MpvFont.kt).
+        // Folderul cu fontul subtitrărilor (vezi MpvFont.kt). Fără `config`,
+        // libmpv nu se uită deloc în folder, deci nici la font.
+        MPVLib.setOptionString("config", "yes")
         MPVLib.setOptionString("config-dir", mpvConfigDir(context))
         MPVLib.setOptionString("vo", "gpu")
         MPVLib.setOptionString("gpu-context", "android")

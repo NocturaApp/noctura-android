@@ -138,6 +138,11 @@
     <string name="your_ip">آپ کا IP ایڈریس: %s</string>
     <string name="ip_note">ذرائع اور ٹورینٹ کے دوسرے لوگ یہ ایڈریس دیکھتے ہیں۔ فون پر Noctura میں VPN نہیں: اسے چھپانا ہو تو فلم سے پہلے کوئی VPN ایپ چلائیں۔</string>
     <string name="ip_unknown">ابھی IP ایڈریس نہیں جانچا جا سکتا۔</string>
+    <string name="vpn_title">کوئی VPN آن نہیں ہے</string>
+    <string name="vpn_text">فلم چلتے وقت Noctura اس کے حصے ٹورینٹ کے دوسرے لوگوں کو بھیجتا ہے، اور وہ آپ کا IP ایڈریس دیکھتے ہیں۔ ٹورینٹ پر نظر رکھنے والی کمپنیاں آپ کے انٹرنیٹ فراہم کنندہ کو کاپی رائٹ نوٹس بھیج سکتی ہیں، چاہے آپ نے صرف چند سیکنڈ دیکھا ہو۔ اپنا ایڈریس چھپانے کے لیے فلم سے پہلے کوئی VPN ایپ آن کریں۔</string>
+    <string name="vpn_play">پھر بھی چلائیں</string>
+    <string name="vpn_never">دوبارہ نہ پوچھیں</string>
+    <string name="vpn_ask">VPN کے بغیر فلم سے پہلے پوچھیں</string>
     <plurals name="seasons">
         <item quantity="one">%d سیزن</item>
         <item quantity="other">%d سیزن</item>

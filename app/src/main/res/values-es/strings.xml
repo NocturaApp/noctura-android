@@ -138,6 +138,11 @@
     <string name="your_ip">Tu dirección IP: %s</string>
     <string name="ip_note">Las fuentes y las demás personas del torrent ven esta dirección. En el teléfono Noctura no tiene VPN: si quieres ocultarla, activa una app de VPN antes de la película.</string>
     <string name="ip_unknown">Ahora no se puede comprobar la dirección IP.</string>
+    <string name="vpn_title">No tienes ninguna VPN activa</string>
+    <string name="vpn_text">Mientras se reproduce la película, Noctura envía partes de ella a otras personas del torrent, y ellas ven tu dirección IP. Las empresas que vigilan los torrents pueden enviar a tu proveedor de internet un aviso de copyright, aunque solo mires unos segundos. Activa una app de VPN antes de la película para ocultar tu dirección.</string>
+    <string name="vpn_play">Reproducir igualmente</string>
+    <string name="vpn_never">No volver a preguntar</string>
+    <string name="vpn_ask">Preguntar antes de una película sin VPN</string>
     <plurals name="seasons">
         <item quantity="one">%d temporada</item>
         <item quantity="many">%d temporadas</item>

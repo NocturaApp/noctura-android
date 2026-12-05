@@ -138,6 +138,11 @@
     <string name="your_ip">あなたの IP アドレス：%s</string>
     <string name="ip_note">ソースやトレントの他の人にはこのアドレスが見えます。スマホ版 Noctura には VPN がありません。隠したい場合は、映画の前に VPN アプリをオンにしてください。</string>
     <string name="ip_unknown">今は IP アドレスを確認できません。</string>
+    <string name="vpn_title">VPN がオンになっていません</string>
+    <string name="vpn_text">映画の再生中、Noctura は映画の一部をトレントの他の人に送信し、相手にはあなたの IP アドレスが見えます。トレントを監視している企業は、数秒しか見ていなくても、あなたのインターネット事業者に著作権侵害の通知を送ることがあります。アドレスを隠すには、映画の前に VPN アプリをオンにしてください。</string>
+    <string name="vpn_play">このまま再生</string>
+    <string name="vpn_never">今後は確認しない</string>
+    <string name="vpn_ask">VPN なしで映画を見る前に確認する</string>
     <plurals name="seasons">
         <item quantity="other">%dシーズン</item>
     </plurals>

@@ -1,0 +1,24 @@
+# La fiecare push pe main: testele miezului Rust și un APK de probă, ca un
+# build stricat să se vadă imediat, nu abia la tag. APK-ul rămâne ca artifact
+# al rulării (nesemnat pentru release, deci doar pentru încercări).
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Core tests
+        run: cd core && cargo test
+      - name: Build
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noctura-android-debug
+          path: app/build/outputs/apk/debug/app-debug.apk

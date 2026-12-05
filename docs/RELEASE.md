@@ -15,25 +15,14 @@ mai mare decât cel dinainte.
 ## Cheia de semnare (o singură dată)
 
 Android acceptă o actualizare doar dacă e semnată cu aceeași cheie ca versiunea
-instalată. Cheia se face o singură dată, pe calculatorul tău, și se păstrează
-bine: pierdută, oamenii trebuie să dezinstaleze aplicația ca să primească
-versiunea nouă.
+instalată. Cheia se face o singură dată, pe calculatorul tău:
 
 ```sh
-keytool -genkeypair -v -keystore noctura.jks -alias noctura \
-    -keyalg RSA -keysize 4096 -validity 36500
+sh scripts/make-signing-key.sh
 ```
 
-`keytool` cere o parolă și câteva date (numele pot rămâne goale). Apoi pune
-cheia și parolele în secretele repo-ului; `gh` le cere fără să apară pe ecran:
-
-```sh
-base64 -i noctura.jks | gh secret set NOCTURA_KEYSTORE_BASE64 -R NocturaApp/noctura-android
-gh secret set NOCTURA_KEYSTORE_PASSWORD -R NocturaApp/noctura-android
-gh secret set NOCTURA_KEY_ALIAS -R NocturaApp/noctura-android --body noctura
-gh secret set NOCTURA_KEY_PASSWORD -R NocturaApp/noctura-android
-```
-
-Fără un `-keypass` separat, parola cheii e aceeași cu a fișierului.
-Păstrează `noctura.jks` și parola în afara repo-ului, de exemplu într-un manager
-de parole; `.gitignore` oprește oricum fișierele `.jks`.
+Scriptul face cheia cu o parolă aleatoare, o pune în secretele repo-ului (cu
+`gh`) și lasă cheia și parola în `~/Documents/noctura-signing`. Păstrează folderul
+acela bine, de exemplu și într-un manager de parole: pierdută, oamenii trebuie să
+dezinstaleze aplicația ca să primească versiunea nouă. `.gitignore` oprește
+oricum fișierele `.jks`.
