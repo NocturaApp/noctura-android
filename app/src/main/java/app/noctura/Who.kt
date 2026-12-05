@@ -8,6 +8,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Profile
 import uniffi.noctura_mobile.addProfile
+import uniffi.noctura_mobile.editProfile
+import uniffi.noctura_mobile.removeProfile
 import uniffi.noctura_mobile.chooseProfile
 import uniffi.noctura_mobile.setPicture
 import uniffi.noctura_mobile.profiles
@@ -49,9 +51,19 @@ suspend fun pick(who: Who, profile: Profile) {
     who.current = profile
 }
 
-/// Profilul nou ajunge și pe server, ca să apară imediat și pe calculator.
-suspend fun addNewProfile(who: Who, name: String) {
-    withContext(Dispatchers.IO) { addProfile(name); syncNow() }
+/// Profilul nou sau schimbat ajunge și pe server, ca să apară imediat și pe calculator.
+suspend fun saveProfile(who: Who, draft: ProfileDraft) {
+    withContext(Dispatchers.IO) {
+        if (draft.uid.isEmpty()) addProfile(draft.name, draft.kids, draft.pin, draft.picture)
+        else editProfile(draft.uid, draft.name, draft.kids, draft.pin, draft.picture)
+        syncNow()
+    }
+    refreshProfiles(who)
+}
+
+/// Dacă era profilul de acum, `refreshProfiles` nu-l mai găsește și apare „Cine se uită?”.
+suspend fun deleteProfile(who: Who, uid: String) {
+    withContext(Dispatchers.IO) { removeProfile(uid); syncNow() }
     refreshProfiles(who)
 }
 

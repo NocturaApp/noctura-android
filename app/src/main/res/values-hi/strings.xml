@@ -269,4 +269,14 @@
     <string name="you_stopped_at">आप %1$s पर रुके थे</string>
     <string name="search_try">यह खोजकर देखें</string>
     <string name="search_sources">%2$d में से %1$d स्रोतों ने जवाब दिया</string>
+    <string name="edit">संपादित करें</string>
+    <string name="done">हो गया</string>
+    <string name="edit_profile">प्रोफ़ाइल संपादित करें</string>
+    <string name="kids_profile">बच्चों की प्रोफ़ाइल</string>
+    <string name="kids_profile_note">केवल एनिमेशन और पारिवारिक टाइटल</string>
+    <string name="pin_optional">PIN (वैकल्पिक)</string>
+    <string name="pin_note">प्रोफ़ाइल में जाते समय पूछा जाता है। न चाहें तो खाली छोड़ें।</string>
+    <string name="delete_profile">प्रोफ़ाइल हटाएँ</string>
+    <string name="delete_profile_ask">%1$s हटाएँ? इस फ़ोन पर उनकी सूची, इतिहास और पसंद भी हट जाएँगे।</string>
+    <string name="genre_series">%1$s सीरीज़</string>
 </resources>

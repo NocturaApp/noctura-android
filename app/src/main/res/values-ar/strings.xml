@@ -273,4 +273,14 @@
     <string name="you_stopped_at">توقفت عند %1$s</string>
     <string name="search_try">جرّب البحث عن</string>
     <string name="search_sources">استجابت %1$d من %2$d مصادر</string>
+    <string name="edit">تعديل</string>
+    <string name="done">تم</string>
+    <string name="edit_profile">تعديل الملف الشخصي</string>
+    <string name="kids_profile">ملف شخصي للأطفال</string>
+    <string name="kids_profile_note">الرسوم المتحركة والأعمال العائلية فقط</string>
+    <string name="pin_optional">رمز PIN (اختياري)</string>
+    <string name="pin_note">يُطلب عند الدخول إلى الملف. اتركه فارغًا إن لم ترغب.</string>
+    <string name="delete_profile">حذف الملف الشخصي</string>
+    <string name="delete_profile_ask">حذف %1$s؟ ستُحذف قائمته وسجله وأذواقه على هذا الهاتف أيضًا.</string>
+    <string name="genre_series">مسلسلات: %1$s</string>
 </resources>

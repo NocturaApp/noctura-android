@@ -269,4 +269,14 @@
     <string name="you_stopped_at">Du warst bei %1$s</string>
     <string name="search_try">Versuch mal</string>
     <string name="search_sources">%1$d von %2$d Quellen haben geantwortet</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="done">Fertig</string>
+    <string name="edit_profile">Profil bearbeiten</string>
+    <string name="kids_profile">Kinderprofil</string>
+    <string name="kids_profile_note">Nur Animation und Familientitel</string>
+    <string name="pin_optional">PIN (optional)</string>
+    <string name="pin_note">Wird beim Öffnen des Profils abgefragt. Leer lassen für keinen.</string>
+    <string name="delete_profile">Profil löschen</string>
+    <string name="delete_profile_ask">%1$s löschen? Liste, Verlauf und Vorlieben auf diesem Telefon verschwinden mit.</string>
+    <string name="genre_series">Serien: %1$s</string>
 </resources>

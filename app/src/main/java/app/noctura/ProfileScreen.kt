@@ -1,6 +1,7 @@
 // Fila Profil, ca „Netflix-ul meu” de pe telefon: avatarul mare al celui care
 // se uită (atins, schimbă desenul), numele și „Schimbă profilul”, legăturile
-// spre istoric, „Lista mea” și setări, apoi profilurile casei și Noctura Server.
+// spre istoric, „Lista mea” și setări, apoi profilurile casei (atinse, se
+// schimbă) și Noctura Server. Un profil „Copii” nu face și nu schimbă profiluri.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -37,7 +38,9 @@ import androidx.compose.runtime.setValue
 @Composable
 fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit, onSetup: () -> Unit) {
     val scope = rememberCoroutineScope()
-    var adding by remember { mutableStateOf(false) }
+    val editor = remember { ProfileEditor() }
+    // Copiii nu fac profiluri, nu refac configurarea și nu leagă serverul, ca pe desktop.
+    val kids = who.current?.kids == true
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding()) {
         who.current?.let { current ->
             item { Me(current, onPicture = { scope.launch { changePicture(who, current, it) } }, onSwitch = { who.current = null }) }
@@ -48,25 +51,25 @@ fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit, onSetup
                 LinkRow(painterResource(R.drawable.ic_history), stringResource(R.string.watch_history)) { onPage(Page.History) }
                 LinkRow(rememberVectorPainter(Icons.AutoMirrored.Filled.List), stringResource(R.string.my_list)) { onPage(Page.MyList) }
                 LinkRow(rememberVectorPainter(Icons.Outlined.Settings), stringResource(R.string.settings)) { onPage(Page.Settings) }
-                LinkRow(rememberVectorPainter(Icons.Outlined.Refresh), stringResource(R.string.setup_redo), onSetup)
+                if (!kids) LinkRow(rememberVectorPainter(Icons.Outlined.Refresh), stringResource(R.string.setup_redo), onSetup)
             }
         }
-        item {
+        if (!kids) item {
             SectionCard(stringResource(R.string.profiles)) {
                 LazyRow {
-                    // Alt profil se alege din „Cine se uită?”, unde se cere și PIN-ul.
-                    items(who.profiles ?: emptyList()) { profile -> ProfileTile(profile, size = 60.dp) { who.current = null } }
-                    item { AddTile(60.dp) { adding = true } }
+                    // Alt profil se alege cu „Schimbă profilul”; aici doar se schimbă.
+                    items(who.profiles ?: emptyList()) { profile -> ProfileTile(profile, size = 60.dp) { editor.edit(profile) } }
+                    item { AddTile(60.dp) { editor.new(who) } }
                 }
             }
         }
-        item {
+        if (!kids) item {
             SectionCard("Noctura Server") {
                 ServerSection(server, onSynced = { scope.launch { refreshProfiles(who) } })
             }
         }
     }
-    if (adding) AddProfileDialog(onClose = { adding = false }, onAdd = { scope.launch { addNewProfile(who, it) } })
+    ProfileEditorDialogs(editor, who)
 }
 
 @Composable

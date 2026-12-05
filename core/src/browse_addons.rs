@@ -23,6 +23,10 @@ pub struct BrowseSource {
 #[uniffi::export]
 pub fn browse_sources(kind: String) -> Vec<BrowseSource> {
     let mut found = Vec::new();
+    // Cataloagele add-on-urilor n-au genuri sigure: la copii nu le arătăm.
+    if crate::kids::is_kids() {
+        return found;
+    }
     for addon in crate::addons_store::load() {
         if addon.link == crate::cinemeta::LINK {
             continue;

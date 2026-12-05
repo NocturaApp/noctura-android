@@ -268,4 +268,14 @@
     <string name="you_stopped_at">你看到了 %1$s</string>
     <string name="search_try">试试搜索</string>
     <string name="search_sources">%2$d 个来源中有 %1$d 个已响应</string>
+    <string name="edit">编辑</string>
+    <string name="done">完成</string>
+    <string name="edit_profile">编辑个人资料</string>
+    <string name="kids_profile">儿童个人资料</string>
+    <string name="kids_profile_note">仅动画和家庭影片</string>
+    <string name="pin_optional">PIN（可选）</string>
+    <string name="pin_note">进入此个人资料时需要输入。留空则不设置。</string>
+    <string name="delete_profile">删除个人资料</string>
+    <string name="delete_profile_ask">删除 %1$s？此手机上的列表、历史和喜好也会一并删除。</string>
+    <string name="genre_series">%1$s剧集</string>
 </resources>

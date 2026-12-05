@@ -268,4 +268,14 @@
     <string name="you_stopped_at">Kamu berhenti di %1$s</string>
     <string name="search_try">Coba cari</string>
     <string name="search_sources">%1$d dari %2$d sumber menjawab</string>
+    <string name="edit">Edit</string>
+    <string name="done">Selesai</string>
+    <string name="edit_profile">Edit profil</string>
+    <string name="kids_profile">Profil anak-anak</string>
+    <string name="kids_profile_note">Hanya animasi dan judul keluarga</string>
+    <string name="pin_optional">PIN (opsional)</string>
+    <string name="pin_note">Diminta saat masuk ke profil. Kosongkan jika tidak perlu.</string>
+    <string name="delete_profile">Hapus profil</string>
+    <string name="delete_profile_ask">Hapus %1$s? Daftar, riwayat, dan seleranya di ponsel ini ikut terhapus.</string>
+    <string name="genre_series">Serial %1$s</string>
 </resources>

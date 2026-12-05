@@ -2,7 +2,8 @@
 // recomandările lui), cu aceleași dale și aceeași fereastră ca în fila Profil.
 // Vine după „Ce-ți place?”, ca gusturile alese acolo să rămână ale profilului cu
 // care s-a intrat. Dedesubt, legarea cu Noctura Server, pentru cine are Noctura
-// pe calculator: atunci profilurile de acolo apar și aici.
+// pe calculator: atunci profilurile de acolo apar și aici. Un profil atins se
+// poate schimba: copii, PIN, avatar.
 package app.noctura
 
 import androidx.compose.foundation.layout.Arrangement
@@ -28,15 +29,15 @@ import kotlinx.coroutines.launch
 @Composable
 fun SetupViewers(who: Who, server: ServerState) {
     val scope = rememberCoroutineScope()
-    var adding by remember { mutableStateOf(false) }
+    val editor = remember { ProfileEditor() }
     SetupPage {
         SetupHeading(stringResource(R.string.setup_who_title), stringResource(R.string.setup_who_note))
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-            for (profile in who.profiles ?: emptyList()) ProfileTile(profile, size = 80.dp) {}
-            AddTile(80.dp) { adding = true }
+            for (profile in who.profiles ?: emptyList()) ProfileTile(profile, size = 80.dp) { editor.edit(profile) }
+            AddTile(80.dp) { editor.new(who) }
         }
         Text("Noctura Server", color = Noctura.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 28.dp, bottom = 6.dp))
         ServerSection(server, onSynced = { scope.launch { refreshProfiles(who) } })
     }
-    if (adding) AddProfileDialog(onClose = { adding = false }, onAdd = { scope.launch { addNewProfile(who, it) } })
+    ProfileEditorDialogs(editor, who)
 }

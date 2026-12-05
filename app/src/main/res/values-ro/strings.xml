@@ -270,4 +270,14 @@
     <string name="you_stopped_at">Ai rămas la %1$s</string>
     <string name="search_try">Încearcă să cauți</string>
     <string name="search_sources">Au răspuns %1$d din %2$d surse</string>
+    <string name="edit">Editează</string>
+    <string name="done">Gata</string>
+    <string name="edit_profile">Schimbă profilul</string>
+    <string name="kids_profile">Profil pentru copii</string>
+    <string name="kids_profile_note">Doar animații și titluri de familie</string>
+    <string name="pin_optional">PIN (opțional)</string>
+    <string name="pin_note">Se cere la intrarea în profil. Lasă-l gol dacă nu vrei.</string>
+    <string name="delete_profile">Șterge profilul</string>
+    <string name="delete_profile_ask">Ștergi profilul %1$s? Pleacă și lista, istoricul și gusturile lui de pe acest telefon.</string>
+    <string name="genre_series">Seriale: %1$s</string>
 </resources>

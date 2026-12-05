@@ -268,4 +268,14 @@
     <string name="you_stopped_at">%1$s で停止中</string>
     <string name="search_try">こちらを検索</string>
     <string name="search_sources">%2$d 件中 %1$d 件のソースが応答</string>
+    <string name="edit">編集</string>
+    <string name="done">完了</string>
+    <string name="edit_profile">プロフィールを編集</string>
+    <string name="kids_profile">キッズ用プロフィール</string>
+    <string name="kids_profile_note">アニメとファミリー作品のみ</string>
+    <string name="pin_optional">PIN（任意）</string>
+    <string name="pin_note">プロフィールに入るときに求められます。不要なら空欄のままに。</string>
+    <string name="delete_profile">プロフィールを削除</string>
+    <string name="delete_profile_ask">%1$s を削除しますか？この端末のリスト、履歴、好みも消えます。</string>
+    <string name="genre_series">%1$sシリーズ</string>
 </resources>

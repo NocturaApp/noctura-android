@@ -39,6 +39,9 @@ private fun rowName(code: String): String? {
     val (kind, name) = code.split(":", limit = 2).takeIf { it.size == 2 } ?: return null
     return when (kind) {
         "genre" -> genreName(name)
+        // Rândurile profilului „Copii” (`kids.rs`).
+        "rated_genre" -> text(R.string.top_rated, genreName(name))
+        "series_genre" -> text(R.string.genre_series, genreName(name))
         "because" -> text(R.string.because_watched, name)
         "with" -> text(R.string.with_person, name)
         "by" -> text(R.string.directed_by, name)

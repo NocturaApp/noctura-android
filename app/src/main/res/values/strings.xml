@@ -269,4 +269,14 @@
     <string name="you_stopped_at">You stopped at %1$s</string>
     <string name="search_try">Try searching</string>
     <string name="search_sources">%1$d of %2$d sources answered</string>
+    <string name="edit">Edit</string>
+    <string name="done">Done</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="kids_profile">Profile for kids</string>
+    <string name="kids_profile_note">Only animation and family titles</string>
+    <string name="pin_optional">PIN (optional)</string>
+    <string name="pin_note">Asked when entering the profile. Leave it empty for none.</string>
+    <string name="delete_profile">Delete profile</string>
+    <string name="delete_profile_ask">Delete %1$s? Their list, history and tastes on this phone go with it.</string>
+    <string name="genre_series">%1$s series</string>
 </resources>

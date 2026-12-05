@@ -3,15 +3,12 @@
 //! forma desktopului (`kind = "profile"`, cheia e uid-ul), ca un profil făcut
 //! pe telefon să apară și pe calculator.
 
-use std::collections::hash_map::RandomState;
-use std::hash::{BuildHasher, Hasher};
+use serde_json::Value;
 
-use serde_json::{Value, json};
-
-use crate::store::{Item, Store, now_ms, with_store};
+use crate::store::{Item, Store, with_store};
 
 /// Aceleași culori, în aceeași ordine, ca `who_colors.rs` de pe desktop.
-const COLORS: [u32; 6] = [0x3B5BA9, 0xE5484D, 0x2F9E6E, 0xC27C0E, 0x8E4EC6, 0x0E8A9E];
+pub const COLORS: [u32; 6] = [0x3B5BA9, 0xE5484D, 0x2F9E6E, 0xC27C0E, 0x8E4EC6, 0x0E8A9E];
 
 /// Numele profilului făcut singur la prima pornire.
 pub const FIRST: &str = "Eu";
@@ -33,17 +30,12 @@ pub struct Profile {
 pub fn profiles() -> Vec<Profile> {
     with_store(|store| {
         if live(store).is_empty() {
-            add(store, FIRST);
+            crate::profiles_edit::add(store, FIRST, false, "", "");
         }
         let mut list: Vec<Profile> = live(store).into_iter().map(profile).collect();
         list.sort_by_key(|profile| profile.name.to_lowercase());
         list
     })
-}
-
-#[uniffi::export]
-pub fn add_profile(name: String) {
-    with_store(|store| add(store, name.trim()));
 }
 
 /// PIN-ul e text simplu, comparat pe telefon, exact ca pe desktop.
@@ -81,12 +73,6 @@ pub fn live(store: &Store) -> Vec<&Item> {
     all.into_iter().filter(|item| item.body["gone"] != Value::Bool(true)).collect()
 }
 
-fn add(store: &mut Store, name: &str) {
-    let color = live(store).len() % COLORS.len();
-    let body = json!({ "name": name, "color": color, "kids": false, "pin": "", "picture": "", "gone": false });
-    store.put("profile", &new_uid(), body);
-}
-
 fn profile(item: &Item) -> Profile {
     let body = &item.body;
     let color = body["color"].as_u64().unwrap_or(0) as usize % COLORS.len();
@@ -100,13 +86,6 @@ fn profile(item: &Item) -> Profile {
     }
 }
 
-fn pin_of(body: &Value) -> &str {
+pub fn pin_of(body: &Value) -> &str {
     body["pin"].as_str().unwrap_or("").trim()
-}
-
-/// 16 cifre hexa, ca uid-urile de pe desktop.
-fn new_uid() -> String {
-    let mut hasher = RandomState::new().build_hasher();
-    hasher.write_i64(now_ms());
-    format!("{:016x}", hasher.finish())
 }

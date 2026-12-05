@@ -1,7 +1,7 @@
 //! Rândurile de pe Acasă, ca pe desktop (`home_build.rs`): cele populare și cele
 //! bine notate de la Cinemeta, „Recomandate pentru tine”, „Pentru că ai văzut X”,
 //! actorii și regizorii preferați, perioadele, genurile și cataloagele
-//! add-on-urilor. Fiecare rând are o greutate (cât îi place omului ce e în el),
+//! add-on-urilor (la un profil „Copii”, doar categoriile lor, `kids.rs`). Fiecare rând are o greutate (cât îi place omului ce e în el),
 //! iar `home_order.rs` le ordonează cu puțin noroc, altul la fiecare încărcare.
 
 use std::collections::HashMap;
@@ -32,6 +32,26 @@ pub fn home_rows() -> Vec<Row> {
     let touched = touched();
     let notes: HashMap<_, _> = touched.iter().map(|one| (one.note.id.clone(), one.note.clone())).collect();
     let taste = Taste { profile: profile(&touched, &start_taste(), now), notes };
+    let kids = crate::kids::is_kids();
+    let wanted = if kids { crate::kids::kids_wanted() } else { all_wanted(&taste, seed) };
+    let mut found = merged(fetch_films(wanted));
+    if kids {
+        found = crate::kids::kids_only(found);
+    }
+    if found.is_empty() {
+        return Vec::new();
+    }
+    let pool = pool_of(&found);
+    let mut shelves = catalog_shelves(found, &taste, seed);
+    let films = recommended(&pool, &taste, seed);
+    shelves.push(Shelf { title: "recommended".into(), films, weight: 1.5 });
+    shelves.extend(because_shelves(&pool, &touched, &taste, seed, now));
+    shelves.extend(people_shelves(&pool, &taste, seed));
+    ordered(shelves, seed)
+}
+
+/// Populare, bine notate, genurile, anii plăcuți și cataloagele add-on-urilor.
+fn all_wanted(taste: &Taste, seed: u64) -> Vec<Wanted> {
     let mut wanted = vec![
         Wanted::top("popular_movies", "movie", ""),
         Wanted::top("popular_series", "series", ""),
@@ -45,15 +65,5 @@ pub fn home_rows() -> Vec<Row> {
         wanted.push(Wanted::year(year));
     }
     wanted.extend(addon_wanted());
-    let found = merged(fetch_films(wanted));
-    if found.is_empty() {
-        return Vec::new();
-    }
-    let pool = pool_of(&found);
-    let mut shelves = catalog_shelves(found, &taste, seed);
-    let films = recommended(&pool, &taste, seed);
-    shelves.push(Shelf { title: "recommended".into(), films, weight: 1.5 });
-    shelves.extend(because_shelves(&pool, &touched, &taste, seed, now));
-    shelves.extend(people_shelves(&pool, &taste, seed));
-    ordered(shelves, seed)
+    wanted
 }

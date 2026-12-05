@@ -3,6 +3,7 @@
 // surse de filme, deci omul își alege aici add-on-urile.
 package app.noctura
 
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -65,6 +66,9 @@ fun SettingsScreen(state: SettingsState, updater: Updater, onBack: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).navigationBarsPadding()) {
         item { PageBar(stringResource(R.string.settings), onBack) }
         val prefs = state.prefs
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) item {
+            SectionCard(stringResource(R.string.setup_language)) { LanguagePicker(titled = false) }
+        }
         if (prefs != null) item { PlaybackSection(prefs, save) }
         item { StorageSection(state) { scope.launch { clear(state) } } }
         item { PrivacySection(state, save) }

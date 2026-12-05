@@ -270,4 +270,14 @@
     <string name="you_stopped_at">Você parou em %1$s</string>
     <string name="search_try">Experimente pesquisar</string>
     <string name="search_sources">%1$d de %2$d fontes responderam</string>
+    <string name="edit">Editar</string>
+    <string name="done">Concluído</string>
+    <string name="edit_profile">Editar perfil</string>
+    <string name="kids_profile">Perfil infantil</string>
+    <string name="kids_profile_note">Apenas animação e títulos para a família</string>
+    <string name="pin_optional">PIN (opcional)</string>
+    <string name="pin_note">Pedido ao entrar no perfil. Deixe vazio para nenhum.</string>
+    <string name="delete_profile">Excluir perfil</string>
+    <string name="delete_profile_ask">Excluir %1$s? A lista, o histórico e os gostos neste telefone vão junto.</string>
+    <string name="genre_series">Séries: %1$s</string>
 </resources>

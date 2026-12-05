@@ -50,6 +50,11 @@ pub fn search(query: String) -> Found {
         answered.insert(place.link.clone());
         add(&mut rows, place.title, films.iter().map(Film::card).collect());
     }
+    if crate::kids::is_kids() {
+        for row in rows.iter_mut() {
+            row.cards = crate::kids_search::kids_cards(std::mem::take(&mut row.cards));
+        }
+    }
     rows.retain(|row| !row.cards.is_empty());
     Found { rows, asked: asked.len() as u32, answered: answered.len() as u32 }
 }
@@ -59,7 +64,9 @@ pub fn search(query: String) -> Found {
 fn places() -> Vec<Place> {
     let cinemeta = |title: &str, kind: &str| Place { title: title.into(), link: LINK.into(), kind: kind.into(), catalog: "top".into() };
     let mut places = vec![cinemeta("movies", "movie"), cinemeta("series", "series")];
-    for addon in crate::addons_store::load() {
+    // La copii doar Cinemeta: el știe genurile, după care alegem ce e potrivit.
+    let others = if crate::kids::is_kids() { Vec::new() } else { crate::addons_store::load() };
+    for addon in others {
         if addon.link == LINK {
             continue;
         }

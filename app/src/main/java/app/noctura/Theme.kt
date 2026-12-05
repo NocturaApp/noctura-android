@@ -24,6 +24,8 @@ object Noctura {
     val Warn = Color(0xFFF5C46B)
     // Verde pentru ce e bine: protejat, „Aleasă de tine”.
     val Safe = Color(0xFF6BD49A)
+    // Roșu pentru ce nu se mai poate desface, ca „Șterge profilul” (roșul din paleta profilurilor).
+    val Danger = Color(0xFFE5484D)
 }
 
 @Composable

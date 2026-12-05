@@ -271,4 +271,14 @@
     <string name="you_stopped_at">Вы остановились на %1$s</string>
     <string name="search_try">Попробуйте найти</string>
     <string name="search_sources">Ответили источники: %1$d из %2$d</string>
+    <string name="edit">Изменить</string>
+    <string name="done">Готово</string>
+    <string name="edit_profile">Изменить профиль</string>
+    <string name="kids_profile">Детский профиль</string>
+    <string name="kids_profile_note">Только мультфильмы и семейные фильмы</string>
+    <string name="pin_optional">PIN-код (необязательно)</string>
+    <string name="pin_note">Запрашивается при входе в профиль. Оставьте пустым, если не нужен.</string>
+    <string name="delete_profile">Удалить профиль</string>
+    <string name="delete_profile_ask">Удалить %1$s? Список, история и предпочтения на этом телефоне тоже исчезнут.</string>
+    <string name="genre_series">Сериалы: %1$s</string>
 </resources>

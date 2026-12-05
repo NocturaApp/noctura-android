@@ -1,7 +1,8 @@
 // Limba aplicației, aleasă din Noctura, nu doar din setările telefonului. Android
 // o ține minte pentru aplicație (Android 13 și mai nou) și repornește ecranul în
 // limba nouă. Pe telefoanele mai vechi, Noctura vorbește limba telefonului, deci
-// alegerea nu apare deloc.
+// alegerea nu apare deloc. Din Setări, limba aleasă e a profilului de acum
+// (`ProfileLanguage.kt`).
 package app.noctura
 
 import android.app.LocaleManager
@@ -35,11 +36,11 @@ fun nativeName(code: String): String {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun LanguagePicker() {
+fun LanguagePicker(titled: Boolean = true) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
     val context = LocalContext.current
     val now = appLanguage(context)
-    CenterText(stringResource(R.string.setup_language), 15, color = Noctura.TextMuted)
+    if (titled) CenterText(stringResource(R.string.setup_language), 15, color = Noctura.TextMuted)
     FlowRow(
         Modifier.fillMaxWidth().padding(top = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
@@ -48,6 +49,7 @@ fun LanguagePicker() {
         for (code in APP_LANGUAGES) {
             Chip(nativeName(code), lit = code == now) {
                 val manager = context.getSystemService(LocaleManager::class.java)
+                rememberProfileLanguage(context, code)
                 manager.applicationLocales = LocaleList.forLanguageTags(code)
             }
         }

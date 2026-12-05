@@ -64,14 +64,24 @@ fun NocturaApp() {
         checkForUpdate(updater, context)
         if (updater.found != null) updater.open = true
     }
-    LaunchedEffect(who.current?.uid) { kept = who.current?.uid }
+    LaunchedEffect(who.current?.uid) {
+        kept = who.current?.uid
+        who.current?.let { applyProfileLanguage(context, it.uid) }
+    }
+    // Un profil devenit „Copii” (sau invers) își vede îndată rândurile potrivite.
+    var kids by remember { mutableStateOf(who.current?.kids) }
+    LaunchedEffect(who.current?.kids) {
+        val now = who.current?.kids
+        if (kids != null && now != null && now != kids) home.refresh()
+        if (now != null) kids = now
+    }
     val back = backFromPlayer()
     LaunchedEffect(who.current?.uid, back, home.personal) { loadMyList(myList) }
 
     val profiles = who.profiles
     if (who.current == null) {
         if (profiles == null) Box(Modifier.fillMaxSize().background(Noctura.Bg))
-        else WhoScreen(profiles, onChosen = { scope.launch { pick(who, it) } }, onAdd = { scope.launch { addNewProfile(who, it) } })
+        else WhoScreen(who, profiles, onChosen = { scope.launch { pick(who, it) } })
         return
     }
     if (setup) {
