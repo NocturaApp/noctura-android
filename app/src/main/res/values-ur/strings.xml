@@ -332,4 +332,11 @@
     <string name="picture_height">ریزولوشن</string>
     <string name="setup_sum_goal">کیا زیادہ اہم ہے</string>
     <string name="setup_storage_note">دیکھتے وقت فلمیں فون پر رہتی ہیں۔ ابھی %1$s خالی ہے۔ ترتیبات ← اسٹوریج میں کبھی بھی بدلیں۔</string>
+    <string name="archive_blender">Blender Studio کی آزاد فلمیں</string>
+    <string name="archive_comedy">کلاسک کامیڈی</string>
+    <string name="archive_noir">فلم نوار</string>
+    <string name="archive_silent">خاموش فلمیں</string>
+    <string name="archive_cartoons">کلاسک کارٹون</string>
+    <string name="archive_switch">Internet Archive کی مفت فلمیں</string>
+    <string name="archive_switch_note">پبلک ڈومین اور آزاد لائسنس والی فلمیں، ہوم اور تلاش میں۔ یہ ٹورینٹ کے بغیر سیدھی archive.org سے چلتی ہیں۔</string>
 </resources>

@@ -331,4 +331,11 @@
     <string name="picture_height">分辨率</string>
     <string name="setup_sum_goal">更看重什么</string>
     <string name="setup_storage_note">观看时影片保存在手机上。当前可用 %1$s。可随时在 设置 → 存储 中更改。</string>
+    <string name="archive_blender">Blender Studio 开放电影</string>
+    <string name="archive_comedy">经典喜剧</string>
+    <string name="archive_noir">黑色电影</string>
+    <string name="archive_silent">默片</string>
+    <string name="archive_cartoons">经典动画</string>
+    <string name="archive_switch">来自 Internet Archive 的免费电影</string>
+    <string name="archive_switch_note">公有领域和开放许可的电影，显示在首页和搜索中。直接从 archive.org 播放，不使用种子。</string>
 </resources>

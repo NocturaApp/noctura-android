@@ -331,4 +331,11 @@
     <string name="picture_height">解像度</string>
     <string name="setup_sum_goal">重視すること</string>
     <string name="setup_storage_note">視聴中、映画はスマホに保存されます。現在の空き容量は %1$s。設定 → ストレージ でいつでも変更できます。</string>
+    <string name="archive_blender">Blender Studio のオープンムービー</string>
+    <string name="archive_comedy">クラシック・コメディ</string>
+    <string name="archive_noir">フィルム・ノワール</string>
+    <string name="archive_silent">サイレント映画</string>
+    <string name="archive_cartoons">クラシック・アニメ</string>
+    <string name="archive_switch">Internet Archive の無料映画</string>
+    <string name="archive_switch_note">パブリックドメインやオープンライセンスの映画をホームと検索に表示します。トレントを使わず archive.org から直接再生します。</string>
 </resources>

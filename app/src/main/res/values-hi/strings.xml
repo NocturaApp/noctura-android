@@ -332,4 +332,11 @@
     <string name="picture_height">रिज़ॉल्यूशन</string>
     <string name="setup_sum_goal">क्या ज़्यादा मायने रखता है</string>
     <string name="setup_storage_note">देखते समय फ़िल्में फ़ोन पर रहती हैं। अभी %1$s खाली है। सेटिंग्स → स्टोरेज में कभी भी बदलें।</string>
+    <string name="archive_blender">Blender Studio की मुक्त फ़िल्में</string>
+    <string name="archive_comedy">क्लासिक कॉमेडी</string>
+    <string name="archive_noir">फ़िल्म नुआर</string>
+    <string name="archive_silent">मूक फ़िल्में</string>
+    <string name="archive_cartoons">क्लासिक कार्टून</string>
+    <string name="archive_switch">Internet Archive की मुफ़्त फ़िल्में</string>
+    <string name="archive_switch_note">सार्वजनिक डोमेन और मुक्त लाइसेंस वाली फ़िल्में, होम और खोज में। ये बिना टोरेंट के सीधे archive.org से चलती हैं।</string>
 </resources>

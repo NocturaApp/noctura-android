@@ -15,6 +15,11 @@ fun coreText(code: String): String {
         "rated_series" -> return text(R.string.top_rated, text(R.string.series))
         "movies" -> R.string.movies
         "series" -> R.string.series
+        "archive_blender" -> R.string.archive_blender
+        "archive_comedy" -> R.string.archive_comedy
+        "archive_noir" -> R.string.archive_noir
+        "archive_silent" -> R.string.archive_silent
+        "archive_cartoons" -> R.string.archive_cartoons
         // Pornirea filmului.
         "no_sources_found" -> R.string.no_sources_found
         "engine_failed" -> R.string.engine_failed

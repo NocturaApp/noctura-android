@@ -58,6 +58,16 @@ pub fn http_like_torrents() -> anyhow::Result<reqwest::Client> {
     Ok(routed.build()?)
 }
 
+/// Ca `http()`, dar ca builder, pentru clienții făcuți de alte crate-uri
+/// (căutarea din `noctura-indexers`).
+pub fn http_builder() -> anyhow::Result<reqwest::ClientBuilder> {
+    let prefs = crate::prefs::get_prefs();
+    if !prefs.catalogs_proxy || prefs.proxy.trim().is_empty() {
+        return Ok(builder());
+    }
+    noctura_torrent::route_http(builder(), &crate::proxy::network())
+}
+
 fn builder() -> reqwest::ClientBuilder {
     let mut builder = reqwest::Client::builder().timeout(Duration::from_secs(20));
     if cfg!(target_os = "android") {

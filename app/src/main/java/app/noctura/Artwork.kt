@@ -1,7 +1,8 @@
 // O poză de pe internet (poster, fundal, episod) cu „scheletul” desktopului
 // (`skeleton.rs`): cât poza e pe drum, locul ei pulsează încet, ca omul să vadă
 // că vine ceva, nu un card gol. Dacă poza lipsește sau nu vine, rămâne numele
-// titlului pe placa închisă, ca pe Netflix.
+// titlului pe placa închisă, ca pe Netflix. Cadrele de pe Internet Archive primesc
+// numele scris pe ele (`FrameCaption.kt`).
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -44,5 +45,6 @@ fun Artwork(url: String?, name: String?, modifier: Modifier = Modifier, scale: C
                 onError = { art = Art.Missing },
             )
         }
+        if (art == Art.Shown && name != null && isFrame(url)) FrameCaption(name)
     }
 }

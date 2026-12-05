@@ -333,4 +333,11 @@
     <string name="picture_height">Resolução</string>
     <string name="setup_sum_goal">O que importa mais</string>
     <string name="setup_storage_note">Os filmes ficam no telemóvel enquanto vê. Agora há %1$s livres. Pode mudar em Definições → Armazenamento.</string>
+    <string name="archive_blender">Filmes livres do Blender Studio</string>
+    <string name="archive_comedy">Comédias clássicas</string>
+    <string name="archive_noir">Film noir</string>
+    <string name="archive_silent">Filmes mudos</string>
+    <string name="archive_cartoons">Desenhos animados clássicos</string>
+    <string name="archive_switch">Filmes livres do Internet Archive</string>
+    <string name="archive_switch_note">Filmes do domínio público ou com licença livre, no Início e na Pesquisa. Reproduzem-se diretamente do archive.org, sem torrents.</string>
 </resources>

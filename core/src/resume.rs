@@ -1,7 +1,7 @@
 //! „Continuă vizionarea”: titlurile începute de profilul ales, cel mai nou
 //! primul, ca rândul de pe desktop (`history_shelf.rs`). Un titlu apare o
-//! singură dată, cu episodul văzut ultima oară. Filmele terminate și cele de la
-//! alte surse (Internet Archive) lipsesc: telefonul nu le poate porni încă.
+//! singură dată, cu episodul văzut ultima oară. Filmele terminate lipsesc; cele
+//! de pe Internet Archive au id-ul `ia:…` (`archive.rs`).
 
 use std::cmp::Reverse;
 
@@ -56,7 +56,7 @@ fn newest_per_title<'a>(store: &'a Store, uid: &str) -> Vec<&'a Item> {
     let prefix = format!("{uid}/");
     let mut newest: Vec<&Item> = Vec::new();
     for item in store.of_kind("progress") {
-        if !item.key.starts_with(&prefix) || item.body["source"].as_str() != Some(SOURCE) {
+        if !item.key.starts_with(&prefix) || !playable(&item.body) {
             continue;
         }
         let same = newest.iter().position(|seen| seen.body["source_id"] == item.body["source_id"]);
@@ -71,7 +71,11 @@ fn newest_per_title<'a>(store: &'a Store, uid: &str) -> Vec<&'a Item> {
 
 pub fn resume(item: &Item) -> Resume {
     let body = &item.body;
-    let id = title_id(body["source_id"].as_str().unwrap_or("")).to_string();
+    let source_id = body["source_id"].as_str().unwrap_or("");
+    let id = match body["source"].as_str() == Some(crate::archive::SOURCE) {
+        true => crate::archive::title_id(source_id),
+        false => title_id(source_id).to_string(),
+    };
     let season = body["season"].as_u64().map(|n| n as u32);
     let episode = body["episode"].as_u64().map(|n| n as u32);
     let play_id = match (season, episode) {
@@ -87,9 +91,15 @@ pub fn resume(item: &Item) -> Resume {
         name: body["name"].as_str().unwrap_or("").to_string(),
         finished: body["finished"].as_bool() == Some(true),
         watched_at: item.changed_at,
-        playable: body["source"].as_str() == Some(SOURCE),
+        playable: playable(body),
         id, play_id, poster, season, episode, done, minutes_left,
     }
+}
+
+/// Ce poate porni telefonul: titlurile din add-on-uri și cele de pe Internet Archive.
+fn playable(body: &serde_json::Value) -> bool {
+    let source = body["source"].as_str();
+    source == Some(SOURCE) || source == Some(crate::archive::SOURCE)
 }
 
 #[cfg(test)]

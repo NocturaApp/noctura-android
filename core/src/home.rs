@@ -1,7 +1,8 @@
 //! Rândurile de pe Acasă, ca pe desktop (`home_build.rs`): cele populare și cele
 //! bine notate de la Cinemeta, „Recomandate pentru tine”, „Pentru că ai văzut X”,
 //! actorii și regizorii preferați, perioadele, genurile și cataloagele
-//! add-on-urilor (la un profil „Copii”, doar categoriile lor, `kids.rs`). Fiecare rând are o greutate (cât îi place omului ce e în el),
+//! add-on-urilor și filmele libere de pe Internet Archive (`archive_home.rs`; la
+//! un profil „Copii”, doar categoriile lor, `kids.rs`). Fiecare rând are o greutate (cât îi place omului ce e în el),
 //! iar `home_order.rs` le ordonează cu puțin noroc, altul la fiecare încărcare.
 
 use std::collections::HashMap;
@@ -34,6 +35,7 @@ pub fn home_rows() -> Vec<Row> {
     let taste = Taste { profile: profile(&touched, &start_taste(), now), notes };
     let kids = crate::kids::is_kids();
     let wanted = if kids { crate::kids::kids_wanted() } else { all_wanted(&taste, seed) };
+    let archive = crate::archive_home::ask_archive();
     let mut found = merged(fetch_films(wanted));
     if kids {
         found = crate::kids::kids_only(found);
@@ -47,6 +49,7 @@ pub fn home_rows() -> Vec<Row> {
     shelves.push(Shelf { title: "recommended".into(), films, weight: 1.5 });
     shelves.extend(because_shelves(&pool, &touched, &taste, seed, now));
     shelves.extend(people_shelves(&pool, &taste, seed));
+    shelves.extend(crate::archive_home::archive_shelves(archive));
     ordered(shelves, seed)
 }
 

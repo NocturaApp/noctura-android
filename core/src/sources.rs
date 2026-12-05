@@ -35,11 +35,17 @@ pub struct Source {
     /// Ce o deosebește de altele, pentru „Aleasă de tine” (`source_chosen.rs`).
     pub key: String,
     pub chosen: bool,
+    /// Hash-ul torrentului unei surse HTTP care are și torrent (Internet Archive):
+    /// progresul se scrie sub el, ca desktopul să recunoască filmul.
+    pub info_hash: Option<String>,
 }
 
 /// `id` e id-ul IMDb al filmului sau al episodului (`tt…:sezon:episod`).
 #[uniffi::export]
 pub fn find_sources(kind: String, id: String) -> Vec<Source> {
+    if crate::archive::is_archive(&id) {
+        return crate::archive_title::archive_sources(&id);
+    }
     let mut tasks = Vec::new();
     for addon in load() {
         if addon.manifest.serves("stream", &kind, &id) {
@@ -101,5 +107,6 @@ fn source(addon: &str, stream: &Stream) -> Option<Source> {
         torrent,
         file_idx,
         filename,
+        info_hash: None,
     })
 }

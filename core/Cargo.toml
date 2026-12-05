@@ -21,6 +21,8 @@ path = "uniffi-bindgen.rs"
 noctura-addons = { git = "https://github.com/NocturaApp/noctura" }
 # Motorul de torrent și serverul HTTP local din care libmpv citește filmul.
 noctura-torrent = { git = "https://github.com/NocturaApp/noctura" }
+# Căutarea în Internet Archive, cu aceeași definiție și același cititor ca pe desktop.
+noctura-indexers = { git = "https://github.com/NocturaApp/noctura" }
 anyhow = "1"
 # Add-on-urile instalate, ținute ca JSON pe telefon.
 serde_json = "1"

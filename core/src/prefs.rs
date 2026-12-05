@@ -43,6 +43,8 @@ pub struct Prefs {
     pub lsd: bool,
     /// Ce caută „Redă”: 0 pornire rapidă (copii WEB), 1 cea mai bună imagine (`source_goal.rs`).
     pub goal: u32,
+    /// Filmele libere de pe Internet Archive pe Acasă și în Căutare (`archive_search.rs`).
+    pub archive: bool,
 }
 
 impl Default for Prefs {
@@ -65,6 +67,7 @@ impl Default for Prefs {
             catalogs_proxy: false,
             lsd: false,
             goal: 0,
+            archive: true,
         }
     }
 }

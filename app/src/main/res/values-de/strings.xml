@@ -332,4 +332,11 @@
     <string name="picture_height">Auflösung</string>
     <string name="setup_sum_goal">Was wichtiger ist</string>
     <string name="setup_storage_note">Filme liegen beim Ansehen auf dem Handy. Gerade %1$s frei. Jederzeit änderbar unter Einstellungen → Speicher.</string>
+    <string name="archive_blender">Offene Filme von Blender Studio</string>
+    <string name="archive_comedy">Klassische Komödien</string>
+    <string name="archive_noir">Film noir</string>
+    <string name="archive_silent">Stummfilme</string>
+    <string name="archive_cartoons">Klassische Zeichentrickfilme</string>
+    <string name="archive_switch">Freie Filme aus dem Internet Archive</string>
+    <string name="archive_switch_note">Gemeinfreie und frei lizenzierte Filme auf Start und in der Suche. Sie laufen direkt von archive.org, ohne Torrents.</string>
 </resources>

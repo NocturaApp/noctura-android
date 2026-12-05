@@ -1,6 +1,7 @@
 //! Căutarea, ca pe desktop (`addon_search.rs`): textul omului merge la Cinemeta,
 //! separat pentru filme și seriale, și la fiecare add-on instalat care are un
-//! catalog în care se poate căuta. Fiecare add-on are rândul lui, cu numele lui.
+//! catalog în care se poate căuta, plus Internet Archive (`archive_search.rs`).
+//! Fiecare add-on are rândul lui, cu numele lui.
 //! Ecranul arată și câte surse a întrebat și câte au răspuns.
 
 use std::collections::HashSet;
@@ -42,6 +43,8 @@ pub fn search(query: String) -> Found {
         let asked = try_catalog_films(place.link.clone(), place.kind.clone(), place.catalog.clone(), extra);
         tasks.push((place, runtime().spawn(asked)));
     }
+    let archive = crate::archive_search::archive_wanted()
+        .then(|| runtime().spawn(crate::archive_search::archive_films(crate::archive_search::in_title(&query))));
     let (mut asked, mut answered) = (HashSet::new(), HashSet::new());
     let mut rows = Vec::new();
     for (place, task) in tasks {
@@ -49,6 +52,14 @@ pub fn search(query: String) -> Found {
         let Ok(Ok(films)) = runtime().block_on(task) else { continue };
         answered.insert(place.link.clone());
         add(&mut rows, place.title, films.iter().map(Film::card).collect());
+    }
+    // Internet Archive la urmă: filmele libere sunt o completare, nu ce caută omul întâi.
+    if let Some(task) = archive {
+        asked.insert(crate::archive::SOURCE.to_string());
+        if let Ok(Ok(films)) = runtime().block_on(task) {
+            answered.insert(crate::archive::SOURCE.to_string());
+            add(&mut rows, format!("text:{}", crate::archive::NAME), films.iter().map(Film::card).collect());
+        }
     }
     if crate::kids::is_kids() {
         for row in rows.iter_mut() {

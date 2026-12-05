@@ -331,4 +331,11 @@
     <string name="picture_height">Resolusi</string>
     <string name="setup_sum_goal">Yang lebih penting</string>
     <string name="setup_storage_note">Film disimpan di ponsel selama ditonton. Sekarang %1$s kosong. Ubah kapan saja di Setelan → Penyimpanan.</string>
+    <string name="archive_blender">Film terbuka Blender Studio</string>
+    <string name="archive_comedy">Komedi klasik</string>
+    <string name="archive_noir">Film noir</string>
+    <string name="archive_silent">Film bisu</string>
+    <string name="archive_cartoons">Kartun klasik</string>
+    <string name="archive_switch">Film gratis dari Internet Archive</string>
+    <string name="archive_switch_note">Film domain publik dan berlisensi terbuka di Beranda dan Pencarian. Diputar langsung dari archive.org, tanpa torrent.</string>
 </resources>

@@ -333,4 +333,11 @@
     <string name="picture_height">Rezoluția</string>
     <string name="setup_sum_goal">Ce contează mai mult</string>
     <string name="setup_storage_note">Filmele stau pe telefon cât le vezi. Acum sunt %1$s libere. Se schimbă oricând din Setări → Stocare.</string>
+    <string name="archive_blender">Filmele libere Blender Studio</string>
+    <string name="archive_comedy">Comedii clasice</string>
+    <string name="archive_noir">Film noir</string>
+    <string name="archive_silent">Filme mute</string>
+    <string name="archive_cartoons">Desene animate clasice</string>
+    <string name="archive_switch">Filme libere de pe Internet Archive</string>
+    <string name="archive_switch_note">Filme din domeniul public sau cu licență liberă, pe Acasă și în Căutare. Se redau direct de pe archive.org, fără torrente.</string>
 </resources>

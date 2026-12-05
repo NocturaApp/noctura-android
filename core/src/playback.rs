@@ -27,7 +27,8 @@ pub struct Running {
 #[derive(uniffi::Record)]
 pub struct Started {
     pub url: Option<String>,
-    /// Pentru `playing_stats` și `stop_playing`; gol la o sursă HTTP directă.
+    /// Pentru progres, `playing_stats` și `stop_playing`; la o sursă HTTP directă
+    /// doar dacă are și torrent (Internet Archive), altfel gol.
     pub info_hash: Option<String>,
     pub file_index: u32,
     pub error: Option<String>,
@@ -39,7 +40,8 @@ pub fn start_playing(sources: Vec<Source>, season: Option<u32>, episode: Option<
         return failed("no_sources_found");
     };
     if !first.torrent {
-        return Started { url: Some(first.link.clone()), info_hash: None, file_index: 0, error: None };
+        let file_index = first.file_idx.unwrap_or(0);
+        return Started { url: Some(first.link.clone()), info_hash: first.info_hash.clone(), file_index, error: None };
     }
     // Printr-un proxy căzut torrentul n-ar pleca deloc; omul află de ce.
     let network = crate::proxy::network();

@@ -79,6 +79,7 @@ fun SettingsScreen(state: SettingsState, updater: Updater, onBack: () -> Unit) {
         item { PrivacySection(state, save) }
         item { UpdatesSection(updater) }
         item { SectionTitle(stringResource(R.string.sources_addons)) }
+        if (prefs != null) item { ArchiveSwitch(prefs, save) }
         item { AddonLinkField(state) }
         item { SectionTitle(stringResource(R.string.installed)) }
         if (state.installed.isEmpty()) item { SettingsNote(stringResource(R.string.no_addons, stringResource(R.string.play))) }

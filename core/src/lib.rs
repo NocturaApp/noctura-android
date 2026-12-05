@@ -5,6 +5,13 @@
 //! UniFFI face din funcțiile marcate `#[uniffi::export]` funcții Kotlin obișnuite.
 
 mod addons_adult;
+mod archive;
+mod archive_files;
+mod archive_home;
+mod archive_meta;
+mod archive_search;
+mod archive_text;
+mod archive_title;
 mod addons_info;
 mod addons_off;
 mod addons_order;

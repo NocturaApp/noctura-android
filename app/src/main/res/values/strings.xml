@@ -332,4 +332,11 @@
     <string name="picture_height">Resolution</string>
     <string name="setup_sum_goal">What matters more</string>
     <string name="setup_storage_note">Films are kept on the phone while you watch. %1$s free now. You can change this any time in Settings → Storage.</string>
+    <string name="archive_blender">Blender Studio open movies</string>
+    <string name="archive_comedy">Classic comedies</string>
+    <string name="archive_noir">Film noir</string>
+    <string name="archive_silent">Silent films</string>
+    <string name="archive_cartoons">Classic cartoons</string>
+    <string name="archive_switch">Free films from Internet Archive</string>
+    <string name="archive_switch_note">Public-domain and openly licensed films on Home and in Search. They play straight from archive.org, without torrents.</string>
 </resources>

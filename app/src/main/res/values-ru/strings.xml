@@ -334,4 +334,11 @@
     <string name="picture_height">Разрешение</string>
     <string name="setup_sum_goal">Что важнее</string>
     <string name="setup_storage_note">Фильмы хранятся на телефоне, пока вы смотрите. Сейчас свободно %1$s. Можно изменить в Настройки → Хранилище.</string>
+    <string name="archive_blender">Открытые фильмы Blender Studio</string>
+    <string name="archive_comedy">Классические комедии</string>
+    <string name="archive_noir">Фильм-нуар</string>
+    <string name="archive_silent">Немое кино</string>
+    <string name="archive_cartoons">Классические мультфильмы</string>
+    <string name="archive_switch">Свободные фильмы из Internet Archive</string>
+    <string name="archive_switch_note">Фильмы в общественном достоянии и под свободной лицензией на Главной и в Поиске. Воспроизводятся прямо с archive.org, без торрентов.</string>
 </resources>

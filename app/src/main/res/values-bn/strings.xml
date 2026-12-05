@@ -332,4 +332,11 @@
     <string name="picture_height">রেজোলিউশন</string>
     <string name="setup_sum_goal">কী বেশি গুরুত্বপূর্ণ</string>
     <string name="setup_storage_note">দেখার সময় ছবি ফোনে থাকে। এখন %1$s খালি। সেটিংস → স্টোরেজে যেকোনো সময় বদলান।</string>
+    <string name="archive_blender">Blender Studio-র মুক্ত ছবি</string>
+    <string name="archive_comedy">ক্লাসিক কমেডি</string>
+    <string name="archive_noir">ফিল্ম নোয়া</string>
+    <string name="archive_silent">নির্বাক ছবি</string>
+    <string name="archive_cartoons">ক্লাসিক কার্টুন</string>
+    <string name="archive_switch">Internet Archive-এর বিনামূল্যের ছবি</string>
+    <string name="archive_switch_note">পাবলিক ডোমেইন ও মুক্ত লাইসেন্সের ছবি, হোম ও খোঁজে। টরেন্ট ছাড়াই সরাসরি archive.org থেকে চলে।</string>
 </resources>

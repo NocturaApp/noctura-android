@@ -333,4 +333,11 @@
     <string name="picture_height">Resolución</string>
     <string name="setup_sum_goal">Qué importa más</string>
     <string name="setup_storage_note">Las películas se guardan en el teléfono mientras las ves. Ahora hay %1$s libres. Puedes cambiarlo en Ajustes → Almacenamiento.</string>
+    <string name="archive_blender">Películas libres de Blender Studio</string>
+    <string name="archive_comedy">Comedias clásicas</string>
+    <string name="archive_noir">Cine negro</string>
+    <string name="archive_silent">Cine mudo</string>
+    <string name="archive_cartoons">Dibujos animados clásicos</string>
+    <string name="archive_switch">Películas libres de Internet Archive</string>
+    <string name="archive_switch_note">Películas de dominio público o con licencia libre, en Inicio y en Buscar. Se reproducen directamente desde archive.org, sin torrents.</string>
 </resources>

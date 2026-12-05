@@ -38,7 +38,7 @@ pub fn save_progress(watched: Watched) {
         let magnet = format!("magnet:?xt=urn:btih:{}", watched.info_hash);
         let body = json!({
             "kind": kind, "name": watched.name, "poster": watched.poster.unwrap_or_default(),
-            "source": SOURCE, "source_id": title_id(&watched.id),
+            "source": source_of(&watched.id), "source_id": source_id(&watched.id),
             "infohash": watched.info_hash, "file_index": watched.file_index, "file_name": "", "magnet": magnet,
             "season": watched.season, "episode": watched.episode,
             "position": watched.position, "duration": watched.duration, "finished": finished,
@@ -50,6 +50,19 @@ pub fn save_progress(watched: Watched) {
 
 /// Sursa titlurilor din add-on-uri, scrisă la fel ca pe desktop.
 pub const SOURCE: &str = "stremio";
+
+/// Sursa titlului la sincronizare: Internet Archive sau add-on-urile.
+fn source_of(id: &str) -> &'static str {
+    if crate::archive::is_archive(id) { crate::archive::SOURCE } else { SOURCE }
+}
+
+/// Id-ul titlului cum îl scrie desktopul: la Internet Archive identificatorul gol.
+fn source_id(id: &str) -> String {
+    match crate::archive::is_archive(id) {
+        true => crate::archive::ident(id).to_string(),
+        false => title_id(id).to_string(),
+    }
+}
 
 /// `tt0903747:1:3` (episod) devine `tt0903747` (serialul); un film rămâne la fel.
 pub fn title_id(id: &str) -> &str {
@@ -66,7 +79,7 @@ pub fn resume_at(info_hash: String, file_index: u32, id: String, season: Option<
         if let Some(item) = store.items.get(&exact) {
             return position(&item.body);
         }
-        newest_for_title(store, &uid, title_id(&id), season, episode)
+        newest_for_title(store, &uid, &source_id(&id), season, episode)
     })
 }
 

@@ -336,4 +336,11 @@
     <string name="picture_height">الدقة</string>
     <string name="setup_sum_goal">ما الأهم</string>
     <string name="setup_storage_note">تُحفظ الأفلام على الهاتف أثناء المشاهدة. المساحة الحرة الآن %1$s. يمكنك التغيير من الإعدادات ← التخزين.</string>
+    <string name="archive_blender">أفلام Blender Studio المفتوحة</string>
+    <string name="archive_comedy">كوميديا كلاسيكية</string>
+    <string name="archive_noir">الفيلم الأسود</string>
+    <string name="archive_silent">أفلام صامتة</string>
+    <string name="archive_cartoons">رسوم متحركة كلاسيكية</string>
+    <string name="archive_switch">أفلام مجانية من Internet Archive</string>
+    <string name="archive_switch_note">أفلام في الملكية العامة أو بترخيص مفتوح، في الرئيسية والبحث. تُشغَّل مباشرة من archive.org دون تورنت.</string>
 </resources>

@@ -45,6 +45,9 @@ pub struct Episode {
 /// vin apoi în limba aplicației, de la TMDB, dacă le are.
 #[uniffi::export]
 pub fn title_details(kind: String, id: String) -> Option<Details> {
+    if crate::archive::is_archive(&id) {
+        return crate::archive_title::archive_details(&id);
+    }
     let meta = match id.starts_with("tt") {
         true => runtime().block_on(cinemeta::meta(&kind, &id))?,
         false => addon_meta(&kind, &id)?,
