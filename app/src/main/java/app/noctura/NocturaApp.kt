@@ -60,7 +60,7 @@ fun NocturaApp() {
     }
     LaunchedEffect(who.current?.uid) { kept = who.current?.uid }
     val back = backFromPlayer()
-    LaunchedEffect(who.current?.uid, back) { loadMyList(myList) }
+    LaunchedEffect(who.current?.uid, back, home.personal) { loadMyList(myList) }
 
     val profiles = who.profiles
     if (who.current == null) {
@@ -70,7 +70,7 @@ fun NocturaApp() {
     }
 
     Box(Modifier.fillMaxSize()) {
-        Scaffold(containerColor = Noctura.Bg, bottomBar = { BottomBar(tab, who.current, onPick = { tab = it }) }) { bars ->
+        Scaffold(containerColor = Noctura.Bg, bottomBar = { BottomBar(tab, who.current, onPick = { picked -> pickTab(picked, tab, home, scope); tab = picked }) }) { bars ->
             Box(Modifier.padding(bottom = bars.calculateBottomPadding())) {
                 when (tab) {
                     Tab.Home -> HomeScreen(home, who.current, myList, onOpen = open, onProfile = { tab = Tab.Profile }, onPage = { page = it })
@@ -90,7 +90,10 @@ fun NocturaApp() {
         // „Înapoi” închide întâi titlul, apoi pagina: ultimul `BackHandler` câștigă.
         if (page != null) BackHandler { page = null }
         opened.lastOrNull()?.let { title ->
-            val close = { opened = opened.dropLast(1) }
+            val close = {
+                opened = opened.dropLast(1)
+                if (opened.isEmpty()) home.personal += 1
+            }
             BackHandler(onBack = close)
             // Altă cheie pentru fiecare titlu: pagina nouă pornește de sus, cu starea ei.
             key(opened.size, title.id) { TitleScreen(title, myList, onBack = close, onOpen = open) }

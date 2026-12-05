@@ -16,13 +16,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Card
 import uniffi.noctura_mobile.Profile
 import uniffi.noctura_mobile.Resume
 import uniffi.noctura_mobile.Row
-import uniffi.noctura_mobile.homeRows
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -31,26 +28,25 @@ class HomeState {
     // `null` cât timp rândurile sunt pe drum; o listă goală înseamnă că n-a venit nimic.
     var rows by mutableStateOf<List<Row>?>(null)
     var started by mutableStateOf<List<Resume>>(emptyList())
-    // Crește la „Încearcă din nou”, ca să pornească iar încărcarea.
+    // Crește la „Încearcă din nou” și la reîncărcare (HomeRefresh).
     var attempt by mutableIntStateOf(0)
+    // Adevărat cât se reîncarcă rândurile, cu cele vechi încă pe ecran.
+    var refreshing by mutableStateOf(false)
+    // Crește când trebuie citite iar „Continuă vizionarea” și „Lista mea”.
+    var personal by mutableIntStateOf(0)
     val list = LazyListState()
 }
 
 @Composable
 fun HomeScreen(state: HomeState, profile: Profile?, myList: MyList, onOpen: (Card) -> Unit, onProfile: () -> Unit, onPage: (Page) -> Unit) {
-    LaunchedEffect(state.attempt) {
-        if (state.rows.isNullOrEmpty()) {
-            state.rows = null
-            state.rows = withContext(Dispatchers.IO) { homeRows() }
-        }
-    }
+    LaunchedEffect(state.attempt) { loadHome(state) }
     WatchStarted(state, profile)
     val loaded = state.rows
     Box(Modifier.fillMaxSize().background(Noctura.Bg)) {
         when {
             loaded == null -> HomeLoading()
             loaded.isEmpty() -> HomeOffline(onRetry = { state.attempt += 1 })
-            else -> HomeRows(loaded, state, myList, onOpen)
+            else -> HomePull(state) { HomeRows(loaded, state, myList, onOpen) }
         }
         HomeTopBar(profile, { barShade(state.list) }, onProfile, onPage)
     }
