@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Text
@@ -53,7 +52,7 @@ fun HomeTopBar(profile: Profile?, shade: () -> Float, onProfile: () -> Unit, onP
                 drawRect(fade)
                 drawRect(Noctura.Bg, alpha = shade())
             }
-            .statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+            .topSafePadding().padding(horizontal = 16.dp, vertical = 10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(R.drawable.noctura_logo), contentDescription = null, modifier = Modifier.size(30.dp))

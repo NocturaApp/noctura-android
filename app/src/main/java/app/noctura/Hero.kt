@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,7 +47,7 @@ fun Hero(card: Card, onOpen: (Card) -> Unit, onPlay: (Card) -> Unit) {
         )
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Noctura.Bg.copy(alpha = 0.2f), Noctura.Bg))))
         Column(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(top = 104.dp, bottom = 8.dp),
+            Modifier.fillMaxWidth().topSafePadding().padding(top = 104.dp, bottom = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             HeroCard(card, onOpen, onPlay)

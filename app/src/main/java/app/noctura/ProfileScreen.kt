@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -38,7 +37,7 @@ import androidx.compose.runtime.setValue
 fun ProfileScreen(who: Who, server: ServerState, onPage: (Page) -> Unit) {
     val scope = rememberCoroutineScope()
     var adding by remember { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).statusBarsPadding()) {
+    LazyColumn(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding()) {
         who.current?.let { current ->
             item { Me(current, onPicture = { scope.launch { changePicture(who, current, it) } }, onSwitch = { who.current = null }) }
         }

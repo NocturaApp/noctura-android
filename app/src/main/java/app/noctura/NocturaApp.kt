@@ -86,7 +86,5 @@ fun NocturaApp() {
             // Altă cheie pentru fiecare titlu: pagina nouă pornește de sus, cu starea ei.
             key(opened.size, title.id) { TitleScreen(title, myList, onBack = close, onOpen = open) }
         }
-        // Pe Acasă bara de sus are umbra ei, care trece lin în poster.
-        if (tab != Tab.Home || page != null || opened.isNotEmpty()) StatusBarScrim()
     }
 }

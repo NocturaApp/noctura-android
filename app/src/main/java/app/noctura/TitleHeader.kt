@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -56,7 +55,7 @@ private fun BackButton(onBack: () -> Unit) {
     IconButton(
         onClick = onBack,
         modifier = Modifier
-            .statusBarsPadding()
+            .topSafePadding()
             .padding(8.dp)
             .size(40.dp)
             .clip(CircleShape)

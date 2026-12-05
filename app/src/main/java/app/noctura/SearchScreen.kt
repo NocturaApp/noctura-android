@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +44,7 @@ fun SearchScreen(state: SearchState, onOpen: (Card) -> Unit) {
         state.answered = query
     }
 
-    Column(Modifier.fillMaxSize().background(Noctura.Bg).statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(Noctura.Bg).topSafePadding()) {
         SearchField(state.query, onChange = { state.query = it })
         val results = state.results
         when {
