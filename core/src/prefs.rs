@@ -7,6 +7,8 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use crate::subs_pro::SubPro;
+
 #[derive(uniffi::Record, Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(default)]
 pub struct Prefs {
@@ -14,17 +16,35 @@ pub struct Prefs {
     pub quality: u32,
     /// Codul limbii subtitrărilor pornite singure („ro”, „en”); gol = oprite.
     pub sub_lang: String,
-    /// Mărimea literelor: 0 mică, 1 normală, 2 mare.
+    /// Mărimea literelor: 0 mică, 1 normală, 2 mare, 3 foarte mare.
     pub sub_size: u32,
     /// Bandă închisă sub text, ca pe Netflix, în loc de contur.
     pub sub_box: bool,
+    /// Culoarea textului: 0 albă, 1 galbenă.
+    pub sub_color: u32,
+    /// Locul: 0 jos, 1 mai sus, ca să nu stea peste comenzi.
+    pub sub_place: u32,
+    /// Reglajele fine; când e pornit, celelalte nu mai contează (`subs_pro.rs`).
+    pub sub_pro: SubPro,
+    /// Cheia de Subs.ro a omului; goală = Subs.ro nu e întrebat (`subsro.rs`).
+    pub subsro_key: String,
     /// Proxy-ul SOCKS5 al torentelor (`socks5://nume:parolă@gazdă:port`); gol = direct.
     pub proxy: String,
 }
 
 impl Default for Prefs {
     fn default() -> Prefs {
-        Prefs { quality: 0, sub_lang: String::new(), sub_size: 1, sub_box: false, proxy: String::new() }
+        Prefs {
+            quality: 0,
+            sub_lang: String::new(),
+            sub_size: 1,
+            sub_box: false,
+            sub_color: 0,
+            sub_place: 0,
+            sub_pro: SubPro::default(),
+            subsro_key: String::new(),
+            proxy: String::new(),
+        }
     }
 }
 

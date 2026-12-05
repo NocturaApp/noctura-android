@@ -8,11 +8,16 @@ use crate::addons_store::load;
 
 pub const LINK: &str = "https://opensubtitles-v3.strem.io/manifest.json";
 
-/// Add-on-urile instalate, plus OpenSubtitles dacă omul nu l-a pus deja de mână.
+/// Add-on-urile instalate, plus OpenSubtitles dacă omul nu l-a pus deja de mână,
+/// plus Subs.ro dacă omul și-a pus cheia în Setări.
 pub fn subtitle_addons() -> Vec<Addon> {
     let mut all = load();
     if !all.iter().any(|addon| addon.link == LINK) {
         all.push(addon());
+    }
+    let key = crate::prefs::get_prefs().subsro_key;
+    if !key.trim().is_empty() {
+        all.push(crate::subsro::addon(key.trim()));
     }
     all
 }

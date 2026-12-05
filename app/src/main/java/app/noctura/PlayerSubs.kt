@@ -1,4 +1,4 @@
-// Subtitrările: preferințele din Setări (limbă, mărime, fundal) date lui mpv,
+// Subtitrările: limba din Setări și aspectul ales (`SubsStyle.kt`) date lui mpv,
 // și fișierele de la add-on-uri (OpenSubtitles și altele). Un fișier se
 // descarcă abia când e ales: un film popular are sute, iar mpv le-ar descărca
 // pe toate înainte să meargă mai departe.
@@ -13,22 +13,12 @@ import uniffi.noctura_mobile.Prefs
 import uniffi.noctura_mobile.SubtitleFile
 import uniffi.noctura_mobile.findSubtitles
 
-/// Mărimea literelor: mică, normală, mare.
-private val SCALES = listOf(0.8, 1.0, 1.3)
-
 fun applySubtitlePrefs(prefs: Prefs) {
     // mpv alege singur o subtitrare din film în limba aceasta, în orice cod ar fi scrisă.
     if (prefs.subLang.isNotEmpty()) {
         MPVLib.setPropertyString("slang", "${prefs.subLang},${Locale(prefs.subLang).isO3Language}")
     }
-    MPVLib.setPropertyDouble("sub-scale", SCALES.getOrElse(prefs.subSize.toInt()) { 1.0 })
-    MPVLib.setPropertyString("sub-border-style", if (prefs.subBox) "background-box" else "outline-and-shadow")
-    MPVLib.setPropertyString("sub-back-color", "#99000000")
-    // Ca pe desktop: jos pe imagine, cu stilul nostru, oricum ar fi scris fișierul.
-    // Fișierele .ass (și .vtt, pe care mpv le face .ass) își aduc locul lor, des
-    // sus pe ecran, iar fără `force` mărimea și fundalul din Setări nu le schimbă.
-    MPVLib.setPropertyString("sub-pos", "100")
-    MPVLib.setPropertyString("sub-ass-override", "force")
+    styleSubtitles(subLook(prefs))
 }
 
 /// Caută subtitrările; dacă filmul nu are una în limba aleasă, o pornește pe prima găsită.

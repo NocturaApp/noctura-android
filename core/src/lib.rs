@@ -41,6 +41,8 @@ mod sources;
 mod storage;
 mod taste_start;
 mod opensubtitles;
+mod subs_pro;
+mod subsro;
 mod subtitles;
 mod store;
 mod sync_round;

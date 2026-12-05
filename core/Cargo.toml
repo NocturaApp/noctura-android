@@ -33,6 +33,8 @@ reqwest = { version = "0.13", default-features = false, features = ["default-tls
 tokio = { version = "1", features = ["rt-multi-thread", "net", "time"] }
 # Adresa proxy-ului, citită cum o citește și librqbit.
 url = "2"
+# Setările add-on-ului Subs.ro călătoresc în link, ca JSON în base64.
+base64 = "0.22"
 
 # librqbit calculează SHA-1 cu OpenSSL pe Linux și Android. Telefonul nu are
 # OpenSSL pentru aplicații, așa că îl compilăm din sursă și îl legăm în miez.

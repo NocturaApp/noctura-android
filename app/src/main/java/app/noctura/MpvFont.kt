@@ -22,5 +22,6 @@ fun mpvConfigDir(context: Context): String {
         val system = SYSTEM_FONTS.map { File(it) }.firstOrNull { it.exists() }
         system?.copyTo(font)
     }
+    copySubFonts(folder)
     return folder.path
 }
