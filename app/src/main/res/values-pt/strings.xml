@@ -297,4 +297,14 @@
     <string name="doing_seeding">A partilhar</string>
     <string name="doing_paused">Em pausa</string>
     <string name="doing_busy">A preparar</string>
+    <string name="addons_official">Add-ons oficiais</string>
+    <string name="addons_community">Add-ons da comunidade</string>
+    <string name="addons_search">Pesquisar add-ons</string>
+    <string name="addons_none_match">Nenhum add-on corresponde.</string>
+    <string name="addon_sees">Este add-on vai ver o que pesquisas e o que vês.</string>
+    <string name="addon_gives_catalogs">Catálogos</string>
+    <string name="addon_gives_sources">Fontes</string>
+    <string name="addon_gives_subs">Legendas</string>
+    <string name="addon_configure">Configurar</string>
+    <string name="addon_check">Verificar</string>
 </resources>

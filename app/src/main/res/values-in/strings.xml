@@ -295,4 +295,14 @@
     <string name="doing_seeding">Membagikan</string>
     <string name="doing_paused">Dijeda</string>
     <string name="doing_busy">Menyiapkan</string>
+    <string name="addons_official">Add-on resmi</string>
+    <string name="addons_community">Add-on komunitas</string>
+    <string name="addons_search">Cari add-on</string>
+    <string name="addons_none_match">Tidak ada add-on yang cocok.</string>
+    <string name="addon_sees">Add-on ini akan melihat apa yang kamu cari dan tonton.</string>
+    <string name="addon_gives_catalogs">Katalog</string>
+    <string name="addon_gives_sources">Sumber</string>
+    <string name="addon_gives_subs">Subtitel</string>
+    <string name="addon_configure">Atur</string>
+    <string name="addon_check">Periksa</string>
 </resources>

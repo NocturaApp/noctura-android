@@ -298,4 +298,14 @@
     <string name="doing_seeding">Раздаётся</string>
     <string name="doing_paused">На паузе</string>
     <string name="doing_busy">Подготовка</string>
+    <string name="addons_official">Официальные дополнения</string>
+    <string name="addons_community">Дополнения сообщества</string>
+    <string name="addons_search">Поиск дополнений</string>
+    <string name="addons_none_match">Подходящих дополнений нет.</string>
+    <string name="addon_sees">Это дополнение будет видеть, что вы ищете и смотрите.</string>
+    <string name="addon_gives_catalogs">Каталоги</string>
+    <string name="addon_gives_sources">Источники</string>
+    <string name="addon_gives_subs">Субтитры</string>
+    <string name="addon_configure">Настроить</string>
+    <string name="addon_check">Проверить</string>
 </resources>

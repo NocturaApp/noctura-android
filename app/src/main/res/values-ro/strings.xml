@@ -297,4 +297,14 @@
     <string name="doing_seeding">Trimite altora</string>
     <string name="doing_paused">Pe pauză</string>
     <string name="doing_busy">Se pregătește</string>
+    <string name="addons_official">Add-on-uri oficiale</string>
+    <string name="addons_community">Add-on-uri comunitate</string>
+    <string name="addons_search">Caută add-on-uri</string>
+    <string name="addons_none_match">Niciun add-on nu se potrivește.</string>
+    <string name="addon_sees">Add-on-ul va vedea ce cauți și ce vezi.</string>
+    <string name="addon_gives_catalogs">Cataloage</string>
+    <string name="addon_gives_sources">Surse</string>
+    <string name="addon_gives_subs">Subtitrări</string>
+    <string name="addon_configure">Configurează</string>
+    <string name="addon_check">Verifică</string>
 </resources>

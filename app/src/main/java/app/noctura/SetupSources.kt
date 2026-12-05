@@ -25,9 +25,6 @@ fun SetupSources(state: SettingsState) {
         item { AddonLinkField(state) }
         if (state.installed.isNotEmpty()) item { SectionTitle(stringResource(R.string.installed)) }
         items(state.installed) { addon -> AddonRow(addon, AddonAction.Remove, state) }
-        item { SectionTitle(stringResource(R.string.popular)) }
-        val popular = state.popular
-        if (popular == null) item { SearchWaiting() }
-        else items(popular.filter { it.link !in mine }) { addon -> AddonRow(addon, AddonAction.Install, state) }
+        addonBrowser(state, mine)
     }
 }

@@ -45,6 +45,11 @@ class SettingsState {
     var filmsSize by mutableStateOf<ULong?>(null)
     var ip by mutableStateOf<String?>(null)
     var clearing by mutableStateOf(false)
+    // Browserul de add-on-uri: tabul (0 oficiale, 1 comunitate) și căutarea în el.
+    var tab by mutableStateOf(0)
+    var query by mutableStateOf("")
+    // Manifestul linkului lipit, citit înainte de instalare (AddonCheck.kt).
+    var checked by mutableStateOf<AddonInfo?>(null)
 }
 
 @Composable
@@ -78,10 +83,7 @@ fun SettingsScreen(state: SettingsState, updater: Updater, onBack: () -> Unit) {
         item { SectionTitle(stringResource(R.string.installed)) }
         if (state.installed.isEmpty()) item { SettingsNote(stringResource(R.string.no_addons, stringResource(R.string.play))) }
         items(state.installed) { addon -> AddonRow(addon, AddonAction.Remove, state) }
-        item { SectionTitle(stringResource(R.string.popular)) }
-        val popular = state.popular
-        if (popular == null) item { SearchWaiting() }
-        else items(popular.filter { it.link !in mine }) { addon -> AddonRow(addon, AddonAction.Install, state) }
+        addonBrowser(state, mine)
     }
 }
 

@@ -300,4 +300,14 @@
     <string name="doing_seeding">قيد المشاركة</string>
     <string name="doing_paused">متوقف مؤقتاً</string>
     <string name="doing_busy">قيد التحضير</string>
+    <string name="addons_official">الإضافات الرسمية</string>
+    <string name="addons_community">إضافات المجتمع</string>
+    <string name="addons_search">ابحث عن إضافات</string>
+    <string name="addons_none_match">لا توجد إضافة مطابقة.</string>
+    <string name="addon_sees">سترى هذه الإضافة ما تبحث عنه وما تشاهده.</string>
+    <string name="addon_gives_catalogs">كتالوجات</string>
+    <string name="addon_gives_sources">مصادر</string>
+    <string name="addon_gives_subs">ترجمات</string>
+    <string name="addon_configure">إعداد</string>
+    <string name="addon_check">تحقّق</string>
 </resources>

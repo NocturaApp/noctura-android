@@ -295,4 +295,14 @@
     <string name="doing_seeding">共有中</string>
     <string name="doing_paused">一時停止</string>
     <string name="doing_busy">準備中</string>
+    <string name="addons_official">公式アドオン</string>
+    <string name="addons_community">コミュニティアドオン</string>
+    <string name="addons_search">アドオンを検索</string>
+    <string name="addons_none_match">一致するアドオンはありません。</string>
+    <string name="addon_sees">このアドオンはあなたの検索内容と視聴内容を見ることができます。</string>
+    <string name="addon_gives_catalogs">カタログ</string>
+    <string name="addon_gives_sources">ソース</string>
+    <string name="addon_gives_subs">字幕</string>
+    <string name="addon_configure">設定</string>
+    <string name="addon_check">確認</string>
 </resources>

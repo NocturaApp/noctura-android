@@ -295,4 +295,14 @@
     <string name="doing_seeding">做种中</string>
     <string name="doing_paused">已暂停</string>
     <string name="doing_busy">准备中</string>
+    <string name="addons_official">官方插件</string>
+    <string name="addons_community">社区插件</string>
+    <string name="addons_search">搜索插件</string>
+    <string name="addons_none_match">没有匹配的插件。</string>
+    <string name="addon_sees">该插件会看到你搜索和观看的内容。</string>
+    <string name="addon_gives_catalogs">目录</string>
+    <string name="addon_gives_sources">片源</string>
+    <string name="addon_gives_subs">字幕</string>
+    <string name="addon_configure">配置</string>
+    <string name="addon_check">检查</string>
 </resources>

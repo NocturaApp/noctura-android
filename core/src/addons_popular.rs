@@ -1,14 +1,14 @@
 //! Lista din care omul alege add-on-uri, în aceeași ordine ca pe desktop
 //! (`addon_lists.rs` acolo): întâi cele oficiale ale Stremio, apoi cele ale
 //! comunității de pe stremio-addons.net, cele mai populare primele. Păstrăm doar
-//! add-on-urile pentru filme și seriale care merg fără configurare și lăsăm
-//! deoparte pe cele pentru adulți (`addons_adult.rs`).
+//! add-on-urile pentru filme și seriale și lăsăm deoparte pe cele pentru adulți
+//! (`addons_adult.rs`). Unul care cere configurare vine cu pagina lui.
 
 use noctura_addons::{Addon, Listed, parse_collection};
 
 use crate::addons_adult::adult;
 use crate::addons_order::{by_popularity, slugs};
-use crate::addons_store::{AddonInfo, info};
+use crate::addons_info::{AddonInfo, info};
 use crate::net::{http, runtime};
 use crate::{cinemeta, opensubtitles};
 
@@ -18,30 +18,34 @@ const COMMUNITY: &str = "https://stremio-addons.net/api/addon_catalog/all/stremi
 const POPULAR: &str = "https://stremio-addons.net/addons?sort=popular&page=";
 const POPULAR_PAGES: u32 = 3;
 /// Pe un ecran de telefon o listă mai lungă nu mai e citită de nimeni.
-const MOST: usize = 40;
+const MOST: usize = 80;
 
 #[uniffi::export]
 pub fn popular_addons() -> Vec<AddonInfo> {
-    let listed = runtime().block_on(fetch_all());
+    let (official, community) = runtime().block_on(fetch_all());
     let mut list = Vec::new();
-    for listed in listed {
-        if usable(&listed) && list.len() < MOST {
-            let addon = Addon { link: listed.link.clone(), manifest: listed.manifest.clone() };
-            list.push(info(&addon));
-        }
-    }
+    add_usable(&mut list, official, true);
+    add_usable(&mut list, community, false);
     list
 }
 
-async fn fetch_all() -> Vec<Listed> {
+fn add_usable(list: &mut Vec<AddonInfo>, found: Vec<Listed>, official: bool) {
+    for listed in found {
+        if usable(&listed) && list.len() < MOST {
+            let addon = Addon { link: listed.link, manifest: listed.manifest };
+            list.push(info(&addon, official));
+        }
+    }
+}
+
+async fn fetch_all() -> (Vec<Listed>, Vec<Listed>) {
     let mut popular = Vec::new();
     for page in 1..=POPULAR_PAGES {
         let html = text(&format!("{POPULAR}{page}")).await.unwrap_or_default();
         popular.extend(slugs(&html));
     }
-    let mut all = collection(OFFICIAL).await;
-    all.extend(by_popularity(collection(COMMUNITY).await, &popular));
-    all
+    let official = collection(OFFICIAL).await;
+    (official, by_popularity(collection(COMMUNITY).await, &popular))
 }
 
 async fn collection(url: &str) -> Vec<Listed> {
@@ -66,6 +70,5 @@ fn usable(listed: &Listed) -> bool {
     let films = manifest.types.iter().any(|kind| kind == "movie" || kind == "series");
     let builtin = link == cinemeta::LINK || link == opensubtitles::LINK;
     let local = link.contains("://127.0.0.1") || link.contains("://localhost");
-    let ready = !manifest.behavior_hints.configuration_required;
-    films && ready && !builtin && !local && link.ends_with("/manifest.json") && !adult(manifest)
+    films && !builtin && !local && link.ends_with("/manifest.json") && !adult(manifest)
 }

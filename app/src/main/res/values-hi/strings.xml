@@ -296,4 +296,14 @@
     <string name="doing_seeding">साझा हो रहा है</string>
     <string name="doing_paused">रुका हुआ</string>
     <string name="doing_busy">तैयार हो रहा है</string>
+    <string name="addons_official">आधिकारिक ऐड-ऑन</string>
+    <string name="addons_community">कम्युनिटी ऐड-ऑन</string>
+    <string name="addons_search">ऐड-ऑन खोजें</string>
+    <string name="addons_none_match">कोई ऐड-ऑन मेल नहीं खाता।</string>
+    <string name="addon_sees">यह ऐड-ऑन देखेगा कि आप क्या खोजते और देखते हैं।</string>
+    <string name="addon_gives_catalogs">कैटलॉग</string>
+    <string name="addon_gives_sources">स्रोत</string>
+    <string name="addon_gives_subs">सबटाइटल</string>
+    <string name="addon_configure">कॉन्फ़िगर करें</string>
+    <string name="addon_check">जाँचें</string>
 </resources>

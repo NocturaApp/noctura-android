@@ -296,4 +296,14 @@
     <string name="doing_seeding">শেয়ার হচ্ছে</string>
     <string name="doing_paused">বিরতিতে</string>
     <string name="doing_busy">প্রস্তুত হচ্ছে</string>
+    <string name="addons_official">অফিসিয়াল অ্যাড-অন</string>
+    <string name="addons_community">কমিউনিটি অ্যাড-অন</string>
+    <string name="addons_search">অ্যাড-অন খুঁজুন</string>
+    <string name="addons_none_match">কোনো অ্যাড-অন মেলেনি।</string>
+    <string name="addon_sees">এই অ্যাড-অন দেখবে আপনি কী খোঁজেন ও কী দেখেন।</string>
+    <string name="addon_gives_catalogs">ক্যাটালগ</string>
+    <string name="addon_gives_sources">সোর্স</string>
+    <string name="addon_gives_subs">সাবটাইটেল</string>
+    <string name="addon_configure">কনফিগার করুন</string>
+    <string name="addon_check">যাচাই করুন</string>
 </resources>
