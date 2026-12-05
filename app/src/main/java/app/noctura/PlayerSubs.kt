@@ -24,6 +24,11 @@ fun applySubtitlePrefs(prefs: Prefs) {
     MPVLib.setPropertyDouble("sub-scale", SCALES.getOrElse(prefs.subSize.toInt()) { 1.0 })
     MPVLib.setPropertyString("sub-border-style", if (prefs.subBox) "background-box" else "outline-and-shadow")
     MPVLib.setPropertyString("sub-back-color", "#99000000")
+    // Ca pe desktop: jos pe imagine, cu stilul nostru, oricum ar fi scris fișierul.
+    // Fișierele .ass (și .vtt, pe care mpv le face .ass) își aduc locul lor, des
+    // sus pe ecran, iar fără `force` mărimea și fundalul din Setări nu le schimbă.
+    MPVLib.setPropertyString("sub-pos", "100")
+    MPVLib.setPropertyString("sub-ass-override", "force")
 }
 
 /// Caută subtitrările; dacă filmul nu are una în limba aleasă, o pornește pe prima găsită.
