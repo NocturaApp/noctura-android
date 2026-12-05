@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Source
 import uniffi.noctura_mobile.findSources
+import uniffi.noctura_mobile.rememberSource
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
@@ -50,7 +51,10 @@ fun SourceSheet(request: PlayRequest, stalled: Boolean, onDismiss: () -> Unit, o
                 QualityChips(found, shown, onPick = { shown = it })
                 LazyColumn {
                     items(found.filter { shown == 0u || qualityStep(it.quality) == shown }) { source ->
-                        SourceRow(source) { onPlay(request.copy(link = source.link)) }
+                        SourceRow(source) {
+                            remember(request, source, found)
+                            onPlay(request.copy(link = source.link))
+                        }
                     }
                 }
             }
@@ -64,4 +68,12 @@ private fun Waiting() {
         CircularProgressIndicator(color = Noctura.Accent)
         Text(stringResource(R.string.looking_for_versions), color = Noctura.TextMuted, modifier = Modifier.padding(top = 72.dp))
     }
+}
+
+/// Ținută minte pentru data viitoare, ca pe desktop. Sursa pe care „Redă” ar alege-o
+/// oricum nu e o alegere: altfel titlul ar rămâne legat de ea și când apare una mai bună.
+private fun remember(request: PlayRequest, picked: Source, found: List<Source>) {
+    val best = found.firstOrNull { !it.chosen }
+    val key = if (picked.key == best?.key) null else picked.key
+    Thread { rememberSource(request.id, key) }.start()
 }

@@ -49,7 +49,7 @@ fun PrefetchNext(next: PlayRequest?, mpv: Mpv) {
     LaunchedEffect(next, near) {
         if (next == null || !near) return@LaunchedEffect
         withContext(Dispatchers.IO) {
-            val sources = findSources(next.kind, next.id)
+            val sources = toStart(findSources(next.kind, next.id), null)
             if (sources.isEmpty()) return@withContext
             val started = startPlaying(sources, next.season?.toUInt(), next.episode?.toUInt())
             if (started.url != null) Prefetch.keep(next, started)

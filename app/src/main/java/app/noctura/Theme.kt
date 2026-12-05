@@ -22,6 +22,8 @@ object Noctura {
     val Accent = Color(0xFFFF7A59)
     // Galbenul de avertizare, de pildă pentru „adresa IP e la vedere”.
     val Warn = Color(0xFFF5C46B)
+    // Verde pentru ce e bine: protejat, „Aleasă de tine”.
+    val Safe = Color(0xFF6BD49A)
 }
 
 @Composable

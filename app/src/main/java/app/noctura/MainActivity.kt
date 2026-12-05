@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
 import coil3.svg.SvgDecoder
+import uniffi.noctura_mobile.setAppLanguage
 import uniffi.noctura_mobile.setFolders
 
 class MainActivity : ComponentActivity() {
@@ -26,6 +27,8 @@ class MainActivity : ComponentActivity() {
         Texts.context = applicationContext
         // Rust nu știe singur unde are voie aplicația să scrie pe Android.
         setFolders(filesDir.path, cacheDir.path)
+        // „Redă” ocolește dublajele într-o limbă pe care omul n-a ales-o (source_lang.rs).
+        setAppLanguage(appLanguage(this))
         hideStatusBar()
         setContent {
             // Avatarele profilurilor sunt SVG; posterele trec mai departe ca până acum.

@@ -25,7 +25,7 @@ fun LazyListScope.titleBody(details: Details, extras: TitleExtras, inList: Boole
     item { TitleActions(inList, extras.thumb, acts.list, acts.thumb) }
     if (details.episodes.isNotEmpty()) {
         item {
-            Episodes(details.episodes, onPick = { episode ->
+            Episodes(details.episodes, extras.seen, extras.resume?.season, onPick = { episode ->
                 acts.play(PlayRequest(details.kind, episode.id, details.name, episode.season.toInt(), episode.number.toInt(), details.poster))
             })
         }

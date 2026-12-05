@@ -1,7 +1,7 @@
 // Episoadele unui serial: sezoanele ca butoane pe un rând (ușor de atins cu
 // degetul, fără meniu derulant), apoi episoadele sezonului ales, fiecare cu
 // imaginea lui, numele și descrierea, ca pe Netflix pe telefon. Atingerea
-// unui episod îl pornește.
+// unui episod îl pornește. Episoadele începute au o bară, cele văzute o bifă.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -25,13 +25,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import uniffi.noctura_mobile.Episode
+import uniffi.noctura_mobile.Seen
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 @Composable
-fun Episodes(episodes: List<Episode>, onPick: (Episode) -> Unit) {
+fun Episodes(episodes: List<Episode>, seen: List<Seen>, resumeSeason: UInt?, onPick: (Episode) -> Unit) {
     val seasons = episodes.map { it.season }.distinct()
-    var season by remember(episodes) { mutableStateOf(seasons.first()) }
+    // Pagina se deschide la sezonul la care a rămas omul, nu mereu la primul.
+    val start = resumeSeason?.takeIf { it in seasons } ?: seasons.first()
+    var season by remember(episodes, start) { mutableStateOf(start) }
 
     Column(Modifier.padding(top = 20.dp)) {
         RowTitle(stringResource(R.string.episodes))
@@ -40,7 +43,7 @@ fun Episodes(episodes: List<Episode>, onPick: (Episode) -> Unit) {
         }
         for (episode in episodes) {
             if (episode.season == season) {
-                EpisodeRow(episode, onPick)
+                EpisodeRow(episode, seen.find { it.season == episode.season && it.episode == episode.number }, onPick)
             }
         }
     }

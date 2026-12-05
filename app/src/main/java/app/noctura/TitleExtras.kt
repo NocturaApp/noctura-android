@@ -6,6 +6,8 @@ package app.noctura
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Details
+import uniffi.noctura_mobile.episodesSeen
+import uniffi.noctura_mobile.resumeTitle
 import uniffi.noctura_mobile.setThumb
 import uniffi.noctura_mobile.similarTitles
 import uniffi.noctura_mobile.syncNow
@@ -18,6 +20,12 @@ class TitleActs(
     val list: () -> Unit,
     val thumb: (String) -> Unit,
 )
+
+/// Unde a rămas omul la titlu și la fiecare episod; citit din nou la întoarcerea din player.
+suspend fun readProgress(id: String, extras: TitleExtras) {
+    extras.resume = withContext(Dispatchers.IO) { resumeTitle(id) }
+    extras.seen = withContext(Dispatchers.IO) { episodesSeen(id) }
+}
 
 suspend fun loadExtras(details: Details, extras: TitleExtras) {
     extras.thumb = withContext(Dispatchers.IO) { thumbOf(details.id) }

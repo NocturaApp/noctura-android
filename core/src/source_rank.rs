@@ -1,5 +1,6 @@
-//! Ordinea surselor pentru „Redă”, mai simplă decât pe desktop: filmările din
-//! sală la coadă, apoi calitatea potrivită unui telefon, apoi seederii. Pe un
+//! Ordinea surselor pentru „Redă”, mai simplă decât pe desktop: întâi sursa
+//! aleasă de om, apoi filmările din sală, dublajele străine și Dolby Vision fără
+//! HDR la coadă, apoi calitatea potrivită unui telefon, apoi seederii. Pe un
 //! ecran mic 1080p arată la fel ca 4K și vine de câteva ori mai repede.
 
 use std::cmp::Reverse;
@@ -27,7 +28,10 @@ pub fn rank(sources: &mut [Source]) {
     let wanted = crate::prefs::get_prefs().quality;
     sources.sort_by_key(|source| {
         (
+            !source.chosen,
             source.cam,
+            source.foreign,
+            source.dv_only,
             Reverse(quality_points(source.quality, wanted)),
             Reverse(source.seeders.unwrap_or(0)),
         )

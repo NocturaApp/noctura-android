@@ -230,4 +230,5 @@
     <string name="protected_on">Terlindungi</string>
     <string name="protected_off">Tidak terlindungi</string>
     <string name="source_stalled">Sumber ini macet sejak tadi. Sumber lain mungkin lebih cepat.</string>
+    <string name="chosen_by_you">Pilihan Anda</string>
 </resources>

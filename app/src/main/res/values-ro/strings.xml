@@ -232,4 +232,5 @@
     <string name="protected_on">Protejat</string>
     <string name="protected_off">Neprotejat</string>
     <string name="source_stalled">Sursa asta stă de ceva vreme. Alta ar putea porni mai repede.</string>
+    <string name="chosen_by_you">Aleasă de tine</string>
 </resources>

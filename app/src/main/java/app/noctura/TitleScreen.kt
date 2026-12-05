@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Card
 import uniffi.noctura_mobile.Details
 import uniffi.noctura_mobile.Resume
-import uniffi.noctura_mobile.resumeTitle
+import uniffi.noctura_mobile.Seen
 import uniffi.noctura_mobile.titleDetails
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -36,6 +36,8 @@ import androidx.compose.runtime.setValue
 /// Ce știe pagina în afară de detalii: unde ai rămas, aprecierea, titlurile asemănătoare.
 class TitleExtras {
     var resume by mutableStateOf<Resume?>(null)
+    // Cât s-a văzut din fiecare episod, pentru lista de episoade.
+    var seen by mutableStateOf<List<Seen>>(emptyList())
     var thumb by mutableStateOf("none")
     var similar by mutableStateOf<List<Card>>(emptyList())
     // Cererea pentru care e deschisă foaia „Altă sursă”; `null` când e închisă.
@@ -53,9 +55,9 @@ fun TitleScreen(card: Card, myList: MyList, onBack: () -> Unit, onOpen: (Card) -
     // Citit din nou la întoarcerea din player, ca „Continuă” să fie la zi.
     val back = backFromPlayer()
     LaunchedEffect(back) {
-        extras.resume = withContext(Dispatchers.IO) { resumeTitle(card.id) }
+        readProgress(card.id, extras)
         delay(PLAYER_SAVES_MS)
-        extras.resume = withContext(Dispatchers.IO) { resumeTitle(card.id) }
+        readProgress(card.id, extras)
     }
     LaunchedEffect(attempt) {
         failed = false

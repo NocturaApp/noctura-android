@@ -8,7 +8,7 @@ const CAM_WORDS: [&str; 10] = [
     "cam", "camrip", "hdcam", "ts", "hdts", "telesync", "tc", "hdtc", "telecine", "pdvd",
 ];
 
-fn words(text: &str) -> Vec<String> {
+pub fn words(text: &str) -> Vec<String> {
     let mut list = Vec::new();
     for word in text.to_lowercase().split(|c: char| !c.is_alphanumeric()) {
         if !word.is_empty() {

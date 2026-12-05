@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import uniffi.noctura_mobile.Source
 import uniffi.noctura_mobile.Started
 import uniffi.noctura_mobile.findSources
 import uniffi.noctura_mobile.installedAddons
@@ -23,8 +24,7 @@ suspend fun startFilm(request: PlayRequest, mpv: Mpv, state: PlayerState) {
         return
     }
     val found = withContext(Dispatchers.IO) { findSources(request.kind, request.id) }
-    // Sursa aleasă de om pornește singură, fără cursă; dacă a dispărut între timp, alegem noi.
-    val sources = found.filter { it.link == request.link }.ifEmpty { found }
+    val sources = toStart(found, request.link)
     if (sources.isEmpty()) {
         fail(state, noSources())
         return
@@ -76,3 +76,8 @@ private fun fail(state: PlayerState, message: String) {
     state.message = message
     state.failed = true
 }
+
+/// Sursa aleasă acum în „Altă sursă”, apoi cea aleasă data trecută, pornesc
+/// singure, fără cursă; dacă au dispărut între timp, alegem noi dintre toate.
+fun toStart(found: List<Source>, link: String?): List<Source> =
+    found.filter { it.link == link }.ifEmpty { found.filter { it.chosen }.take(1) }.ifEmpty { found }

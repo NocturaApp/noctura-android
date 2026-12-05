@@ -1,6 +1,7 @@
 // Un rând din „Altă sursă”, ca pe desktop (`details_stream_row.rs`): calitatea
 // ca etichetă și numele fișierului, apoi seederii, mărimea și add-on-ul mărunt
-// dedesubt. Filmările din sală se văd, dar estompat.
+// dedesubt, cu steagurile limbilor. Filmările din sală și dublajele străine se
+// văd, dar estompat; sursa aleasă data trecută are „Aleasă de tine” cu verde.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -17,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -26,7 +28,7 @@ import uniffi.noctura_mobile.Source
 @Composable
 fun SourceRow(source: Source, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).alpha(if (source.cam) 0.45f else 1f)
+        Modifier.fillMaxWidth().clickable(onClick = onClick).alpha(if (source.cam || source.foreign) 0.45f else 1f)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -37,6 +39,7 @@ fun SourceRow(source: Source, onClick: () -> Unit) {
         Column(Modifier.padding(start = 12.dp)) {
             Text(source.filename ?: source.label, color = Noctura.Text, fontSize = 14.sp, maxLines = 2)
             Text(facts(source), color = Noctura.TextMuted, fontSize = 12.sp, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+            if (source.chosen) Text(stringResource(R.string.chosen_by_you), color = Noctura.Safe, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
         }
     }
 }
@@ -47,5 +50,7 @@ private fun facts(source: Source): String {
     source.seeders?.let { parts.add(text(R.string.seeders, it.toString())) }
     source.size?.let { parts.add(it) }
     parts.add(source.addon)
+    // Cinci steaguri încap pe rând; restul se numără, ca pe desktop.
+    if (source.flags.isNotEmpty()) parts.add(source.flags.take(5).joinToString(" ") + if (source.flags.size > 5) " +${source.flags.size - 5}" else "")
     return parts.joinToString(" · ")
 }

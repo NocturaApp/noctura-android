@@ -1,20 +1,16 @@
 // Un episod din listă: imaginea lată în stânga, numărul și numele în dreapta,
 // data sub ele, iar descrierea pe toată lățimea, tăiată la trei rânduri ca
-// lista să rămână ușor de parcurs.
+// lista să rămână ușor de parcurs. Ce s-a văzut din el arată `EpisodeImage.kt`.
 package app.noctura
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -23,12 +19,13 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import uniffi.noctura_mobile.Episode
+import uniffi.noctura_mobile.Seen
 
 @Composable
-fun EpisodeRow(episode: Episode, onPick: (Episode) -> Unit) {
+fun EpisodeRow(episode: Episode, seen: Seen?, onPick: (Episode) -> Unit) {
     Column(Modifier.clickable { onPick(episode) }.padding(horizontal = 16.dp, vertical = 10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Artwork(episode.thumbnail, null, Modifier.width(130.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(4.dp)))
+            EpisodeImage(episode, seen)
             Column(Modifier.padding(start = 12.dp)) {
                 Text(
                     "${episode.number}. ${episode.title}",

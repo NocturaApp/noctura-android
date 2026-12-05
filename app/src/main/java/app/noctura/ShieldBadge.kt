@@ -9,17 +9,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Safe = Color(0xFF6BD49A)
 
 @Composable
 fun ShieldBadge(shielded: Boolean) {
-    val color = if (shielded) Safe else Noctura.Warn
+    val color = if (shielded) Noctura.Safe else Noctura.Warn
     val label = stringResource(if (shielded) R.string.protected_on else R.string.protected_off)
     Text(
         label, color = color, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,

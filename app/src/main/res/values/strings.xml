@@ -231,4 +231,5 @@
     <string name="protected_on">Protected</string>
     <string name="protected_off">Not protected</string>
     <string name="source_stalled">This source has been stuck for a while. Another one may start faster.</string>
+    <string name="chosen_by_you">Chosen by you</string>
 </resources>

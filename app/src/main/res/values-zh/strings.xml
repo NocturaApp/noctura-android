@@ -230,4 +230,5 @@
     <string name="protected_on">已保护</string>
     <string name="protected_off">未保护</string>
     <string name="source_stalled">该来源已卡住一段时间。换一个可能更快。</string>
+    <string name="chosen_by_you">你选择的</string>
 </resources>

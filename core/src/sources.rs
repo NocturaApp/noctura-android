@@ -6,6 +6,9 @@ use noctura_addons::{Addon, Play, Stream};
 
 use crate::addons_store::load;
 use crate::net::{http, runtime};
+use crate::source_chosen::key_of;
+use crate::source_hdr::dolby_vision_only;
+use crate::source_lang::{flags, foreign_only};
 use crate::source_text::{is_cam, quality, seeders, size};
 
 #[derive(uniffi::Record, Clone)]
@@ -23,6 +26,15 @@ pub struct Source {
     pub torrent: bool,
     pub file_idx: Option<u32>,
     pub filename: Option<String>,
+    /// Steagurile limbilor puse de add-on („🇬🇧”, „🇷🇺”).
+    pub flags: Vec<String>,
+    /// Doar dublaj într-o limbă pe care omul n-o vorbește (`source_lang.rs`).
+    pub foreign: bool,
+    /// Dolby Vision fără HDR: culori greșite în mpv (`source_hdr.rs`).
+    pub dv_only: bool,
+    /// Ce o deosebește de altele, pentru „Aleasă de tine” (`source_chosen.rs`).
+    pub key: String,
+    pub chosen: bool,
 }
 
 /// `id` e id-ul IMDb al filmului sau al episodului (`tt…:sezon:episod`).
@@ -38,6 +50,11 @@ pub fn find_sources(kind: String, id: String) -> Vec<Source> {
     let mut sources = Vec::new();
     for task in tasks {
         sources.extend(runtime().block_on(task).unwrap_or_default());
+    }
+    if let Some(chosen) = crate::source_chosen::chosen_key(&id) {
+        for source in &mut sources {
+            source.chosen = crate::source_chosen::same(&chosen, &source.key);
+        }
     }
     crate::source_rank::rank(&mut sources);
     sources
@@ -67,16 +84,22 @@ fn source(addon: &str, stream: &Stream) -> Option<Source> {
         Play::Url(url) => (url, false, None, None),
         Play::External(_) => return None,
     };
+    let file_idx = file_idx.map(|index| index as u32);
     Some(Source {
         addon: addon.to_string(),
         quality: quality(&label).unwrap_or(0),
         seeders: seeders(&label),
         size: size(&label),
         cam: is_cam(&label),
+        flags: flags(&label),
+        foreign: foreign_only(&label),
+        dv_only: dolby_vision_only(&label),
+        key: key_of(&link, file_idx),
+        chosen: false,
         label,
         link,
         torrent,
-        file_idx: file_idx.map(|index| index as u32),
+        file_idx,
         filename,
     })
 }
