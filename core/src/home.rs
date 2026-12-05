@@ -1,8 +1,9 @@
 //! Rândurile de pe Acasă: ce e popular și ce e bine notat la Cinemeta, apoi
 //! genurile, ca pe desktop. Un titlu apare o singură dată pe ecran: rândurile de
 //! mai jos îl pierd, altfel aceleași postere s-ar repeta din rând în rând.
-//! Rândurile genurilor vin într-o ordine nouă la fiecare pornire, ca Acasă să
-//! nu arate mereu la fel (desktopul face la fel cu `jitter.rs`).
+//! Rândurile genurilor alese la configurare vin primele; celelalte vin într-o
+//! ordine nouă la fiecare pornire, ca Acasă să nu arate mereu la fel (desktopul
+//! face la fel cu `jitter.rs`).
 
 use std::collections::HashSet;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -26,8 +27,8 @@ pub fn home_rows() -> Vec<Row> {
         Wanted::rated("movie"),
         Wanted::rated("series"),
     ];
-    for genre in shuffled(&GENRES) {
-        wanted.push(Wanted::top(&format!("genre:{genre}"), "movie", genre));
+    for genre in genre_order(&crate::taste_start::start_taste().genres) {
+        wanted.push(Wanted::top(&format!("genre:{genre}"), "movie", &genre));
     }
     once_each(fetch_rows(wanted))
 }
@@ -43,6 +44,17 @@ pub fn once_each(rows: Vec<Row>) -> Vec<Row> {
         }
     }
     kept
+}
+
+/// Întâi genurile alese de om, în ordinea lor, apoi restul, amestecate.
+fn genre_order(chosen: &[String]) -> Vec<String> {
+    let mut order = chosen.to_vec();
+    for genre in shuffled(&GENRES) {
+        if !order.iter().any(|known| known == genre) {
+            order.push(genre.to_string());
+        }
+    }
+    order
 }
 
 /// Altă ordine la fiecare pornire, fără o bibliotecă de numere aleatoare.
@@ -68,6 +80,14 @@ mod tests {
             cards.push(Card { id: id.to_string(), kind: "movie".into(), name: String::new(), poster: None, year: None, rating: None, genres: Vec::new() });
         }
         Row { title: "t".into(), cards }
+    }
+
+    #[test]
+    fn chosen_genres_come_first_once() {
+        let order = genre_order(&["Western".to_string(), "Comedy".to_string()]);
+        assert_eq!(order[..2], ["Western".to_string(), "Comedy".to_string()]);
+        assert_eq!(order.iter().filter(|genre| *genre == "Comedy").count(), 1);
+        assert_eq!(order.len(), GENRES.len() + 1);
     }
 
     #[test]

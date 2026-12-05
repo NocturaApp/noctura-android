@@ -189,7 +189,7 @@
     <string name="setup_sources_title">সিনেমা কোথা থেকে আসে</string>
     <string name="setup_sources_note">Noctura-তে নিজের কোনো সিনেমা নেই: অ্যাড-অন সেগুলো খুঁজে দেয়। অন্তত একটি যোগ করুন, যাতে “চালান” কোথাও থেকে শুরু করতে পারে।</string>
     <string name="setup_taste_title">আপনার কী পছন্দ?</string>
-    <string name="setup_taste_note">পছন্দের কয়েকটি সিনেমায় ট্যাপ করুন। হোম প্রথম দিন থেকেই সেগুলো থেকে শুরু করে।</string>
+    <string name="setup_taste_note">পছন্দের জনরা আর যুগ বেছে নিন, তারপর পছন্দের কয়েকটি সিনেমায় ট্যাপ করুন। হোম প্রথম দিন থেকেই সেগুলো থেকে শুরু করে।</string>
     <string name="setup_who_title">কে দেখছে?</string>
     <string name="setup_who_note">প্রত্যেকের নিজের প্রোফাইল, নিজের তালিকা, অগ্রগতি আর সুপারিশসহ।</string>
     <string name="setup_quality_note">“চালান” প্রথমে যা খোঁজে। যেকোনো সময় সেটিংসে বদলানো যায়।</string>
@@ -202,4 +202,7 @@
     <string name="setup_sum_connection">সংযোগ</string>
     <string name="setup_sum_addons">অ্যাড-অন</string>
     <string name="setup_sum_liked">পছন্দের সিনেমা</string>
+    <string name="setup_eras">যুগ</string>
+    <string name="era_classics">ক্লাসিক</string>
+    <string name="setup_films">সিনেমা</string>
 </resources>

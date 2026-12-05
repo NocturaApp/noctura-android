@@ -189,7 +189,7 @@
     <string name="setup_sources_title">Where the films come from</string>
     <string name="setup_sources_note">Noctura doesn\'t come with films: add-ons find them. Add at least one, so “Play” has somewhere to start from.</string>
     <string name="setup_taste_title">What do you like?</string>
-    <string name="setup_taste_note">Tap a few films you liked. Home starts from them, from the very first day.</string>
+    <string name="setup_taste_note">Pick the genres and eras you enjoy, then tap a few films you liked. Home starts from them, from the very first day.</string>
     <string name="setup_who_title">Who\'s watching?</string>
     <string name="setup_who_note">Everyone gets their own profile, with their own list, progress and recommendations.</string>
     <string name="setup_quality_note">What “Play” looks for first. You can change it any time in Settings.</string>
@@ -202,4 +202,7 @@
     <string name="setup_sum_connection">Connection</string>
     <string name="setup_sum_addons">Add-ons</string>
     <string name="setup_sum_liked">Films you like</string>
+    <string name="setup_eras">Eras</string>
+    <string name="era_classics">Classics</string>
+    <string name="setup_films">Films</string>
 </resources>

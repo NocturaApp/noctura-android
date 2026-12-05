@@ -188,7 +188,7 @@
     <string name="setup_sources_title">映画はどこから？</string>
     <string name="setup_sources_note">Noctura には映画が入っていません。アドオンが探します。「再生」で始められるよう、少なくとも 1 つ追加してください。</string>
     <string name="setup_taste_title">好きなものは？</string>
-    <string name="setup_taste_note">気に入った映画をいくつかタップしてください。ホームは初日からそれをもとにおすすめします。</string>
+    <string name="setup_taste_note">好きなジャンルと年代を選び、気に入った映画をいくつかタップしてください。ホームは初日からそれをもとにおすすめします。</string>
     <string name="setup_who_title">誰が観ますか？</string>
     <string name="setup_who_note">一人ひとりに自分のプロフィールがあり、リスト、進行状況、おすすめも別々です。</string>
     <string name="setup_quality_note">「再生」が最初に探す画質です。設定からいつでも変更できます。</string>
@@ -201,4 +201,7 @@
     <string name="setup_sum_connection">接続</string>
     <string name="setup_sum_addons">アドオン</string>
     <string name="setup_sum_liked">好きな映画</string>
+    <string name="setup_eras">年代</string>
+    <string name="era_classics">クラシック</string>
+    <string name="setup_films">映画</string>
 </resources>

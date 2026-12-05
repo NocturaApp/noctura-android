@@ -190,7 +190,7 @@
     <string name="setup_sources_title">De dónde vienen las películas</string>
     <string name="setup_sources_note">Noctura no trae películas: los add-ons las encuentran. Añade al menos uno para que “Reproducir” tenga desde dónde empezar.</string>
     <string name="setup_taste_title">¿Qué te gusta?</string>
-    <string name="setup_taste_note">Toca algunas películas que te gustaron. Inicio parte de ellas desde el primer día.</string>
+    <string name="setup_taste_note">Elige los géneros y las épocas que te gustan y toca algunas películas que te gustaron. Inicio parte de ellas desde el primer día.</string>
     <string name="setup_who_title">¿Quién está viendo?</string>
     <string name="setup_who_note">Cada persona tiene su perfil, con su lista, su progreso y sus recomendaciones.</string>
     <string name="setup_quality_note">Lo que “Reproducir” busca primero. Puedes cambiarlo cuando quieras en Ajustes.</string>
@@ -203,4 +203,7 @@
     <string name="setup_sum_connection">Conexión</string>
     <string name="setup_sum_addons">Add-ons</string>
     <string name="setup_sum_liked">Películas que te gustan</string>
+    <string name="setup_eras">Épocas</string>
+    <string name="era_classics">Clásicos</string>
+    <string name="setup_films">Películas</string>
 </resources>

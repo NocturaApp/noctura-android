@@ -190,7 +190,7 @@
     <string name="setup_sources_title">D’où viennent les films</string>
     <string name="setup_sources_note">Noctura ne fournit pas de films : les add-ons les trouvent. Ajoutez-en au moins un pour que « Lecture » ait de quoi démarrer.</string>
     <string name="setup_taste_title">Qu’aimez-vous ?</string>
-    <string name="setup_taste_note">Touchez quelques films que vous avez aimés. L’accueil part d’eux dès le premier jour.</string>
+    <string name="setup_taste_note">Choisissez les genres et les époques que vous aimez, puis touchez quelques films que vous avez aimés. L’accueil part d’eux dès le premier jour.</string>
     <string name="setup_who_title">Qui regarde ?</string>
     <string name="setup_who_note">Chacun a son profil, avec sa liste, sa progression et ses recommandations.</string>
     <string name="setup_quality_note">Ce que « Lecture » cherche d’abord. Modifiable à tout moment dans Réglages.</string>
@@ -203,4 +203,7 @@
     <string name="setup_sum_connection">Connexion</string>
     <string name="setup_sum_addons">Add-ons</string>
     <string name="setup_sum_liked">Films aimés</string>
+    <string name="setup_eras">Époques</string>
+    <string name="era_classics">Classiques</string>
+    <string name="setup_films">Films</string>
 </resources>

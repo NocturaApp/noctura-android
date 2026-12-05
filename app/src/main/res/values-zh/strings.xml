@@ -188,7 +188,7 @@
     <string name="setup_sources_title">电影从哪里来</string>
     <string name="setup_sources_note">Noctura 本身不带电影：由附加组件来查找。至少添加一个，“播放”才有地方开始。</string>
     <string name="setup_taste_title">你喜欢什么？</string>
-    <string name="setup_taste_note">点几部你喜欢过的电影。首页从第一天起就会以它们为起点。</string>
+    <string name="setup_taste_note">选出你喜欢的类型和年代，再点几部你喜欢过的电影。首页从第一天起就会以它们为起点。</string>
     <string name="setup_who_title">谁在观看？</string>
     <string name="setup_who_note">每个人都有自己的个人资料，有自己的列表、进度和推荐。</string>
     <string name="setup_quality_note">“播放”首先寻找的画质。随时可以在设置中更改。</string>
@@ -201,4 +201,7 @@
     <string name="setup_sum_connection">连接</string>
     <string name="setup_sum_addons">附加组件</string>
     <string name="setup_sum_liked">喜欢的电影</string>
+    <string name="setup_eras">年代</string>
+    <string name="era_classics">经典</string>
+    <string name="setup_films">电影</string>
 </resources>

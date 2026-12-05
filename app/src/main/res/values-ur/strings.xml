@@ -189,7 +189,7 @@
     <string name="setup_sources_title">فلمیں کہاں سے آتی ہیں</string>
     <string name="setup_sources_note">Noctura کے ساتھ فلمیں نہیں آتیں: ایڈ آنز انہیں ڈھونڈتے ہیں۔ کم از کم ایک شامل کریں تاکہ “چلائیں” کہیں سے شروع کر سکے۔</string>
     <string name="setup_taste_title">آپ کو کیا پسند ہے؟</string>
-    <string name="setup_taste_note">چند فلموں پر ٹیپ کریں جو آپ کو پسند آئیں۔ ہوم پہلے دن سے انہی سے شروع کرتا ہے۔</string>
+    <string name="setup_taste_note">اپنی پسند کے اصناف اور ادوار چنیں، پھر چند فلموں پر ٹیپ کریں جو آپ کو پسند آئیں۔ ہوم پہلے دن سے انہی سے شروع کرتا ہے۔</string>
     <string name="setup_who_title">کون دیکھ رہا ہے؟</string>
     <string name="setup_who_note">ہر شخص کا اپنا پروفائل، اپنی فہرست، پیش رفت اور تجاویز کے ساتھ۔</string>
     <string name="setup_quality_note">“چلائیں” سب سے پہلے یہی معیار ڈھونڈتا ہے۔ اسے کبھی بھی ترتیبات میں بدل سکتے ہیں۔</string>
@@ -202,4 +202,7 @@
     <string name="setup_sum_connection">کنکشن</string>
     <string name="setup_sum_addons">ایڈ آنز</string>
     <string name="setup_sum_liked">پسندیدہ فلمیں</string>
+    <string name="setup_eras">ادوار</string>
+    <string name="era_classics">کلاسیکی</string>
+    <string name="setup_films">فلمیں</string>
 </resources>

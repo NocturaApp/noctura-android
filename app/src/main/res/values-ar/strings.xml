@@ -193,7 +193,7 @@
     <string name="setup_sources_title">من أين تأتي الأفلام</string>
     <string name="setup_sources_note">لا يأتي Noctura بأفلام: الإضافات هي التي تجدها. أضف واحدة على الأقل ليجد «تشغيل» من أين يبدأ.</string>
     <string name="setup_taste_title">ماذا تحب؟</string>
-    <string name="setup_taste_note">المس بعض الأفلام التي أعجبتك. تبدأ الصفحة الرئيسية منها من اليوم الأول.</string>
+    <string name="setup_taste_note">اختر الأنواع والحقب التي تحبها، ثم المس بعض الأفلام التي أعجبتك. تبدأ الصفحة الرئيسية منها من اليوم الأول.</string>
     <string name="setup_who_title">من يشاهد؟</string>
     <string name="setup_who_note">لكل شخص ملفه الخاص، بقائمته وتقدّمه وتوصياته.</string>
     <string name="setup_quality_note">ما يبحث عنه «تشغيل» أولًا. يمكنك تغييره في أي وقت من الإعدادات.</string>
@@ -206,4 +206,7 @@
     <string name="setup_sum_connection">الاتصال</string>
     <string name="setup_sum_addons">الإضافات</string>
     <string name="setup_sum_liked">أفلام تحبها</string>
+    <string name="setup_eras">الحقب</string>
+    <string name="era_classics">كلاسيكيات</string>
+    <string name="setup_films">أفلام</string>
 </resources>

@@ -188,7 +188,7 @@
     <string name="setup_sources_title">Dari mana filmnya</string>
     <string name="setup_sources_note">Noctura tidak membawa film: add-on yang mencarinya. Tambahkan setidaknya satu, agar “Putar” punya tempat untuk memulai.</string>
     <string name="setup_taste_title">Apa yang kamu suka?</string>
-    <string name="setup_taste_note">Ketuk beberapa film yang kamu suka. Beranda berangkat dari film itu sejak hari pertama.</string>
+    <string name="setup_taste_note">Pilih genre dan era yang kamu suka, lalu ketuk beberapa film yang kamu suka. Beranda berangkat dari situ sejak hari pertama.</string>
     <string name="setup_who_title">Siapa yang menonton?</string>
     <string name="setup_who_note">Setiap orang punya profil sendiri, dengan daftar, progres, dan rekomendasinya sendiri.</string>
     <string name="setup_quality_note">Yang dicari “Putar” lebih dulu. Bisa diubah kapan saja di Pengaturan.</string>
@@ -201,4 +201,7 @@
     <string name="setup_sum_connection">Koneksi</string>
     <string name="setup_sum_addons">Add-on</string>
     <string name="setup_sum_liked">Film yang kamu suka</string>
+    <string name="setup_eras">Era</string>
+    <string name="era_classics">Klasik</string>
+    <string name="setup_films">Film</string>
 </resources>

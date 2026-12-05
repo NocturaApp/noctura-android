@@ -34,6 +34,7 @@ mod source_rank;
 mod source_text;
 mod sources;
 mod storage;
+mod taste_start;
 mod opensubtitles;
 mod subtitles;
 mod store;

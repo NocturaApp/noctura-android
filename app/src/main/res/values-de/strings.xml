@@ -189,7 +189,7 @@
     <string name="setup_sources_title">Woher die Filme kommen</string>
     <string name="setup_sources_note">Noctura bringt keine Filme mit: Add-ons finden sie. Füge mindestens eins hinzu, damit „Abspielen“ etwas zum Starten hat.</string>
     <string name="setup_taste_title">Was magst du?</string>
-    <string name="setup_taste_note">Tippe ein paar Filme an, die dir gefallen haben. Die Startseite geht vom ersten Tag an davon aus.</string>
+    <string name="setup_taste_note">Wähle die Genres und Epochen, die du magst, und tippe ein paar Filme an, die dir gefallen haben. Die Startseite geht vom ersten Tag an davon aus.</string>
     <string name="setup_who_title">Wer schaut?</string>
     <string name="setup_who_note">Jede Person bekommt ein eigenes Profil, mit eigener Liste, eigenem Fortschritt und eigenen Empfehlungen.</string>
     <string name="setup_quality_note">Was „Abspielen“ zuerst sucht. Jederzeit in den Einstellungen änderbar.</string>
@@ -202,4 +202,7 @@
     <string name="setup_sum_connection">Verbindung</string>
     <string name="setup_sum_addons">Add-ons</string>
     <string name="setup_sum_liked">Filme, die du magst</string>
+    <string name="setup_eras">Epochen</string>
+    <string name="era_classics">Klassiker</string>
+    <string name="setup_films">Filme</string>
 </resources>

@@ -190,7 +190,7 @@
     <string name="setup_sources_title">De unde vin filmele</string>
     <string name="setup_sources_note">Noctura nu vine cu filme: add-on-urile le găsesc. Pune măcar unul, ca „Redă” să aibă de unde porni.</string>
     <string name="setup_taste_title">Ce-ți place?</string>
-    <string name="setup_taste_note">Atinge câteva filme care ți-au plăcut. Acasă pornește de la ele, din prima zi.</string>
+    <string name="setup_taste_note">Alege genurile și epocile care îți plac, apoi atinge câteva filme care ți-au plăcut. Acasă pornește de la ele, din prima zi.</string>
     <string name="setup_who_title">Cine se uită?</string>
     <string name="setup_who_note">Fiecare are profilul lui, cu lista, progresul și recomandările lui.</string>
     <string name="setup_quality_note">Ce caută „Redă” întâi. Se schimbă oricând din Setări.</string>
@@ -203,4 +203,7 @@
     <string name="setup_sum_connection">Conexiunea</string>
     <string name="setup_sum_addons">Add-on-uri</string>
     <string name="setup_sum_liked">Filme care îți plac</string>
+    <string name="setup_eras">Epoci</string>
+    <string name="era_classics">Clasice</string>
+    <string name="setup_films">Filme</string>
 </resources>

@@ -190,7 +190,7 @@
     <string name="setup_sources_title">De onde vêm os filmes</string>
     <string name="setup_sources_note">O Noctura não vem com filmes: os add-ons os encontram. Adicione pelo menos um, para que “Assistir” tenha de onde começar.</string>
     <string name="setup_taste_title">Do que você gosta?</string>
-    <string name="setup_taste_note">Toque em alguns filmes de que gostou. O Início parte deles desde o primeiro dia.</string>
+    <string name="setup_taste_note">Escolha os gêneros e as épocas de que gosta e toque em alguns filmes de que gostou. O Início parte deles desde o primeiro dia.</string>
     <string name="setup_who_title">Quem está assistindo?</string>
     <string name="setup_who_note">Cada pessoa tem seu perfil, com sua lista, seu progresso e suas recomendações.</string>
     <string name="setup_quality_note">O que “Assistir” procura primeiro. Dá para mudar quando quiser em Configurações.</string>
@@ -203,4 +203,7 @@
     <string name="setup_sum_connection">Conexão</string>
     <string name="setup_sum_addons">Add-ons</string>
     <string name="setup_sum_liked">Filmes de que você gosta</string>
+    <string name="setup_eras">Épocas</string>
+    <string name="era_classics">Clássicos</string>
+    <string name="setup_films">Filmes</string>
 </resources>

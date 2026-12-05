@@ -1,7 +1,7 @@
-// Pasul „Ce-ți place?”: filmele populare de acum, iar omul atinge câteva care
-// i-au plăcut. Fiecare atingere e un „Îmi place” pus pe loc, același ca pe pagina
-// titlului, deci recomandările de pe Acasă pornesc de la ele din prima zi, nu
-// după câteva filme văzute. A doua atingere îl scoate.
+// Pasul „Ce-ți place?”, ca pe desktop: întâi genurile și epocile, apoi filme din
+// ele, iar omul atinge câteva care i-au plăcut. Fiecare atingere e un „Îmi place”
+// pus pe loc, același ca pe pagina titlului, deci Acasă pornește de la gusturile
+// lui din prima zi, nu după câteva filme văzute. A doua atingere îl scoate.
 package app.noctura
 
 import androidx.compose.foundation.border
@@ -24,10 +24,6 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,32 +31,40 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import uniffi.noctura_mobile.Card
-import uniffi.noctura_mobile.browse
-import uniffi.noctura_mobile.setThumb
-import uniffi.noctura_mobile.titleDetails
-
-class TasteState {
-    // `null` până vin filmele de la Cinemeta.
-    var films by mutableStateOf<List<Card>?>(null)
-    val liked = mutableStateListOf<String>()
-}
+import uniffi.noctura_mobile.startTaste
 
 @Composable
 fun SetupTaste(taste: TasteState) {
     LaunchedEffect(Unit) {
-        if (taste.films == null) taste.films = withContext(Dispatchers.IO) { browse("movie", "", 0u) }
+        // La „Refă configurarea” apar alegerile de data trecută, nu o pagină goală.
+        if (taste.loaded) return@LaunchedEffect
+        val saved = withContext(Dispatchers.IO) { startTaste() }
+        taste.genres.addAll(saved.genres)
+        taste.eras.addAll(saved.eras)
+        taste.loaded = true
+    }
+    LaunchedEffect(taste.loaded, taste.genres.toList()) {
+        if (!taste.loaded) return@LaunchedEffect
+        // Cine bifează trei genuri la rând cere o singură dată, după ultimul.
+        delay(400)
+        taste.films = fetchTasteFilms(taste.genres.toList())
     }
     LazyVerticalGrid(GridCells.Fixed(3), Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(Modifier.padding(horizontal = 6.dp)) {
                 SetupHeading(stringResource(R.string.setup_taste_title), stringResource(R.string.setup_taste_note))
+                TasteChips(taste)
+                ChipsTitle(stringResource(R.string.setup_films))
             }
         }
         val films = taste.films
         if (films == null) item(span = { GridItemSpan(maxLineSpan) }) { SearchWaiting() }
-        else items(films) { card -> TasteTile(card, card.id in taste.liked) { like(taste, card) } }
+        else items(tasteGrid(films, taste.liked, taste.eras), key = { it.id }) { card ->
+            TasteTile(card, taste.liked.any { it.id == card.id }) { like(taste, card) }
+        }
     }
 }
 
@@ -75,14 +79,4 @@ private fun TasteTile(card: Card, on: Boolean, onClick: () -> Unit) {
             modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).clip(CircleShape),
         )
     }
-}
-
-/// Bifa se vede imediat; aprecierea cere detaliile filmului, deci se scrie pe alt fir.
-private fun like(taste: TasteState, card: Card) {
-    val on = card.id !in taste.liked
-    if (on) taste.liked.add(card.id) else taste.liked.remove(card.id)
-    Thread {
-        val details = titleDetails(card.kind, card.id) ?: return@Thread
-        setThumb(details, if (on) "up" else "none")
-    }.start()
 }

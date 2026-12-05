@@ -191,7 +191,7 @@
     <string name="setup_sources_title">Откуда берутся фильмы</string>
     <string name="setup_sources_note">В Noctura нет своих фильмов: их находят дополнения. Добавьте хотя бы одно, чтобы «Смотреть» было откуда запускать фильм.</string>
     <string name="setup_taste_title">Что вам нравится?</string>
-    <string name="setup_taste_note">Нажмите на несколько фильмов, которые вам понравились. Главная будет исходить из них с первого дня.</string>
+    <string name="setup_taste_note">Выберите жанры и эпохи, которые вам нравятся, и нажмите на несколько понравившихся фильмов. Главная будет исходить из них с первого дня.</string>
     <string name="setup_who_title">Кто смотрит?</string>
     <string name="setup_who_note">У каждого свой профиль: свой список, свой прогресс и свои рекомендации.</string>
     <string name="setup_quality_note">Что «Смотреть» ищет в первую очередь. Можно изменить в любой момент в Настройках.</string>
@@ -204,4 +204,7 @@
     <string name="setup_sum_connection">Подключение</string>
     <string name="setup_sum_addons">Дополнения</string>
     <string name="setup_sum_liked">Понравившиеся фильмы</string>
+    <string name="setup_eras">Эпохи</string>
+    <string name="era_classics">Классика</string>
+    <string name="setup_films">Фильмы</string>
 </resources>

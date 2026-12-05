@@ -37,6 +37,7 @@ fun SetupSummary(state: SettingsState, taste: TasteState, who: Who) {
             SummaryRow(stringResource(R.string.setup_language), nativeName(appLanguage(context)))
             SummaryRow(stringResource(R.string.setup_sum_connection), wayName, if (way == Way.Direct) Noctura.Warn else Noctura.Text)
             SummaryRow(stringResource(R.string.setup_sum_addons), state.installed.size.toString())
+            SummaryRow(stringResource(R.string.genres), taste.genres.size.toString())
             SummaryRow(stringResource(R.string.setup_sum_liked), taste.liked.size.toString())
             SummaryRow(stringResource(R.string.profiles), (who.profiles?.size ?: 0).toString())
             SummaryRow(stringResource(R.string.picture_quality), qualityLabel(state.prefs?.quality ?: 0u))
