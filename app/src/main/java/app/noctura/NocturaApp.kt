@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 import uniffi.noctura_mobile.Card
 import androidx.compose.runtime.getValue
@@ -46,9 +47,17 @@ fun NocturaApp() {
     val who = remember { Who() }
     val server = remember { ServerState() }
     val myList = remember { MyList() }
+    val updater = remember { Updater() }
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val restore = kept
     LaunchedEffect(Unit) { startProfiles(who, restore) }
+    // O versiune nouă se anunță o dată, la pornire; apoi stă în Setări.
+    LaunchedEffect(Unit) {
+        if (isLocalBuild(context)) return@LaunchedEffect
+        checkForUpdate(updater, context)
+        if (updater.found != null) updater.open = true
+    }
     LaunchedEffect(who.current?.uid) { kept = who.current?.uid }
     val back = backFromPlayer()
     LaunchedEffect(who.current?.uid, back) { loadMyList(myList) }
@@ -75,7 +84,7 @@ fun NocturaApp() {
             Page.Series -> BrowseScreen("series", onBack = { page = null }, onOpen = open)
             Page.History -> HistoryScreen(onBack = { page = null }, onOpen = open)
             Page.MyList -> MyListScreen(myList, onBack = { page = null }, onOpen = open)
-            Page.Settings -> SettingsScreen(settings, onBack = { page = null })
+            Page.Settings -> SettingsScreen(settings, updater, onBack = { page = null })
             null -> {}
         }
         // „Înapoi” închide întâi titlul, apoi pagina: ultimul `BackHandler` câștigă.
@@ -86,5 +95,6 @@ fun NocturaApp() {
             // Altă cheie pentru fiecare titlu: pagina nouă pornește de sus, cu starea ei.
             key(opened.size, title.id) { TitleScreen(title, myList, onBack = close, onOpen = open) }
         }
+        UpdateDialog(updater)
     }
 }

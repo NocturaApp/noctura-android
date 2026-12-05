@@ -158,4 +158,15 @@
     <string name="proxy_down">The SOCKS5 proxy from Settings doesn\'t answer, so the film didn\'t start.</string>
     <string name="proxy_down_title">The proxy doesn\'t answer</string>
     <string name="proxy_down_text">Torrents go only through the SOCKS5 proxy from Settings → Privacy, and it isn\'t answering right now. Noctura didn\'t start the film, so your real address stays hidden. Check your internet and the proxy\'s name and password, or remove the proxy in Settings.</string>
+    <string name="updates">Updates</string>
+    <string name="update_title">New version</string>
+    <string name="update_to">New version %s · Update</string>
+    <string name="update_downloading">Downloading version %s…</string>
+    <string name="update_mb">%1$s MB of %2$s MB</string>
+    <string name="update_failed">The update didn\'t work</string>
+    <string name="open_page">Open the page</string>
+    <string name="install">Install</string>
+    <string name="close">Close</string>
+    <string name="test_versions">Get test versions</string>
+    <string name="test_versions_note">Noctura updates to every development version, not just the stable ones. They come more often and may have bugs.</string>
 </resources>

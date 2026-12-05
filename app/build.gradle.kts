@@ -16,8 +16,8 @@ android {
         applicationId = "app.noctura"
         minSdk = 26
         targetSdk = 35
-        // Release-ul din GitHub dă versiunea din tag (`v0.2.0` → „0.2.0”);
-        // un build de pe calculator rămâne 0.1.0.
+        // Release-ul din GitHub dă versiunea (release.yml): „0.2.0” dintr-un tag,
+        // „0.2.0.57” pentru o versiune de test. Un build de pe calculator rămâne 0.1.0.
         versionName = System.getenv("NOCTURA_VERSION") ?: "0.1.0"
         versionCode = versionCodeOf(versionName ?: "0.1.0")
         // Telefoanele (arm64) și emulatorul de pe calculator (x86_64); libmpv
@@ -66,10 +66,11 @@ android {
     }
 }
 
-/// 0.2.13 → 213: fiecare versiune nouă are un număr mai mare, cum cere Android.
+/// Fiecare versiune nouă are un număr mai mare, cum cere Android, și o versiune
+/// de test stă între stabile: 0.2.0 → 2000000, 0.2.0.57 → 2000057, 0.2.1 → 2010000.
 fun versionCodeOf(name: String): Int {
-    val parts = name.split(".").map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0)
-    return parts[0] * 10000 + parts[1] * 100 + parts[2]
+    val parts = name.split(".").map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0, 0)
+    return (parts[0] * 10000 + parts[1] * 100 + parts[2]) * 10000 + parts[3]
 }
 
 // Miezul Rust se recompilează înaintea fiecărui build; cargo sare peste el

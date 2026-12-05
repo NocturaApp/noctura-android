@@ -1,11 +1,10 @@
-# La fiecare push pe main: testele miezului Rust și un APK de probă, ca un
-# build stricat să se vadă imediat, nu abia la tag. APK-ul rămâne ca artifact
-# al rulării (nesemnat pentru release, deci doar pentru încercări).
+# La fiecare pull request: testele miezului Rust și un APK de probă, ca un
+# build stricat să se vadă înainte să ajungă pe main. APK-ul rămâne ca artifact
+# al rulării (de debug, doar pentru încercări). Pushurile pe main le construiește
+# release.yml, ca versiuni de test.
 name: build
 
 on:
-  push:
-    branches: [main]
   pull_request:
 
 jobs:

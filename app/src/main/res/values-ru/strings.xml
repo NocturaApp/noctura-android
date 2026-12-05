@@ -160,4 +160,15 @@
     <string name="proxy_down">SOCKS5-прокси из настроек не отвечает, поэтому фильм не запущен.</string>
     <string name="proxy_down_title">Прокси не отвечает</string>
     <string name="proxy_down_text">Торренты идут только через SOCKS5-прокси из Настройки → Конфиденциальность, а он сейчас не отвечает. Noctura не стала запускать фильм, чтобы ваш настоящий адрес остался скрытым. Проверьте интернет, имя и пароль прокси или уберите прокси в настройках.</string>
+    <string name="updates">Обновления</string>
+    <string name="update_title">Новая версия</string>
+    <string name="update_to">Новая версия %s · Обновить</string>
+    <string name="update_downloading">Загружается версия %s…</string>
+    <string name="update_mb">%1$s МБ из %2$s МБ</string>
+    <string name="update_failed">Обновить не удалось</string>
+    <string name="open_page">Открыть страницу</string>
+    <string name="install">Установить</string>
+    <string name="close">Закрыть</string>
+    <string name="test_versions">Получать тестовые версии</string>
+    <string name="test_versions_note">Noctura будет обновляться до каждой версии разработки, а не только до стабильных. Они выходят чаще и могут содержать ошибки.</string>
 </resources>

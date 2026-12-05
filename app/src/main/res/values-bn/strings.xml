@@ -158,4 +158,15 @@
     <string name="proxy_down">সেটিংসের SOCKS5 প্রক্সি সাড়া দিচ্ছে না, তাই সিনেমা শুরু হয়নি।</string>
     <string name="proxy_down_title">প্রক্সি সাড়া দিচ্ছে না</string>
     <string name="proxy_down_text">টরেন্ট শুধু সেটিংস → গোপনীয়তা-র SOCKS5 প্রক্সি দিয়ে যায়, আর সেটি এখন সাড়া দিচ্ছে না। আপনার আসল ঠিকানা লুকানো রাখতে Noctura সিনেমা শুরু করেনি। ইন্টারনেট এবং প্রক্সির নাম ও পাসওয়ার্ড দেখুন, অথবা সেটিংসে প্রক্সি সরিয়ে দিন।</string>
+    <string name="updates">আপডেট</string>
+    <string name="update_title">নতুন সংস্করণ</string>
+    <string name="update_to">নতুন সংস্করণ %s · আপডেট করুন</string>
+    <string name="update_downloading">সংস্করণ %s ডাউনলোড হচ্ছে…</string>
+    <string name="update_mb">%1$s MB / %2$s MB</string>
+    <string name="update_failed">আপডেট কাজ করেনি</string>
+    <string name="open_page">পেজটি খুলুন</string>
+    <string name="install">ইনস্টল করুন</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="test_versions">টেস্ট সংস্করণ নিন</string>
+    <string name="test_versions_note">Noctura প্রতিটি ডেভেলপমেন্ট সংস্করণে আপডেট হবে, শুধু স্থিতিশীল সংস্করণে নয়। এগুলো আরও ঘন ঘন আসে এবং এতে ত্রুটি থাকতে পারে।</string>
 </resources>

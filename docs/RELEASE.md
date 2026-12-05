@@ -1,16 +1,27 @@
 # Cum iese o versiune nouă
 
-Un tag `v…` împins pe GitHub pornește `.github/workflows/release.yml`: acesta
-construiește APK-ul, îl semnează și îl pune într-un release, de unde se descarcă.
+`.github/workflows/release.yml` construiește APK-ul, îl semnează și îl pune
+într-un release, de unde se descarcă. Sunt două canale, ca pe desktop:
 
-```sh
-git tag v0.2.0
-git push origin v0.2.0
-```
+- **Stabil.** Un tag `v…` împins pe GitHub face versiunea stabilă:
 
-Versiunea din aplicație vine din tag (`0.2.0`). Numărul pe care îl compară Android
-la actualizare se face din ea (`0.2.0` → 200), deci fiecare tag nou trebuie să fie
-mai mare decât cel dinainte.
+  ```sh
+  git tag v0.2.0
+  git push origin v0.2.0
+  ```
+
+  Versiunea din aplicație vine din tag (`0.2.0`). Site-ul și aplicațiile de pe
+  canalul stabil o iau de la `releases/latest`.
+- **Test.** Fiecare push pe main face un pre-release `v0.2.0.57`: ultima versiune
+  stabilă plus numărul rulării. Îl primesc doar cei cu „Primește versiunile de
+  test” pornit în Setări → Actualizări. Rămân doar ultimele cinci.
+
+Numărul pe care îl compară Android la actualizare se face din versiune
+(`0.2.0` → 2000000, `0.2.0.57` → 2000057, `0.2.1` → 2010000), deci fiecare tag
+nou trebuie să fie mai mare decât cel dinainte.
+
+Aplicația caută singură o versiune nouă la pornire (nu și un build de debug de pe
+calculator), o descarcă și o dă instalatorului Android (`Updater.kt`).
 
 ## Cheia de semnare (o singură dată)
 

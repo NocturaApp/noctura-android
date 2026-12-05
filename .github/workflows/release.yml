@@ -1,12 +1,16 @@
-# Un tag `v…` construiește APK-ul semnat și îl pune într-un release GitHub,
-# de unde îl descarcă oamenii. Cheia de semnare vine din secretele repo-ului;
-# cum se fac e scris în docs/RELEASE.md. Numele fișierului nu are versiunea,
-# ca linkul „releases/latest/download/noctura-android.apk” de pe site să
-# ducă mereu la cea mai nouă.
+# Face APK-urile semnate pe care oamenii le descarcă, pe două canale, ca pe
+# desktop (UpdateCheck.kt):
+# - un tag ca v0.2.0 face o versiune stabilă, release-ul acelui tag; linkul
+#   „releases/latest/download/noctura-android.apk” de pe site duce mereu la ea;
+# - un push pe main face o versiune de test, un pre-release v0.2.0.57, unde
+#   0.2.0 e ultima versiune stabilă și 57 numărul rulării. Păstrăm doar ultimele
+#   câteva, ca lista de release-uri să nu crească la nesfârșit.
+# Cheia de semnare vine din secretele repo-ului (docs/RELEASE.md).
 name: release
 
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 
 permissions:
@@ -17,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Toată istoria, cu tag-uri, ca să găsim ultima versiune stabilă.
+          fetch-depth: 0
       # Fără cheie, Gradle ar face un APK nesemnat, pe care Android nu-l instalează.
       - name: Signing key
         env:
@@ -27,19 +34,26 @@ jobs:
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/noctura.jks"
+      - name: Version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo "NOCTURA_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            # Tag-urile de test au patru cifre; le sărim ca să rămână ultimul stabil.
+            stable=$(git describe --tags --abbrev=0 --exclude 'v*.*.*.*')
+            echo "NOCTURA_VERSION=${stable#v}.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          fi
       - uses: ./.github/actions/setup
+      - name: Core tests
+        run: cd core && cargo test
       - name: Build
         env:
           NOCTURA_KEYSTORE: ${{ runner.temp }}/noctura.jks
           NOCTURA_KEYSTORE_PASSWORD: ${{ secrets.NOCTURA_KEYSTORE_PASSWORD }}
           NOCTURA_KEY_ALIAS: ${{ secrets.NOCTURA_KEY_ALIAS }}
           NOCTURA_KEY_PASSWORD: ${{ secrets.NOCTURA_KEY_PASSWORD }}
-        run: |
-          export NOCTURA_VERSION="${GITHUB_REF_NAME#v}"
-          ./gradlew assembleRelease
+        run: ./gradlew assembleRelease
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          cp app/build/outputs/apk/release/app-release.apk noctura-android.apk
-          gh release create "$GITHUB_REF_NAME" noctura-android.apk --generate-notes
+        run: sh scripts/publish-release.sh app/build/outputs/apk/release/app-release.apk

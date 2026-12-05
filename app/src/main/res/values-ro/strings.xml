@@ -159,4 +159,15 @@
     <string name="proxy_down">Proxy-ul SOCKS5 din Setări nu răspunde, deci filmul n-a pornit.</string>
     <string name="proxy_down_title">Proxy-ul nu răspunde</string>
     <string name="proxy_down_text">Torentele trec doar prin proxy-ul SOCKS5 din Setări → Confidențialitate, iar el nu răspunde acum. Noctura n-a pornit filmul, ca adresa ta reală să rămână ascunsă. Verifică internetul, numele și parola proxy-ului sau scoate proxy-ul din Setări.</string>
+    <string name="updates">Actualizări</string>
+    <string name="update_title">Versiune nouă</string>
+    <string name="update_to">Versiune nouă %s · Actualizează</string>
+    <string name="update_downloading">Se descarcă versiunea %s…</string>
+    <string name="update_mb">%1$s MB din %2$s MB</string>
+    <string name="update_failed">Actualizarea n-a mers</string>
+    <string name="open_page">Deschide pagina</string>
+    <string name="install">Instalează</string>
+    <string name="close">Închide</string>
+    <string name="test_versions">Primește versiunile de test</string>
+    <string name="test_versions_note">Noctura se actualizează la fiecare versiune de dezvoltare, nu doar la cele stabile. Vin mai des și pot avea greșeli.</string>
 </resources>

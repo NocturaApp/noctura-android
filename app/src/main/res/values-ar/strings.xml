@@ -162,4 +162,15 @@
     <string name="proxy_down">وكيل SOCKS5 في الإعدادات لا يستجيب، لذلك لم يبدأ الفيلم.</string>
     <string name="proxy_down_title">الوكيل لا يستجيب</string>
     <string name="proxy_down_text">يمر التورنت فقط عبر وكيل SOCKS5 في الإعدادات ← الخصوصية، وهو لا يستجيب الآن. لم يبدأ Noctura الفيلم كي يبقى عنوانك الحقيقي مخفيًا. تحقق من الإنترنت ومن اسم المستخدم وكلمة المرور للوكيل، أو احذف الوكيل من الإعدادات.</string>
+    <string name="updates">التحديثات</string>
+    <string name="update_title">إصدار جديد</string>
+    <string name="update_to">إصدار جديد %s · تحديث</string>
+    <string name="update_downloading">جارٍ تنزيل الإصدار %s…</string>
+    <string name="update_mb">%1$s م.ب من %2$s م.ب</string>
+    <string name="update_failed">لم ينجح التحديث</string>
+    <string name="open_page">افتح الصفحة</string>
+    <string name="install">تثبيت</string>
+    <string name="close">إغلاق</string>
+    <string name="test_versions">الحصول على النسخ التجريبية</string>
+    <string name="test_versions_note">يتحدّث Noctura إلى كل نسخة تطوير، وليس إلى النسخ المستقرة فقط. تصل أكثر تكرارًا وقد تحتوي على أخطاء.</string>
 </resources>

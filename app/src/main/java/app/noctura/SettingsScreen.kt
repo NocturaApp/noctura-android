@@ -1,6 +1,6 @@
 // Pagina Setări, cu aceleași părți ca pe desktop: redarea și subtitrările,
-// stocarea, confidențialitatea și sursele. Noctura nu vine cu surse de filme,
-// deci omul își alege aici add-on-urile.
+// stocarea, confidențialitatea, actualizările și sursele. Noctura nu vine cu
+// surse de filme, deci omul își alege aici add-on-urile.
 package app.noctura
 
 import androidx.compose.foundation.background
@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -46,8 +47,10 @@ class SettingsState {
 }
 
 @Composable
-fun SettingsScreen(state: SettingsState, onBack: () -> Unit) {
+fun SettingsScreen(state: SettingsState, updater: Updater, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { checkForUpdate(updater, context) }
     LaunchedEffect(Unit) {
         state.prefs = withContext(Dispatchers.IO) { getPrefs() }
         state.filmsSize = withContext(Dispatchers.IO) { filmsSize() }
@@ -65,6 +68,7 @@ fun SettingsScreen(state: SettingsState, onBack: () -> Unit) {
         if (prefs != null) item { PlaybackSection(prefs, save) }
         item { StorageSection(state) { scope.launch { clear(state) } } }
         item { PrivacySection(state, save) }
+        item { UpdatesSection(updater) }
         item { SectionTitle(stringResource(R.string.sources_addons)) }
         item { AddonLinkField(state) }
         item { SectionTitle(stringResource(R.string.installed)) }

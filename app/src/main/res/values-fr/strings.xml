@@ -159,4 +159,15 @@
     <string name="proxy_down">Le proxy SOCKS5 des Réglages ne répond pas, le film n’a donc pas démarré.</string>
     <string name="proxy_down_title">Le proxy ne répond pas</string>
     <string name="proxy_down_text">Les torrents passent uniquement par le proxy SOCKS5 de Réglages → Confidentialité, et il ne répond pas pour l’instant. Noctura n’a pas lancé le film, pour que ta vraie adresse reste cachée. Vérifie ta connexion ainsi que le nom et le mot de passe du proxy, ou retire le proxy dans les Réglages.</string>
+    <string name="updates">Mises à jour</string>
+    <string name="update_title">Nouvelle version</string>
+    <string name="update_to">Nouvelle version %s · Mettre à jour</string>
+    <string name="update_downloading">Téléchargement de la version %s…</string>
+    <string name="update_mb">%1$s Mo sur %2$s Mo</string>
+    <string name="update_failed">La mise à jour n\'a pas fonctionné</string>
+    <string name="open_page">Ouvrir la page</string>
+    <string name="install">Installer</string>
+    <string name="close">Fermer</string>
+    <string name="test_versions">Recevoir les versions de test</string>
+    <string name="test_versions_note">Noctura se met à jour à chaque version de développement, pas seulement aux versions stables. Elles arrivent plus souvent et peuvent contenir des bugs.</string>
 </resources>

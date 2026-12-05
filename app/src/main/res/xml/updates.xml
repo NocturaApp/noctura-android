@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Singurul fișier pe care Noctura îl arată altei aplicații: APK-ul nou din
+     cache, pentru instalatorul Android (UpdateInstall.kt). -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>

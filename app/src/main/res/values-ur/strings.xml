@@ -158,4 +158,15 @@
     <string name="proxy_down">ترتیبات کی SOCKS5 پراکسی جواب نہیں دے رہی، اس لیے فلم شروع نہیں ہوئی۔</string>
     <string name="proxy_down_title">پراکسی جواب نہیں دے رہی</string>
     <string name="proxy_down_text">ٹورنٹ صرف ترتیبات ← رازداری کی SOCKS5 پراکسی سے جاتے ہیں، اور وہ ابھی جواب نہیں دے رہی۔ آپ کا اصل پتہ چھپا رہے، اس لیے Noctura نے فلم شروع نہیں کی۔ اپنا انٹرنیٹ اور پراکسی کا نام اور پاس ورڈ چیک کریں، یا ترتیبات میں پراکسی ہٹا دیں۔</string>
+    <string name="updates">اپ ڈیٹس</string>
+    <string name="update_title">نیا ورژن</string>
+    <string name="update_to">نیا ورژن %s · اپ ڈیٹ کریں</string>
+    <string name="update_downloading">ورژن %s ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="update_mb">%1$s MB از %2$s MB</string>
+    <string name="update_failed">اپ ڈیٹ نہیں ہو سکی</string>
+    <string name="open_page">صفحہ کھولیں</string>
+    <string name="install">انسٹال کریں</string>
+    <string name="close">بند کریں</string>
+    <string name="test_versions">ٹیسٹ ورژن حاصل کریں</string>
+    <string name="test_versions_note">Noctura ہر ڈیولپمنٹ ورژن پر اپ ڈیٹ ہوگا، صرف مستحکم ورژنز پر نہیں۔ یہ زیادہ بار آتے ہیں اور ان میں خرابیاں ہو سکتی ہیں۔</string>
 </resources>

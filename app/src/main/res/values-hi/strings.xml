@@ -158,4 +158,15 @@
     <string name="proxy_down">सेटिंग्स का SOCKS5 प्रॉक्सी जवाब नहीं दे रहा, इसलिए फ़िल्म शुरू नहीं हुई।</string>
     <string name="proxy_down_title">प्रॉक्सी जवाब नहीं दे रहा</string>
     <string name="proxy_down_text">टॉरेंट सिर्फ़ सेटिंग्स → गोपनीयता के SOCKS5 प्रॉक्सी से जाते हैं, और वह अभी जवाब नहीं दे रहा। आपका असली पता छिपा रहे, इसलिए Noctura ने फ़िल्म शुरू नहीं की। अपना इंटरनेट और प्रॉक्सी का नाम व पासवर्ड जाँचें, या सेटिंग्स में प्रॉक्सी हटा दें।</string>
+    <string name="updates">अपडेट</string>
+    <string name="update_title">नया वर्ज़न</string>
+    <string name="update_to">नया संस्करण %s · अपडेट करें</string>
+    <string name="update_downloading">संस्करण %s डाउनलोड हो रहा है…</string>
+    <string name="update_mb">%1$s MB में से %2$s MB</string>
+    <string name="update_failed">अपडेट नहीं हो पाया</string>
+    <string name="open_page">पेज खोलें</string>
+    <string name="install">इंस्टॉल करें</string>
+    <string name="close">बंद करें</string>
+    <string name="test_versions">टेस्ट संस्करण पाएं</string>
+    <string name="test_versions_note">Noctura हर डेवलपमेंट संस्करण पर अपडेट होगा, सिर्फ़ स्थिर संस्करणों पर नहीं। ये ज़्यादा बार आते हैं और इनमें गड़बड़ियाँ हो सकती हैं।</string>
 </resources>

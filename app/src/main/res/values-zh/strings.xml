@@ -157,4 +157,15 @@
     <string name="proxy_down">设置中的 SOCKS5 代理没有响应，所以影片没有开始。</string>
     <string name="proxy_down_title">代理没有响应</string>
     <string name="proxy_down_text">种子只通过 设置 → 隐私 中的 SOCKS5 代理传输，但它现在没有响应。为了让你的真实地址保持隐藏，Noctura 没有开始播放影片。请检查网络以及代理的用户名和密码，或在设置中删除代理。</string>
+    <string name="updates">更新</string>
+    <string name="update_title">新版本</string>
+    <string name="update_to">新版本 %s · 更新</string>
+    <string name="update_downloading">正在下载版本 %s…</string>
+    <string name="update_mb">%1$s MB / %2$s MB</string>
+    <string name="update_failed">更新未成功</string>
+    <string name="open_page">打开页面</string>
+    <string name="install">安装</string>
+    <string name="close">关闭</string>
+    <string name="test_versions">接收测试版本</string>
+    <string name="test_versions_note">Noctura 会更新到每个开发版本，而不只是稳定版本。测试版本更新更频繁，可能有错误。</string>
 </resources>
