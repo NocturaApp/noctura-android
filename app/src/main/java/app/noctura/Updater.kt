@@ -31,6 +31,7 @@ suspend fun checkForUpdate(updater: Updater, context: Context) {
     val test = testVersions(context)
     // Fără internet sau cu GitHub căzut nu e nimic de anunțat; încercăm data viitoare.
     updater.found = withContext(Dispatchers.IO) { runCatching { findUpdate(current, test) }.getOrNull() }
+    withContext(Dispatchers.IO) { clearOldUpdates(context, updater.found?.version) }
 }
 
 fun startUpdate(updater: Updater, context: Context, scope: CoroutineScope) {
@@ -39,8 +40,9 @@ fun startUpdate(updater: Updater, context: Context, scope: CoroutineScope) {
     updater.downloading = true
     updater.done = 0
     updater.job = scope.launch {
-        val file = updateFile(context)
-        val ok = withContext(Dispatchers.IO) {
+        val file = updateFile(context, found.version)
+        // Descărcat deja, înainte ca Android să ceară voie și să repornească Noctura.
+        val ok = file.exists() || withContext(Dispatchers.IO) {
             runCatching { download(found.apk, file) { done, total -> updater.done = done; updater.total = total } }.isSuccess
         }
         updater.downloading = false
