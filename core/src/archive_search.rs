@@ -4,10 +4,10 @@
 //! rândurile de pe Acasă (`archive_home.rs`).
 
 use anyhow::Result;
+use noctura_core::archive_title::tidy;
 use noctura_indexers::{Definition, Searcher, SearchResult};
 
 use crate::archive::{thumb_url, title_id};
-use crate::archive_text::tidy_title;
 use crate::film::Film;
 
 const DEFINITION: &str = include_str!("../indexers/archive-org.json");
@@ -31,13 +31,13 @@ pub fn in_title(query: &str) -> String {
 
 fn film(result: &SearchResult) -> Option<Film> {
     let ident = result.id.as_ref()?;
-    let (name, year_in_name) = tidy_title(&result.title);
+    let (name, year) = tidy(&result.title, result.year);
     Some(Film {
         id: title_id(ident),
         kind: "movie".to_string(),
-        name,
+        title: name,
         poster: Some(thumb_url(ident)),
-        year: result.year.or(year_in_name),
+        year,
         ..Film::default()
     })
 }

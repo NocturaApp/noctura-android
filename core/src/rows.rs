@@ -1,7 +1,7 @@
 //! Mai multe rânduri cerute deodată de la Cinemeta, pentru Acasă:
 //! toate cererile pleacă împreună, iar rândurile rămân în ordinea cerută.
 //! Cele goale (eroare sau niciun rezultat) nu ajung pe ecran. Titlurile vin ca
-//! `Film`, cu actori și regizori, ca Acasă să le poată cântări (`home_taste.rs`).
+//! `Film`, cu actori și regizori, ca Acasă să le poată cântări (`noctura_core::profile`).
 
 use crate::catalog_films::catalog_films;
 use crate::cinemeta::LINK;

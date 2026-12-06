@@ -23,6 +23,7 @@
     <string name="directors">निर्देशक</string>
     <string name="genres">शैलियाँ</string>
     <string name="episodes">एपिसोड</string>
+    <string name="chapter_n">अध्याय %1$d</string>
     <string name="season_n">सीज़न %d</string>
     <string name="resume">देखना जारी रखें</string>
     <string name="continue_episode">जारी रखें S%1$d E%2$d</string>

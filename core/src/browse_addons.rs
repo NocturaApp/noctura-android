@@ -6,7 +6,7 @@ use noctura_addons::Catalog;
 
 use crate::cards::Card;
 use crate::catalog_films::catalog_films;
-use crate::film::Film;
+use crate::film::card_of;
 use crate::net::runtime;
 
 #[derive(uniffi::Record, Clone)]
@@ -51,7 +51,7 @@ pub fn browse_source(source: BrowseSource, kind: String, skip: u32) -> Vec<Card>
         extra.push(("skip".to_string(), skip.to_string()));
     }
     let films = runtime().block_on(catalog_films(source.link, kind, source.catalog, extra));
-    films.iter().map(Film::card).collect()
+    films.iter().map(card_of).collect()
 }
 
 fn takes_skip(catalog: &Catalog) -> bool {

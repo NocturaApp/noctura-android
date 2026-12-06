@@ -3,20 +3,23 @@
 //! profil), dacă printre titlurile aduse pe Acasă sunt destule nepornite cu ei.
 //! Altele la fiecare încărcare, dintre primii câțiva.
 
+use noctura_core::jitter::jitter;
+use noctura_core::pool::Pool;
+use noctura_core::profile::Profile;
+use noctura_core::rank::done;
+use noctura_core::taste::Taste;
+
 use crate::film::Film;
 use crate::home_order::Shelf;
-use crate::home_taste::Taste;
-use crate::jitter::jitter;
-use crate::note_weight::done;
 
 const LIKED_ENOUGH: f32 = 1.;
 const LOOKED_AT: usize = 5;
 const ROWS: usize = 2;
 const ROW_LEAST: usize = 6;
 
-pub fn people_shelves(pool: &[Film], taste: &Taste, seed: u64) -> Vec<Shelf> {
+pub fn people_shelves(pool: &Pool, liked: &Profile, taste: &Taste, seed: u64) -> Vec<Shelf> {
     let mut people: Vec<(f32, &String)> = Vec::new();
-    for (key, like) in &taste.profile.likes {
+    for (key, like) in &liked.likes {
         if (key.starts_with("c:") || key.starts_with("d:")) && *like >= LIKED_ENOUGH {
             people.push((*like, key));
         }
@@ -26,7 +29,7 @@ pub fn people_shelves(pool: &[Film], taste: &Taste, seed: u64) -> Vec<Shelf> {
     people.sort_by(|a, b| jitter(seed, b.1).total_cmp(&jitter(seed, a.1)));
     let mut shelves = Vec::new();
     for (_, key) in people {
-        if let (Some(shelf), true) = (person_shelf(key, pool, taste), shelves.len() < ROWS) {
+        if let (Some(shelf), true) = (person_shelf(key, &pool.films, taste), shelves.len() < ROWS) {
             shelves.push(shelf);
         }
     }
@@ -41,7 +44,7 @@ fn person_shelf(key: &str, pool: &[Film], taste: &Taste) -> Option<Shelf> {
         let list = if kind == "d" { &film.directors } else { &film.cast };
         let Some(found) = list.iter().find(|person| person.to_lowercase() == name) else { continue };
         shown_name.get_or_insert(found.clone());
-        if !done(taste.notes.get(&film.id)) && !films.iter().any(|known: &Film| known.id == film.id) {
+        if !done(taste.note_of(&film.id)) && !films.iter().any(|known: &Film| known.id == film.id) {
             films.push(film.clone());
         }
     }

@@ -23,6 +23,7 @@
     <string name="directors">Regia</string>
     <string name="genres">Genuri</string>
     <string name="episodes">Episoade</string>
+    <string name="chapter_n">Capitolul %1$d</string>
     <string name="season_n">Sezonul %d</string>
     <string name="resume">Continuă</string>
     <string name="continue_episode">Continuă S%1$d E%2$d</string>

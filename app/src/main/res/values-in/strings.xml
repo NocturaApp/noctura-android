@@ -23,6 +23,7 @@
     <string name="directors">Sutradara</string>
     <string name="genres">Genre</string>
     <string name="episodes">Episode</string>
+    <string name="chapter_n">Bab %1$d</string>
     <string name="season_n">Musim %d</string>
     <string name="resume">Lanjutkan</string>
     <string name="continue_episode">Lanjutkan S%1$d E%2$d</string>

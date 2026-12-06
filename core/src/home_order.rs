@@ -7,13 +7,13 @@
 use std::collections::HashSet;
 
 use crate::cards::Row;
-use crate::film::Film;
-use crate::jitter::jitter;
+use noctura_core::jitter::jitter;
+use noctura_core::rows::ROW_MOST;
+
+use crate::film::{Film, card_of};
 
 /// Cât poate muta norocul un rând față de greutatea lui.
 const LUCK: f32 = 0.9;
-/// Câte titluri arată un rând pe Acasă; restul sunt pe pagina lui.
-pub const ROW_MOST: usize = 20;
 /// Un rând cu mai puțin de atât pare gol.
 const ROW_LEAST: usize = 6;
 /// Destule cât să fie de unde alege, nu cât să nu se mai termine.
@@ -40,8 +40,8 @@ pub fn ordered(mut shelves: Vec<Shelf>, seed: u64) -> Vec<Row> {
         let (mut cards, mut more) = (Vec::new(), Vec::new());
         for film in &shelf.films {
             match cards.len() < ROW_MOST && !taken.contains(&film.id) {
-                true => cards.push(film.card()),
-                false => more.push(film.card()),
+                true => cards.push(card_of(film)),
+                false => more.push(card_of(film)),
             }
         }
         if cards.len() < ROW_LEAST {

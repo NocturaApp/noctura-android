@@ -23,6 +23,7 @@
     <string name="directors">পরিচালনা</string>
     <string name="genres">জনরা</string>
     <string name="episodes">পর্ব</string>
+    <string name="chapter_n">অধ্যায় %1$d</string>
     <string name="season_n">সিজন %d</string>
     <string name="resume">দেখা চালিয়ে যান</string>
     <string name="continue_episode">চালিয়ে যান S%1$d E%2$d</string>

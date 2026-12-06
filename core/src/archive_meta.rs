@@ -1,61 +1,58 @@
-//! Metadatele unui titlu de pe Internet Archive (`archive.org/metadata/{id}`):
-//! titlul, anul, descrierea, durata, hash-ul torrentului și fișierele video. Ca pe
-//! desktop (`archive_meta.rs`), răspunsul se citește câmp cu câmp, fiindcă
-//! archive.org dă același câmp uneori ca text, alteori ca listă sau ca număr.
+//! Metadatele unui titlu de pe Internet Archive (`archive.org/metadata/{id}`),
+//! citite de `noctura_core::archive_meta`, la fel ca pe desktop: titlul, anul,
+//! descrierea, durata, fișierul video și capitolele unui serial de cinema. Lista
+//! de fișiere rămâne și aici: din ea luăm mărimea, locul fișierului și hash-ul
+//! torrentului, pe care progresul le folosește ca pe desktop.
 
+use noctura_core::archive::metadata_url;
+use noctura_core::archive_meta::parse;
+use noctura_core::title_meta::Meta;
 use serde_json::Value;
 
-use crate::archive::metadata_url;
-use crate::archive_files::{ArchiveFile, videos};
-use crate::archive_text::{strip_html, text, tidy_title, year_of};
 use crate::net::{http, runtime};
 
 pub struct ArchiveMeta {
-    pub name: String,
-    pub year: Option<u32>,
-    pub description: Option<String>,
-    /// Hash-ul torrentului făcut de archive.org: progresul se scrie sub el, ca pe
-    /// desktop, unde același titlu se redă din torrent.
-    pub btih: Option<String>,
-    pub videos: Vec<ArchiveFile>,
+    pub meta: Meta,
+    pub files: Vec<Value>,
 }
 
 /// `None` când archive.org nu răspunde sau titlul nu are niciun video.
 pub fn archive_meta(ident: &str) -> Option<ArchiveMeta> {
-    let body = runtime().block_on(fetch(ident));
-    match body {
-        Ok(body) => parse(&body),
+    let body = match runtime().block_on(fetch(ident)) {
+        Ok(body) => body,
         Err(error) => {
             eprintln!("noctura: archive.org n-a dat {ident}: {error:#}");
-            None
+            return None;
+        }
+    };
+    let meta = parse(&body, None).ok()?;
+    meta.video.as_ref()?;
+    let root: Value = serde_json::from_str(&body).ok()?;
+    let files = root["files"].as_array().cloned().unwrap_or_default();
+    Some(ArchiveMeta { meta, files })
+}
+
+async fn fetch(ident: &str) -> anyhow::Result<String> {
+    let response = http().get(metadata_url(ident)).send().await?.error_for_status()?;
+    Ok(response.text().await?)
+}
+
+/// Locul fișierului în listă și mărimea lui: locul deosebește în progres
+/// capitolele aceluiași titlu.
+pub fn file_facts(files: &[Value], name: &str) -> (u32, u64) {
+    for (index, file) in files.iter().enumerate() {
+        if file["name"].as_str() == Some(name) {
+            let size = file["size"].as_str().and_then(|size| size.parse().ok()).unwrap_or(0);
+            return (index as u32, size);
         }
     }
+    (0, 0)
 }
 
-async fn fetch(ident: &str) -> anyhow::Result<Value> {
-    let response = http().get(metadata_url(ident)).send().await?.error_for_status()?;
-    Ok(response.json().await?)
-}
-
-pub fn parse(body: &Value) -> Option<ArchiveMeta> {
-    let meta = &body["metadata"];
-    let videos = videos(&body["files"]);
-    if videos.is_empty() {
-        return None;
-    }
-    let (name, year_in_name) = tidy_title(&text(&meta["title"]).unwrap_or_default());
-    let year = year_of(&meta["year"]).or_else(|| year_of(&meta["date"])).or(year_in_name);
-    Some(ArchiveMeta {
-        name,
-        year,
-        description: text(&meta["description"]).map(|html| strip_html(&html)),
-        btih: torrent_hash(&body["files"]),
-        videos,
-    })
-}
-
-fn torrent_hash(files: &Value) -> Option<String> {
-    for file in files.as_array().into_iter().flatten() {
+/// Hash-ul torrentului făcut de archive.org: progresul se scrie sub el, ca pe
+/// desktop, unde același titlu se redă din torrent.
+pub fn torrent_hash(files: &[Value]) -> Option<String> {
+    for file in files {
         if let Some(hash) = file["btih"].as_str() {
             return Some(hash.to_lowercase());
         }

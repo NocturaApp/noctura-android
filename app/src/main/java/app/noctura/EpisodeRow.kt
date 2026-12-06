@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -27,8 +28,11 @@ fun EpisodeRow(episode: Episode, seen: Seen?, onPick: (Episode) -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             EpisodeImage(episode, seen)
             Column(Modifier.padding(start = 12.dp)) {
+                // Capitolele de pe archive.org au uneori doar număr în numele fișierului:
+                // le numim „Capitolul N”, ca desktopul, în loc de un „1.” gol.
+                val name = episode.title.ifBlank { stringResource(R.string.chapter_n, episode.number.toInt()) }
                 Text(
-                    "${episode.number}. ${episode.title}",
+                    "${episode.number}. $name",
                     color = Noctura.Text,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,

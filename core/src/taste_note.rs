@@ -2,33 +2,18 @@
 //! „Lista mea”, 👍 sau 👎. E „nota” de pe desktop (`taste.rs` acolo), în același
 //! rând „taste” cu cheia profil/film:id și conținutul `{note, film}`, deci
 //! gusturile se adună de pe toate dispozitivele. Din note iese profilul de gust
-//! (`taste_profile.rs`), iar din el rândurile personale de pe Acasă.
+//! (`noctura_core::profile`), iar din el rândurile personale de pe Acasă.
 
-use serde::{Deserialize, Serialize};
+use std::cmp::Reverse;
+
+use noctura_core::taste::Taste;
 use serde_json::{Value, json};
 
 use crate::film::Film;
 use crate::store::with_store;
+use crate::taste_start::start_taste;
 
-#[derive(Clone, Default, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Note {
-    pub id: String,
-    pub title: String,
-    /// Ultima atingere, în secunde: gusturile vechi contează mai puțin.
-    pub last: u64,
-    pub opened: u32,
-    pub plays: u32,
-    /// Cel mai departe ajuns, ca parte din durată (0…1), și secunda aceea.
-    pub reached: f64,
-    pub seconds: f64,
-    pub listed: bool,
-    pub unlisted: bool,
-    pub liked: bool,
-    pub disliked: bool,
-    /// Pe desktop: la câte porniri a stat sus pe Acasă. Îl păstrăm neatins.
-    pub shown: u32,
-}
+pub use noctura_core::taste::Note;
 
 /// O notă și titlul ei, cum le-a scris dispozitivul care l-a atins.
 pub struct Touched {
@@ -37,7 +22,7 @@ pub struct Touched {
 }
 
 /// Toate notele profilului ales.
-pub fn touched() -> Vec<Touched> {
+fn touched() -> Vec<Touched> {
     with_store(|store| {
         let Some(uid) = store.profile.clone() else { return Vec::new() };
         let prefix = format!("taste/{uid}/film:");
@@ -53,6 +38,24 @@ pub fn touched() -> Vec<Touched> {
         }
         found
     })
+}
+
+/// Gusturile profilului ales în forma desktopului, din care `noctura_core` scoate
+/// profilul de gust și rândurile de pe Acasă: notele (cea mai nouă prima), ce
+/// știm despre fiecare titlu atins și ce a ales omul la configurare.
+pub fn taste_now() -> Taste {
+    let mut taste = Taste::default();
+    for one in touched() {
+        if let Some(film) = one.film {
+            taste.facts.insert(one.note.id.clone(), film);
+        }
+        taste.films.push(one.note);
+    }
+    taste.films.sort_by_key(|note| Reverse(note.last));
+    let start = start_taste();
+    taste.genres = start.genres;
+    taste.eras = start.eras;
+    taste
 }
 
 /// Schimbă nota titlului (sau face una nouă) și o trimite la sincronizare.

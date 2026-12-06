@@ -1,15 +1,15 @@
-//! OpenSubtitles, add-on-ul de subtitrări al Stremio, vine cu Noctura, ca pe
-//! desktop (`opensubtitles.rs` acolo): fără el, un telefon nou n-ar avea nicio
-//! subtitrare până nu instalează omul un add-on de care poate n-a auzit.
+//! Add-on-urile de subtitrări pe care le întreabă playerul: cele instalate, plus
+//! OpenSubtitles și Subs.ro care vin cu Noctura, la fel ca pe desktop
+//! (`noctura_core::opensubtitles`, `noctura_core::subsro`). Fără OpenSubtitles un
+//! telefon nou n-ar avea nicio subtitrare până nu instalează omul un add-on.
 
-use noctura_addons::{Addon, Manifest, Resource};
+use noctura_addons::Addon;
+use noctura_core::opensubtitles::{LINK, addon};
 
 use crate::addons_store::load;
 
-pub const LINK: &str = "https://opensubtitles-v3.strem.io/manifest.json";
-
 /// Add-on-urile instalate, plus OpenSubtitles dacă omul nu l-a pus deja de mână,
-/// plus Subs.ro dacă omul și-a pus cheia în Setări.
+/// plus Subs.ro dacă omul și-a pus cheia în Setări (fără cheie nu se cere nimic).
 pub fn subtitle_addons() -> Vec<Addon> {
     let mut all = load();
     if !all.iter().any(|addon| addon.link == LINK) {
@@ -17,20 +17,13 @@ pub fn subtitle_addons() -> Vec<Addon> {
     }
     let key = crate::prefs::get_prefs().subsro_key;
     if !key.trim().is_empty() {
-        all.push(crate::subsro::addon(key.trim()));
+        all.push(noctura_core::subsro::addon(key.trim()));
     }
     all
 }
 
-/// Manifestul îl știm, nu-l mai cerem la fiecare film.
-fn addon() -> Addon {
-    let mut manifest = Manifest {
-        id: "org.stremio.opensubtitlesv3".to_string(),
-        name: "OpenSubtitles".to_string(),
-        types: vec!["movie".to_string(), "series".to_string()],
-        id_prefixes: Some(vec!["tt".to_string()]),
-        ..Manifest::default()
-    };
-    manifest.resources.push(Resource::Name("subtitles".to_string()));
-    Addon { link: LINK.to_string(), manifest }
+/// Pagina de pe subs.ro unde omul își face cheia, după ce intră în cont.
+#[uniffi::export]
+pub fn subsro_key_page() -> String {
+    noctura_core::subsro::KEY_PAGE.to_string()
 }

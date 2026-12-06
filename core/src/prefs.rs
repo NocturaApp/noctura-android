@@ -27,7 +27,7 @@ pub struct Prefs {
     pub sub_place: u32,
     /// Reglajele fine; când e pornit, celelalte nu mai contează (`subs_pro.rs`).
     pub sub_pro: SubPro,
-    /// Cheia de Subs.ro a omului; goală = Subs.ro nu e întrebat (`subsro.rs`).
+    /// Cheia de Subs.ro a omului; goală = Subs.ro nu e întrebat (`opensubtitles.rs`).
     pub subsro_key: String,
     /// Proxy-ul SOCKS5 al torentelor (`socks5://nume:parolă@gazdă:port`); gol = direct.
     pub proxy: String,
@@ -41,7 +41,7 @@ pub struct Prefs {
     pub catalogs_proxy: bool,
     /// Descoperirea locală (LSD): găsește oameni din rețeaua de acasă cu același film.
     pub lsd: bool,
-    /// Ce caută „Redă”: 0 pornire rapidă (copii WEB), 1 cea mai bună imagine (`source_goal.rs`).
+    /// Ce caută „Redă”: 0 pornire rapidă (copii WEB), 1 cea mai bună imagine (`source_rank.rs`).
     pub goal: u32,
     /// Filmele libere de pe Internet Archive pe Acasă și în Căutare (`archive_search.rs`).
     pub archive: bool,

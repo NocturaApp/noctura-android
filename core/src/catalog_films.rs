@@ -1,13 +1,13 @@
 //! Un catalog al unui add-on ca listă de `Film`, cu distribuție și regizori.
 //! `Addon::catalog` din noctura-addons dă doar ce încape pe un poster; pentru
-//! recomandări (`home_taste.rs`) ne trebuie și actorii, pe care Cinemeta îi scrie
+//! recomandări (`noctura_core::recommend`) ne trebuie și actorii, pe care Cinemeta îi scrie
 //! în fiecare titlu din catalog. O eroare dă o listă goală: un rând lipsă e mai bun
 //! decât un ecran Acasă stricat.
 
 use noctura_addons::{Meta, base_of, resource_url};
 use serde::Deserialize;
 
-use crate::film::Film;
+use crate::film::{Film, film_of};
 use crate::net::http;
 
 #[derive(Deserialize)]
@@ -34,7 +34,7 @@ pub async fn try_catalog_films(link: String, kind: String, id: String, extra: Ve
     let found: Metas = serde_json::from_str(&body)?;
     let mut films = Vec::new();
     for meta in found.metas {
-        let mut film = Film::from_meta(meta);
+        let mut film = film_of(meta);
         // Unele add-on-uri nu scriu tipul în fiecare titlu; e al catalogului.
         if film.kind.is_empty() {
             film.kind = kind.clone();

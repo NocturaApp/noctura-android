@@ -2191,7 +2191,7 @@ dependencies = [
 [[package]]
 name = "noctura-addons"
 version = "0.1.0"
-source = "git+https://github.com/NocturaApp/noctura#ceb77a8fbe09ccaae8ac11da5301d1f296dbbefd"
+source = "git+https://github.com/NocturaApp/noctura#a93a636d812b1897c86e512712eb44e2bcb16c78"
 dependencies = [
  "anyhow",
  "reqwest",
@@ -2202,9 +2202,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "noctura-core"
+version = "0.1.0"
+source = "git+https://github.com/NocturaApp/noctura#a93a636d812b1897c86e512712eb44e2bcb16c78"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "noctura-addons",
+ "noctura-torrent",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "url",
+]
+
+[[package]]
 name = "noctura-indexers"
 version = "0.1.0"
-source = "git+https://github.com/NocturaApp/noctura#ceb77a8fbe09ccaae8ac11da5301d1f296dbbefd"
+source = "git+https://github.com/NocturaApp/noctura#a93a636d812b1897c86e512712eb44e2bcb16c78"
 dependencies = [
  "anyhow",
  "reqwest",
@@ -2219,8 +2234,8 @@ name = "noctura-mobile"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "base64 0.22.1",
  "noctura-addons",
+ "noctura-core",
  "noctura-indexers",
  "noctura-torrent",
  "openssl",
@@ -2235,7 +2250,7 @@ dependencies = [
 [[package]]
 name = "noctura-torrent"
 version = "0.1.0"
-source = "git+https://github.com/NocturaApp/noctura#ceb77a8fbe09ccaae8ac11da5301d1f296dbbefd"
+source = "git+https://github.com/NocturaApp/noctura#a93a636d812b1897c86e512712eb44e2bcb16c78"
 dependencies = [
  "anyhow",
  "axum",
@@ -4207,7 +4222,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]

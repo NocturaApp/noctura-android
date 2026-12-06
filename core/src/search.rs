@@ -9,7 +9,7 @@ use std::collections::HashSet;
 use crate::cards::{Card, Row};
 use crate::catalog_films::try_catalog_films;
 use crate::cinemeta::LINK;
-use crate::film::Film;
+use crate::film::card_of;
 use crate::net::runtime;
 
 /// Sub două litere Cinemeta răspunde cu orice; nu-l deranjăm degeaba.
@@ -51,14 +51,14 @@ pub fn search(query: String) -> Found {
         asked.insert(place.link.clone());
         let Ok(Ok(films)) = runtime().block_on(task) else { continue };
         answered.insert(place.link.clone());
-        add(&mut rows, place.title, films.iter().map(Film::card).collect());
+        add(&mut rows, place.title, films.iter().map(card_of).collect());
     }
     // Internet Archive la urmă: filmele libere sunt o completare, nu ce caută omul întâi.
     if let Some(task) = archive {
         asked.insert(crate::archive::SOURCE.to_string());
         if let Ok(Ok(films)) = runtime().block_on(task) {
             answered.insert(crate::archive::SOURCE.to_string());
-            add(&mut rows, format!("text:{}", crate::archive::NAME), films.iter().map(Film::card).collect());
+            add(&mut rows, format!("text:{}", crate::archive::SOURCE_NAME), films.iter().map(card_of).collect());
         }
     }
     if crate::kids::is_kids() {

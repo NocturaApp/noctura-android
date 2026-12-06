@@ -1,43 +1,49 @@
-//! Ordinea surselor pentru „Redă”, mai simplă decât pe desktop: întâi sursa
-//! aleasă de om, apoi filmările din sală, dublajele străine și Dolby Vision fără
-//! HDR la coadă, apoi calitatea potrivită unui telefon, apoi seederii. Pe un
-//! ecran mic 1080p arată la fel ca 4K și vine de câteva ori mai repede.
+//! Ordinea surselor pentru „Redă”, aceeași ca pe desktop: `noctura_core::pick`
+//! unește același torrent dat de mai multe add-on-uri, scoate filmările din sală,
+//! fișierele stricate și mărimile absurde, apoi dă fiecărei variante un scor
+//! (calitatea dorită, seederii, felul copiei după scopul ales, limba, Dolby
+//! Vision). Ce a scos stă la coadă, ca omul să le vadă totuși în „Altă sursă”.
 
-use std::cmp::Reverse;
+use noctura_core::goal::Goal;
+use noctura_core::lang::{Lang, from_code};
+use noctura_core::pick::{Wanted, rank};
+use noctura_core::pick_group::{Candidate, group, key};
+use noctura_core::version::Version;
 
-use crate::source_goal::goal_points;
-use crate::sources::Source;
+/// Pe telefon „Automată” e 1080p: pe un ecran mic arată ca 4K și vine mai repede.
+const AUTO_QUALITY: u32 = 1080;
 
-/// Cât de bine se potrivește calitatea cu cea aleasă în Setări (`wanted`, 0 =
-/// „Automată”, adică 1080p); mai mult e mai bine. Peste cea aleasă vine mai
-/// greu și nu se vede mai bine, deci stă după treptele de sub ea.
-fn quality_points(height: u32, wanted: u32) -> u32 {
-    let wanted = if wanted == 0 { 1080 } else { wanted };
-    if height == wanted {
-        return 5;
+/// Întâi variantele bune, cea mai bună prima, apoi restul, în ordinea add-on-urilor.
+pub fn ordered(versions: &[Version]) -> Vec<Candidate> {
+    let mut list = rank(versions, &wanted());
+    let mut seen: Vec<String> = Vec::new();
+    for candidate in &list {
+        seen.push(key(&candidate.version.play));
     }
-    match height {
-        0 => 1,
-        h if h < wanted && h >= 720 => 4,
-        h if h > wanted => 3,
-        // Sub 720p.
-        _ => 2,
+    for candidate in group(versions) {
+        let found = key(&candidate.version.play);
+        if !seen.contains(&found) {
+            seen.push(found);
+            list.push(candidate);
+        }
     }
+    list
 }
 
-pub fn rank(sources: &mut [Source]) {
+fn wanted() -> Wanted {
     let prefs = crate::prefs::get_prefs();
-    let (wanted, goal) = (prefs.quality, prefs.goal);
-    sources.sort_by_key(|source| {
-        (
-            !source.chosen,
-            source.cam,
-            source.foreign,
-            source.dv_only,
-            Reverse(quality_points(source.quality, wanted)),
-            // Între copii la fel de înalte decide ce a ales omul la configurare.
-            Reverse(goal_points(&format!("{} {}", source.label, source.filename.as_deref().unwrap_or("")), goal)),
-            Reverse(source.seeders.unwrap_or(0)),
-        )
-    });
+    let quality = match prefs.quality {
+        0 => AUTO_QUALITY,
+        chosen => chosen,
+    };
+    let goal = match prefs.goal {
+        1 => Goal::Picture,
+        _ => Goal::Streaming,
+    };
+    Wanted { quality, goal, lang: app_lang(), ..Wanted::default() }
+}
+
+/// Limba aplicației ca `Lang`; una necunoscută e engleza, ca pe desktop.
+pub fn app_lang() -> Lang {
+    from_code(&crate::source_lang::app_language()).unwrap_or_default()
 }

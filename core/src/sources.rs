@@ -2,14 +2,13 @@
 //! care dau surse pentru el, apoi le ordonăm (`source_rank.rs`). Ce nu se poate
 //! reda în aplicație (pagini web, YouTube) nu ajunge în listă.
 
-use noctura_addons::{Addon, Play, Stream};
+use noctura_addons::Addon;
+use noctura_core::version::Version;
 
 use crate::addons_store::load;
 use crate::net::{http, runtime};
-use crate::source_chosen::key_of;
-use crate::source_hdr::dolby_vision_only;
-use crate::source_lang::{flags, foreign_only};
-use crate::source_text::{is_cam, quality, seeders, size};
+use crate::source_of::source;
+use crate::source_rank::ordered;
 
 #[derive(uniffi::Record, Clone)]
 pub struct Source {
@@ -30,7 +29,7 @@ pub struct Source {
     pub flags: Vec<String>,
     /// Doar dublaj într-o limbă pe care omul n-o vorbește (`source_lang.rs`).
     pub foreign: bool,
-    /// Dolby Vision fără HDR: culori greșite în mpv (`source_hdr.rs`).
+    /// Dolby Vision fără HDR: culori greșite în mpv (`noctura_core::pick_hdr`).
     pub dv_only: bool,
     /// Ce o deosebește de altele, pentru „Aleasă de tine” (`source_chosen.rs`).
     pub key: String,
@@ -53,20 +52,27 @@ pub fn find_sources(kind: String, id: String) -> Vec<Source> {
             tasks.push(runtime().spawn(async move { ask(addon, kind, id).await }));
         }
     }
-    let mut sources = Vec::new();
+    let mut versions = Vec::new();
     for task in tasks {
-        sources.extend(runtime().block_on(task).unwrap_or_default());
+        versions.extend(runtime().block_on(task).unwrap_or_default());
+    }
+    let mut sources = Vec::new();
+    for candidate in ordered(&versions) {
+        if let Some(source) = source(&candidate) {
+            sources.push(source);
+        }
     }
     if let Some(chosen) = crate::source_chosen::chosen_key(&id) {
         for source in &mut sources {
             source.chosen = crate::source_chosen::same(&chosen, &source.key);
         }
     }
-    crate::source_rank::rank(&mut sources);
+    // Sortarea păstrează ordinea de mai sus; doar alegerea omului urcă prima.
+    sources.sort_by_key(|source| !source.chosen);
     sources
 }
 
-async fn ask(addon: Addon, kind: String, id: String) -> Vec<Source> {
+async fn ask(addon: Addon, kind: String, id: String) -> Vec<Version> {
     let streams = match addon.streams(&http(), &kind, &id).await {
         Ok(streams) => streams,
         Err(error) => {
@@ -74,39 +80,11 @@ async fn ask(addon: Addon, kind: String, id: String) -> Vec<Source> {
             return Vec::new();
         }
     };
-    let mut sources = Vec::new();
+    let mut versions = Vec::new();
     for stream in streams {
-        if let Some(source) = source(&addon.manifest.name, &stream) {
-            sources.push(source);
+        if let Some(play) = stream.play() {
+            versions.push(Version { addon: addon.manifest.name.clone(), label: stream.label(), play });
         }
     }
-    sources
-}
-
-fn source(addon: &str, stream: &Stream) -> Option<Source> {
-    let label = stream.label();
-    let (link, torrent, file_idx, filename) = match stream.play()? {
-        Play::Torrent { magnet, file_idx, filename } => (magnet, true, file_idx, filename),
-        Play::Url(url) => (url, false, None, None),
-        Play::External(_) => return None,
-    };
-    let file_idx = file_idx.map(|index| index as u32);
-    Some(Source {
-        addon: addon.to_string(),
-        quality: quality(&label).unwrap_or(0),
-        seeders: seeders(&label),
-        size: size(&label),
-        cam: is_cam(&label),
-        flags: flags(&label),
-        foreign: foreign_only(&label),
-        dv_only: dolby_vision_only(&label),
-        key: key_of(&link, file_idx),
-        chosen: false,
-        label,
-        link,
-        torrent,
-        file_idx,
-        filename,
-        info_hash: None,
-    })
+    versions
 }

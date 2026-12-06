@@ -23,6 +23,7 @@
     <string name="directors">Режиссёр</string>
     <string name="genres">Жанры</string>
     <string name="episodes">Эпизоды</string>
+    <string name="chapter_n">Глава %1$d</string>
     <string name="season_n">Сезон %d</string>
     <string name="resume">Продолжить</string>
     <string name="continue_episode">Продолжить S%1$d E%2$d</string>

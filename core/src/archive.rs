@@ -5,10 +5,10 @@
 //! Filmul se redă direct prin HTTP de pe archive.org: fără torrent, fără seed,
 //! deci fără baterie și date trimise altora.
 
-/// Sursa în istoric și la sincronizare, scrisă la fel ca pe desktop.
-pub const SOURCE: &str = "archive-org";
-/// Nume propriu: nu se traduce.
-pub const NAME: &str = "Internet Archive";
+// Adresele archive.org și numele sursei (în istoric și la sincronizare), aceleași
+// ca pe desktop; aici e doar forma id-urilor de pe telefon.
+pub use noctura_core::archive::{SOURCE, SOURCE_NAME, file_url, thumb_url};
+
 const PREFIX: &str = "ia:";
 
 pub fn is_archive(id: &str) -> bool {
@@ -32,29 +32,6 @@ pub fn chapter_of(id: &str) -> Option<u32> {
         ["ia", _, _, chapter] => chapter.parse().ok(),
         _ => None,
     }
-}
-
-pub fn metadata_url(ident: &str) -> String {
-    format!("https://archive.org/metadata/{ident}")
-}
-
-/// Miniatura pe care o arată și site-ul.
-pub fn thumb_url(ident: &str) -> String {
-    format!("https://archive.org/services/img/{ident}")
-}
-
-/// Numele pot avea spații sau „/” (subfoldere), deci fiecare bucată se codifică separat.
-pub fn file_url(ident: &str, name: &str) -> String {
-    let mut url = format!("https://archive.org/download/{}", urlencoding_part(ident));
-    for part in name.split('/') {
-        url.push('/');
-        url.push_str(&urlencoding_part(part));
-    }
-    url
-}
-
-fn urlencoding_part(text: &str) -> String {
-    url::form_urlencoded::byte_serialize(text.as_bytes()).collect::<String>().replace('+', "%20")
 }
 
 #[cfg(test)]

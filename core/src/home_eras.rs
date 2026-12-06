@@ -3,8 +3,8 @@
 //! fiecare încărcare se alege și altul, ca omul să dea și peste alte vremuri.
 //! Cinemeta are un catalog pe ani, așa că cerem câțiva ani din fiecare deceniu ales.
 
-use crate::jitter::jitter;
-use crate::taste_profile::Profile;
+use noctura_core::jitter::jitter;
+use noctura_core::profile::Profile;
 
 /// „Clasice” e tot ce e dinainte de anul acesta, adunat sub deceniul 1960.
 const CLASSIC_BEFORE: u32 = 1970;

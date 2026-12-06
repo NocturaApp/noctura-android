@@ -1,4 +1,5 @@
-//! Sursa aleasă de om, ținută minte per titlu, ca pe desktop (`noctura_chosen.rs`):
+//! Sursa aleasă de om, ținută minte per titlu, ca pe desktop (`noctura_chosen.rs`;
+//! cheia e `noctura_core::pick_group::key`, aceeași pe ambele):
 //! o atingere în „Altă sursă” o scrie, iar „Redă” o pornește data viitoare, dacă
 //! add-on-urile o mai dau. La seriale ținem minte torrentul: un pachet cu tot
 //! sezonul dă și episodul următor, cu alt fișier din același torrent.
@@ -7,15 +8,6 @@ use serde_json::json;
 
 use crate::progress::title_id;
 use crate::store::with_store;
-
-/// Ce deosebește o sursă de alta: torrentul cu fișierul lui, altfel linkul.
-pub fn key_of(link: &str, file_idx: Option<u32>) -> String {
-    match (info_hash(link), file_idx) {
-        (Some(hash), Some(index)) => format!("{hash}:{index}"),
-        (Some(hash), None) => hash,
-        _ => link.to_string(),
-    }
-}
 
 /// `None` uită alegerea: titlul se întoarce la alegerea automată.
 #[uniffi::export]
@@ -47,14 +39,6 @@ fn torrent_of(key: &str) -> Option<&str> {
     looks_like_hash.then_some(hash)
 }
 
-/// Infohash-ul dintr-un magnet, cu litere mici.
-fn info_hash(link: &str) -> Option<String> {
-    let start = link.find("urn:btih:")? + "urn:btih:".len();
-    let rest = &link[start..];
-    let end = rest.find('&').unwrap_or(rest.len());
-    Some(rest[..end].to_lowercase())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -63,8 +47,6 @@ mod tests {
 
     #[test]
     fn keeps_the_season_pack() {
-        let magnet = format!("magnet:?xt=urn:btih:{}&dn=x", HASH.to_uppercase());
-        assert_eq!(key_of(&magnet, Some(3)), format!("{HASH}:3"));
         assert!(same(&format!("{HASH}:3"), &format!("{HASH}:5")));
         assert!(!same("https://a.b/1.mkv", "https://a.b/2.mkv"));
     }

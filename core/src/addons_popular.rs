@@ -10,7 +10,7 @@ use crate::addons_adult::adult;
 use crate::addons_order::{by_popularity, slugs};
 use crate::addons_info::{AddonInfo, info};
 use crate::net::{http, runtime};
-use crate::{cinemeta, opensubtitles};
+use crate::cinemeta;
 
 const OFFICIAL: &str = "https://api.strem.io/addonsofficialcollection.json";
 const COMMUNITY: &str = "https://stremio-addons.net/api/addon_catalog/all/stremio-addons.net.json";
@@ -68,7 +68,7 @@ fn usable(listed: &Listed) -> bool {
     let link = listed.link.as_str();
     let manifest = &listed.manifest;
     let films = manifest.types.iter().any(|kind| kind == "movie" || kind == "series");
-    let builtin = link == cinemeta::LINK || link == opensubtitles::LINK;
+    let builtin = link == cinemeta::LINK || link == noctura_core::opensubtitles::LINK;
     let local = link.contains("://127.0.0.1") || link.contains("://localhost");
     films && !builtin && !local && link.ends_with("/manifest.json") && !adult(manifest)
 }
